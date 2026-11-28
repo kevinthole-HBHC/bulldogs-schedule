@@ -16,6 +16,11 @@ TEAMS = [
 ]
 ALL_FILE = "games.ics"
 CLUB = "Highland Bulldogs Hockey Club"
+# Club-wide events that appear in every team's feed are listed once in games.ics, with no team.
+# Name the two sides here ("Title: Side A vs Side B"); the website shows them instead of Highland.
+SHARED_TITLES = {
+    "alumni game": "Alumni Game: Alumni Dark Jersey vs Alumni Light Jersey",
+}
 
 
 def fetch(url):
@@ -65,6 +70,35 @@ if problems:
     # keep the previous files rather than publishing a partial schedule
     sys.exit("Not updating the calendar files:\n" + "\n".join(problems))
 
+def merge_shared(games):
+    """Club-wide events (e.g. the Alumni game) appear in every team's feed.
+    In the combined file, keep one copy with no team label."""
+    def key(g):
+        start = re.search(r"^DTSTART[^:]*:(.*)$", g, re.M)
+        summary = re.search(r"^SUMMARY[^:]*:(.*)$", g, re.M)
+        return (start.group(1).strip() if start else "",
+                shared_name(summary.group(1) if summary else ""))
+    def shared_name(s):
+        # "Varsity 26-27 Alumni game" / "JV 26-27 Alumni game" -> "Alumni game"
+        s = re.sub(r"^\s*game:\s*", "", s.strip(), flags=re.I)
+        return re.sub(r"^(varsity|jv)\s+\d{2}-\d{2}\s*", "", s, flags=re.I).strip()
+    counts = {}
+    for g in games:
+        counts[key(g)] = counts.get(key(g), 0) + 1
+    out, done = [], set()
+    for g in games:
+        k = key(g)
+        if counts[k] < 2:
+            out.append(g)
+        elif k not in done:
+            done.add(k)
+            title = SHARED_TITLES.get(k[1].lower(), k[1])
+            g = re.sub(r"^SUMMARY[^\n]*", lambda _: "SUMMARY:" + title, g, count=1, flags=re.M)
+            out.append(re.sub(r"\n?CATEGORIES[^\n]*", "", g))
+            print(f"Shared event listed once in {ALL_FILE}: {title}")
+    return out
+
+
 for label, path, games in per_team:
     write_calendar(path, f"HBHC {label} Games", games)
-write_calendar(ALL_FILE, "HBHC Games (Varsity + JV)", all_games)
+write_calendar(ALL_FILE, "HBHC Games (Varsity + JV)", merge_shared(all_games))
