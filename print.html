@@ -20,7 +20,8 @@ h1{margin:0; font-family:"Barlow Condensed",sans-serif; font-weight:700; font-si
 h1 small{display:block; font-size:17px; color:var(--muted); font-weight:600; letter-spacing:.04em; margin-top:4px}
 header .meta{text-align:right; color:var(--muted); font-size:12px; line-height:1.4}
 h2{font-family:"Barlow Condensed",sans-serif; font-size:18px; text-transform:uppercase; letter-spacing:.05em; margin:16px 0 4px; color:var(--red)}
-table{width:100%; border-collapse:collapse}
+table{width:100%; border-collapse:collapse; table-layout:fixed}
+th.c-date{width:17%} th.c-time{width:12%} th.c-team{width:10%} th.c-rink{width:30%} th.c-res{width:12%}
 th{text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600; border-bottom:1px solid var(--line); padding:4px 6px}
 td{padding:5px 6px; border-bottom:1px solid #EEF0F2; vertical-align:top}
 tr.home td{background:var(--red-soft)}
@@ -96,8 +97,8 @@ var month = HB.fmt(g.start, { month: "long", year: "numeric" });
 if (month !== curMonth){
 if (curMonth) html += "</tbody></table>";
 curMonth = month;
-html += "<h2>" + esc(month) + "</h2><table><thead><tr><th>Date</th><th>Time</th>"
-+ (showTeam ? "<th>Team</th>" : "") + "<th>Opponent</th><th class=\"rink\">Rink</th><th>Result</th></tr></thead><tbody>";
+html += "<h2>" + esc(month) + "</h2><table><thead><tr><th class=\"c-date\">Date</th><th class=\"c-time\">Time</th>"
++ (showTeam ? "<th class=\"c-team\">Team</th>" : "") + "<th>Opponent</th><th class=\"rink c-rink\">Rink</th><th class=\"c-res\">Result</th></tr></thead><tbody>";
 }
 var res = g.cancelled ? "Canceled" : g.result != null ? g.result + " " + g.us + "-" + g.them + (g.note ? " " + esc(g.note) : "") : "";
 html += '<tr class="' + (g.home ? "home" : "") + (g.cancelled ? " cancel" : "") + '">'
