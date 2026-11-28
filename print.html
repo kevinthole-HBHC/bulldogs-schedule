@@ -27,6 +27,7 @@ td{padding:5px 6px; border-bottom:1px solid #EEF0F2; vertical-align:top}
 tr.home td{background:var(--red-soft)}
 td.opp{font-weight:600}
 td.opp small{font-weight:500; color:var(--muted); margin-right:3px}
+td.opp br + small{margin:0}
 td.res{white-space:nowrap; font-weight:700}
 td.res.W{color:#157A3B} td.res.L{color:var(--red)}
 tr.cancel td.opp{text-decoration:line-through}
@@ -77,7 +78,7 @@ a.setAttribute("aria-current", String(a.getAttribute("data-team") === team));
 });
 
 HB.loadGames().then(function(all){
-var games = all.filter(function(g){ return !team || g.team.toLowerCase() === team; });
+var games = all.filter(function(g){ return !team || !g.team || g.team.toLowerCase() === team; }); // no team = club-wide event
 var season = "";
 if (games.length){
 var y1 = games[0].start.getFullYear(), y2 = games[games.length - 1].start.getFullYear();
@@ -100,12 +101,14 @@ curMonth = month;
 html += "<h2>" + esc(month) + "</h2><table><thead><tr><th class=\"c-date\">Date</th><th class=\"c-time\">Time</th>"
 + (showTeam ? "<th class=\"c-team\">Team</th>" : "") + "<th>Opponent</th><th class=\"rink c-rink\">Rink</th><th class=\"c-res\">Result</th></tr></thead><tbody>";
 }
-var res = g.cancelled ? "Canceled" : g.result != null ? g.result + " " + g.us + "-" + g.them + (g.note ? " " + esc(g.note) : "") : "";
+var res = g.cancelled ? "Canceled" : g.result != null ? (g.club ? "Final" : g.result) + " " + g.us + "-" + g.them + (g.note ? " " + esc(g.note) : "") : "";
+var oppCell = g.club ? esc(g.club.title) + (g.club.a ? '<br><small>' + esc(g.club.a) + " vs " + esc(g.club.b) + "</small>" : "")
+: "<small>" + (g.home ? "vs" : "@") + "</small>" + esc(g.opp);
 html += '<tr class="' + (g.home ? "home" : "") + (g.cancelled ? " cancel" : "") + '">'
 + '<td class="nowrap">' + esc(g.weekday + " " + g.month + " " + g.day) + "</td>"
 + '<td class="nowrap">' + esc(g.time) + "</td>"
-+ (showTeam ? '<td class="team">' + esc(g.team) + "</td>" : "")
-+ '<td class="opp"><small>' + (g.home ? "vs" : "@") + "</small>" + esc(g.opp) + "</td>"
++ (showTeam ? '<td class="team">' + esc(g.club ? "HBHC" : g.team) + "</td>" : "")
++ '<td class="opp">' + oppCell + "</td>"
 + '<td class="rink">' + esc(g.rink) + "</td>"
 + '<td class="res ' + (g.cancelled ? "" : (g.result || "")) + '">' + res + "</td></tr>";
 });

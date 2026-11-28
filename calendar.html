@@ -43,6 +43,7 @@ h2{margin:0 6px; font-family:"Barlow Condensed",sans-serif; font-size:34px; font
 .chip .o{font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:17px; line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .chip .o small{font-family:Barlow,sans-serif; font-weight:500; font-size:12px; color:var(--muted); margin-right:3px}
 .chip.past{opacity:.55}
+.chip .cs{font-size:12px; font-weight:600; color:var(--muted); line-height:1.25; margin-top:1px}
 .chip .t{gap:6px}
 .chip .t > span:first-child{white-space:nowrap}
 .chip .vid{display:inline-block; width:0; height:0; border-left:7px solid currentColor; border-top:4px solid transparent; border-bottom:4px solid transparent; margin-left:6px; vertical-align:0; color:var(--ink)}
@@ -188,7 +189,7 @@ document.getElementById("gbPrint").href = new URL("print.html" + (state.team ? "
 }
 
 function todayKey(){ return HB.dayKey(new Date()); }
-function shown(){ return state.games.filter(function(g){ return !state.team || g.team.toLowerCase() === state.team; }); }
+function shown(){ return state.games.filter(function(g){ return !state.team || !g.team || g.team.toLowerCase() === state.team; }); } // no team = club-wide event (e.g. Alumni game), shown for every team
 function ym(key){ var p = key.split("-"); return {y:+p[0], m:+p[1]-1}; }
 function cmp(a,b){ return a.y*12+a.m - (b.y*12+b.m); }
 function pad(n){ return (n < 10 ? "0" : "") + n; }
@@ -197,10 +198,12 @@ function chip(g, i){
 var now = new Date();
 var scored = g.result != null;
 var cls = "chip" + (g.home ? " home" : "") + (g.end < now && !scored && !g.video ? " past" : "") + (g.cancelled ? " cancel" : "");
-var when = g.cancelled ? "Canceled" : scored ? '<span class="res ' + g.result + '">' + g.result + ' ' + g.us + '-' + g.them + (g.note ? ' ' + esc(g.note) : '') + '</span>' : g.time;
+var when = g.cancelled ? "Canceled" : scored ? '<span class="res ' + g.result + '">' + (g.club ? 'Final' : g.result) + ' ' + g.us + '-' + g.them + (g.note ? ' ' + esc(g.note) : '') + '</span>' : g.time;
 return '<button class="' + cls + '" data-i="' + i + '">'
 + '<div class="t"><span>' + when + (g.video ? '<span class="vid" title="Game video"></span>' : '') + '</span><b>' + esc(g.team) + '</b></div>'
-+ '<div class="o"><small>' + (g.home ? "vs" : "@") + '</small>' + esc(g.opp) + '</div>'
++ (g.club
+? '<div class="o">' + esc(g.club.title) + '</div>' + (g.club.a ? '<div class="cs">' + esc(g.club.a) + ' vs ' + esc(g.club.b) + '</div>' : '')
+: '<div class="o"><small>' + (g.home ? "vs" : "@") + '</small>' + esc(g.opp) + '</div>')
 + (g.promo ? '<div class="pr" title="' + esc(g.promo) + '">' + esc(g.promo) + '</div>' : '')
 + '</button>';
 }
@@ -235,8 +238,9 @@ setTimeout(reportHeight, 0);
 
 function openGame(g, fromEl){
 var away = g.home ? g.opp : C.US_NAME, home = g.home ? C.US_NAME : g.opp;
+var matchup = g.club ? (g.club.a ? esc(g.club.a) + ' vs ' + esc(g.club.b) : esc(g.club.title)) : esc(away) + ' @ ' + esc(home);
 dlg.innerHTML = '<div class="dlg-head"><div class="d">' + esc(g.longDate) + ' &middot; ' + (g.cancelled ? 'Canceled' : esc(g.time)) + '</div>'
-+ '<div class="m">' + esc(away) + ' @ ' + esc(home) + '</div></div>'
++ '<div class="m">' + matchup + '</div></div>'
 + '<div class="dlg-body">'
 + (g.promo
 ? (g.promoLink
@@ -248,8 +252,10 @@ return sp.link ? '<a href="' + esc(sp.link) + '" target="_blank" rel="noopener">
 + '</div>')
 : '')
 + (g.result != null ? '<div><div class="k">Final' + (g.note ? ' (' + esc(g.note) + ')' : '') + '</div><b style="font-size:20px">'
-+ (g.result === "W" ? "Win" : g.result === "L" ? "Loss" : "Tie") + ' ' + g.us + '-' + g.them + '</b></div>' : '')
-+ '<div><div class="k">Team</div>' + esc(C.US_NAME + " " + g.team) + ' &middot; ' + (g.home ? "Home" : "Away") + '</div>'
++ (g.club ? (g.club.a ? esc(g.club.a) + ' ' + g.us + ', ' + esc(g.club.b) + ' ' + g.them : g.us + '-' + g.them)
+: (g.result === "W" ? "Win" : g.result === "L" ? "Loss" : "Tie") + ' ' + g.us + '-' + g.them) + '</b></div>' : '')
++ (g.club ? '<div><div class="k">Event</div>HBHC ' + esc(g.club.title) + '</div>'
+: '<div><div class="k">Team</div>' + esc(C.US_NAME + " " + g.team) + ' &middot; ' + (g.home ? "Home" : "Away") + '</div>')
 + '<div><div class="k">Rink</div>' + esc(g.rink) + (g.address ? '<br>' + esc(g.address) : '') + '</div>'
 + (g.arrive ? '<div><div class="k">Arrival</div>' + esc(g.arrive.charAt(0).toUpperCase() + g.arrive.slice(1)) + '</div>' : '')
 + '<div class="dlg-actions">'
