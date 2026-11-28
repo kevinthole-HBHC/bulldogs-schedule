@@ -6,114 +6,135 @@
 <title>Highland Bulldogs Hockey – Game Calendar</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#F4F5F7; --paper:#fff; --ink:#1C1F24; --muted:#6B7280; --line:#E2E5E9; --red:#9B270C; --red-soft:#F8ECE8; --dark:#16181C}
-  *{box-sizing:border-box}
-  body{margin:0; background:var(--bg); color:var(--ink); font-family:Barlow,"Segoe UI",Arial,sans-serif}
-  header{background:var(--dark); color:#fff; border-bottom:4px solid var(--red)}
-  .wrap{max-width:1180px; margin:0 auto; padding:0 20px}
-  header .wrap{display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:72px; flex-wrap:wrap; padding-top:10px; padding-bottom:10px}
-  h1{margin:0; font-family:"Barlow Condensed",Arial Narrow,sans-serif; font-weight:700; font-size:30px; letter-spacing:.02em; text-transform:uppercase}
-  h1 span{color:#9AA1AA; font-weight:600}
-  .seg{display:inline-flex; border:1px solid #3A3F46; border-radius:6px; overflow:hidden}
-  .seg button{background:transparent; color:#C9CDD3; border:0; padding:8px 16px; font:600 15px "Barlow Condensed",sans-serif; letter-spacing:.06em; text-transform:uppercase; cursor:pointer}
-  .seg button[aria-pressed="true"]{background:var(--red); color:#fff}
-  main.wrap{padding-top:24px; padding-bottom:40px}
-  .toolbar{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:16px}
-  .nav{display:flex; align-items:center; gap:8px}
-  .nav button{background:var(--paper); border:1px solid var(--line); border-radius:6px; height:40px; min-width:40px; font-size:20px; cursor:pointer; color:var(--ink)}
-  .nav button:disabled{opacity:.35; cursor:default}
-  .nav .today{font:600 15px Barlow,sans-serif; padding:0 14px}
-  h2{margin:0 6px; font-family:"Barlow Condensed",sans-serif; font-size:34px; font-weight:700; min-width:230px; text-align:center}
-  .legend{display:flex; gap:16px; color:var(--muted); font-size:14px}
-  .legend i{display:inline-block; width:14px; height:14px; border-radius:3px; vertical-align:-2px; margin-right:6px}
-  .legend .h{background:var(--red)} .legend .a{background:var(--paper); border:2px solid #9AA1AA}
-  .grid{display:grid; grid-template-columns:repeat(7,1fr); gap:6px}
-  .dow{font-family:"Barlow Condensed",sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); text-align:center; padding:4px 0}
-  .cell{background:var(--paper); border:1px solid var(--line); border-radius:8px; min-height:118px; padding:6px; display:flex; flex-direction:column; gap:5px}
-  .cell.out{background:transparent; border-style:dashed; border-color:#E8EAED}
-  .cell.today{border:2px solid var(--ink)}
-  .num{font-weight:600; font-size:14px; color:var(--muted)}
-  .hol{font-size:12px; font-weight:700; color:var(--red); text-transform:uppercase; letter-spacing:.04em}
-  .chip{display:block; width:100%; text-align:left; border:1px solid #CDD1D6; border-left:4px solid #9AA1AA; background:var(--paper); border-radius:5px; padding:5px 7px; cursor:pointer; font:inherit; color:inherit}
-  .chip.home{background:var(--red-soft); border-color:#EBCBC2; border-left-color:var(--red)}
-  .chip:hover{box-shadow:0 2px 6px rgba(0,0,0,.12)}
-  .chip:focus-visible{outline:2px solid var(--red); outline-offset:1px}
-  .chip .t{font-size:12px; font-weight:600; color:var(--muted); display:flex; justify-content:space-between}
-  .chip .t b{color:var(--red); font-weight:600; letter-spacing:.04em; text-transform:uppercase}
-  .chip .o{font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:17px; line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-  .chip .o small{font-family:Barlow,sans-serif; font-weight:500; font-size:12px; color:var(--muted); margin-right:3px}
-  .chip.past{opacity:.55}
-  .chip .t{gap:6px}
-  .chip .t > span:first-child{white-space:nowrap}
-  .chip .vid{display:inline-block; width:0; height:0; border-left:7px solid currentColor; border-top:4px solid transparent; border-bottom:4px solid transparent; margin-left:6px; vertical-align:0; color:var(--ink)}
-  .chip .pr{margin-top:4px; font-size:12px; font-weight:700; line-height:1.25; color:#fff; background:var(--red);
-    border-radius:3px; padding:2px 6px}
-  .grid{grid-template-columns:repeat(7,minmax(0,1fr))}
-  .cell,.chip{min-width:0}
-  .promo-box{display:block; background:var(--red); color:#fff; border-radius:6px; padding:10px 12px; font-weight:700; font-size:16px; text-decoration:none}
-  a.promo-box:hover{background:#B4300F}
-  .promo-box .sp{margin-top:8px; font-weight:500; font-size:13px; line-height:1.5}
-  .promo-box .sp a{color:#fff}
-  a.promo-box span{display:block; font-weight:500; font-size:13px; margin-top:3px; opacity:.9; text-decoration:underline}
-  .chip .t .res{color:var(--ink); font-weight:700}
-  .chip .t .res.W{color:#157A3B} .chip .t .res.L{color:var(--red)}
-  .chip.cancel .o{text-decoration:line-through}
-  .list{display:none}
-  .empty{background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:30px; text-align:center; color:var(--muted)}
-  footer{color:var(--muted); font-size:13px; text-align:center; padding-bottom:30px}
-  dialog{border:0; border-radius:12px; padding:0; width:min(420px, 92vw); box-shadow:0 20px 60px rgba(0,0,0,.35)}
-  dialog::backdrop{background:rgba(10,12,15,.55)}
-  .dlg-head{background:var(--dark); color:#fff; padding:16px 20px; border-bottom:4px solid var(--red)}
-  .dlg-head .d{font-size:14px; color:#C9CDD3}
-  .dlg-head .m{font-family:"Barlow Condensed",sans-serif; font-size:28px; font-weight:700; margin-top:4px; line-height:1.1}
-  .dlg-body{padding:16px 20px 20px; display:grid; gap:10px; font-size:15px}
-  .dlg-body .k{color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.06em; font-weight:600}
-  .dlg-actions{display:flex; gap:10px; margin-top:6px}
-  .btn{flex:1; text-align:center; padding:10px; border-radius:6px; font-weight:600; text-decoration:none; border:1px solid var(--line); background:var(--paper); color:var(--ink); cursor:pointer; font:600 15px Barlow,sans-serif}
-  .btn{display:flex; align-items:center; justify-content:center; white-space:nowrap}
-  .btn.primary{background:var(--red); border-color:var(--red); color:#fff}
-  /* embed mode (?embed=1): used inside a page on the club website */
-  body.embed{background:transparent}
-  body.embed header{background:transparent; color:var(--ink); border-bottom:0}
-  body.embed header .wrap{min-height:0; padding-top:4px; padding-bottom:0; justify-content:flex-end}
-  body.embed h1{display:none}
-  body.embed .seg{border-color:var(--line); background:var(--paper)}
-  body.embed .seg button{color:var(--muted)}
-  body.embed .seg button[aria-pressed="true"]{color:#fff}
-  body.embed main.wrap{padding-top:12px; padding-bottom:12px}
-  body.embed footer{padding-bottom:8px}
-  body.embed dialog{position:absolute; margin:0 auto; left:0; right:0}
-  @media (max-width:760px){
-    .grid,.dows{display:none} .list{display:grid; gap:8px}
-    .day{background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:10px 12px; display:grid; grid-template-columns:56px 1fr; gap:10px; align-items:start}
-    .day .dl{font-family:"Barlow Condensed",sans-serif; text-transform:uppercase; text-align:center; line-height:1}
-    .day .dl span{display:block; font-size:13px; color:var(--muted); font-weight:600}
-    .day .dl b{display:block; font-size:28px}
-    .day .games{display:grid; gap:6px}
-    h1{font-size:24px} h2{font-size:28px; min-width:0}
-  }
+:root{--bg:#F4F5F7; --paper:#fff; --ink:#1C1F24; --muted:#6B7280; --line:#E2E5E9; --red:#9B270C; --red-soft:#F8ECE8; --dark:#16181C}
+*{box-sizing:border-box}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:Barlow,"Segoe UI",Arial,sans-serif}
+header{background:var(--dark); color:#fff; border-bottom:4px solid var(--red)}
+.wrap{max-width:1180px; margin:0 auto; padding:0 20px}
+header .wrap{display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:72px; flex-wrap:wrap; padding-top:10px; padding-bottom:10px}
+h1{margin:0; font-family:"Barlow Condensed",Arial Narrow,sans-serif; font-weight:700; font-size:30px; letter-spacing:.02em; text-transform:uppercase}
+h1 span{color:#9AA1AA; font-weight:600}
+.seg{display:inline-flex; border:1px solid #3A3F46; border-radius:6px; overflow:hidden}
+.seg button{background:transparent; color:#C9CDD3; border:0; padding:8px 16px; font:600 15px "Barlow Condensed",sans-serif; letter-spacing:.06em; text-transform:uppercase; cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--red); color:#fff}
+main.wrap{padding-top:24px; padding-bottom:40px}
+.toolbar{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:16px}
+.nav{display:flex; align-items:center; gap:8px}
+.nav button{background:var(--paper); border:1px solid var(--line); border-radius:6px; height:40px; min-width:40px; font-size:20px; cursor:pointer; color:var(--ink)}
+.nav button:disabled{opacity:.35; cursor:default}
+.nav .today{font:600 15px Barlow,sans-serif; padding:0 14px}
+h2{margin:0 6px; font-family:"Barlow Condensed",sans-serif; font-size:34px; font-weight:700; min-width:230px; text-align:center}
+.legend{display:flex; gap:16px; color:var(--muted); font-size:14px}
+.legend i{display:inline-block; width:14px; height:14px; border-radius:3px; vertical-align:-2px; margin-right:6px}
+.legend .h{background:var(--red)} .legend .a{background:var(--paper); border:2px solid #9AA1AA}
+.grid{display:grid; grid-template-columns:repeat(7,1fr); gap:6px}
+.dow{font-family:"Barlow Condensed",sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); text-align:center; padding:4px 0}
+.cell{background:var(--paper); border:1px solid var(--line); border-radius:8px; min-height:118px; padding:6px; display:flex; flex-direction:column; gap:5px}
+.cell.out{background:transparent; border-style:dashed; border-color:#E8EAED}
+.cell.today{border:2px solid var(--ink)}
+.num{font-weight:600; font-size:14px; color:var(--muted)}
+.hol{font-size:12px; font-weight:700; color:var(--red); text-transform:uppercase; letter-spacing:.04em}
+.chip{display:block; width:100%; text-align:left; border:1px solid #CDD1D6; border-left:4px solid #9AA1AA; background:var(--paper); border-radius:5px; padding:5px 7px; cursor:pointer; font:inherit; color:inherit}
+.chip.home{background:var(--red-soft); border-color:#EBCBC2; border-left-color:var(--red)}
+.chip:hover{box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.chip:focus-visible{outline:2px solid var(--red); outline-offset:1px}
+.chip .t{font-size:12px; font-weight:600; color:var(--muted); display:flex; justify-content:space-between}
+.chip .t b{color:var(--red); font-weight:600; letter-spacing:.04em; text-transform:uppercase}
+.chip .o{font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:17px; line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.chip .o small{font-family:Barlow,sans-serif; font-weight:500; font-size:12px; color:var(--muted); margin-right:3px}
+.chip.past{opacity:.55}
+.chip .t{gap:6px}
+.chip .t > span:first-child{white-space:nowrap}
+.chip .vid{display:inline-block; width:0; height:0; border-left:7px solid currentColor; border-top:4px solid transparent; border-bottom:4px solid transparent; margin-left:6px; vertical-align:0; color:var(--ink)}
+.chip .pr{margin-top:4px; font-size:12px; font-weight:700; line-height:1.25; color:#fff; background:var(--red);
+border-radius:3px; padding:2px 6px}
+.grid{grid-template-columns:repeat(7,minmax(0,1fr))}
+.cell,.chip{min-width:0}
+.promo-box{display:block; background:var(--red); color:#fff; border-radius:6px; padding:10px 12px; font-weight:700; font-size:16px; text-decoration:none}
+a.promo-box:hover{background:#B4300F}
+.promo-box .sp{margin-top:8px; font-weight:500; font-size:13px; line-height:1.5}
+.promo-box .sp a{color:#fff}
+a.promo-box span{display:block; font-weight:500; font-size:13px; margin-top:3px; opacity:.9; text-decoration:underline}
+.chip .t .res{color:var(--ink); font-weight:700}
+.chip .t .res.W{color:#157A3B} .chip .t .res.L{color:var(--red)}
+.chip.cancel .o{text-decoration:line-through}
+.list{display:none}
+.empty{background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:30px; text-align:center; color:var(--muted)}
+footer{color:var(--muted); font-size:13px; text-align:center; padding-bottom:30px}
+dialog{border:0; border-radius:12px; padding:0; width:min(420px, 92vw); box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,12,15,.55)}
+.dlg-head{background:var(--dark); color:#fff; padding:16px 20px; border-bottom:4px solid var(--red)}
+.dlg-head .d{font-size:14px; color:#C9CDD3}
+.dlg-head .m{font-family:"Barlow Condensed",sans-serif; font-size:28px; font-weight:700; margin-top:4px; line-height:1.1}
+.dlg-body{padding:16px 20px 20px; display:grid; gap:10px; font-size:15px}
+.dlg-body .k{color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.06em; font-weight:600}
+.dlg-actions{display:flex; gap:10px; margin-top:6px}
+.btn{flex:1; text-align:center; padding:10px; border-radius:6px; font-weight:600; text-decoration:none; border:1px solid var(--line); background:var(--paper); color:var(--ink); cursor:pointer; font:600 15px Barlow,sans-serif}
+.btn{display:flex; align-items:center; justify-content:center; white-space:nowrap}
+.btn.primary{background:var(--red); border-color:var(--red); color:#fff}
+/* "Get the schedule" bar: subscribe / download / print links that follow the All / Varsity / JV buttons */
+.getbar{background:var(--paper); border:1px solid var(--line); border-left:4px solid var(--red); border-radius:8px; padding:12px 14px; margin-bottom:16px; display:grid; gap:10px}
+.getbar .gb-title{font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:20px; text-transform:uppercase; letter-spacing:.03em}
+.getbar .gb-title b{color:var(--red)}
+.getbar .gb-actions{display:flex; flex-wrap:wrap; gap:8px}
+.getbar .gb-actions .btn{flex:0 0 auto; padding:8px 14px; gap:6px}
+.getbar .gb-actions .btn:hover{border-color:#9AA1AA}
+.getbar .gb-actions .btn.primary:hover{background:#B4300F; border-color:#B4300F}
+.getbar .gb-note{color:var(--muted); font-size:13px; line-height:1.45}
+/* embed mode (?embed=1): used inside a page on the club website */
+body.embed{background:transparent}
+body.embed header{background:transparent; color:var(--ink); border-bottom:0}
+body.embed header .wrap{min-height:0; padding-top:4px; padding-bottom:0; justify-content:flex-end}
+body.embed h1{display:none}
+body.embed .seg{border-color:var(--line); background:var(--paper)}
+body.embed .seg button{color:var(--muted)}
+body.embed .seg button[aria-pressed="true"]{color:#fff}
+body.embed main.wrap{padding-top:12px; padding-bottom:12px}
+body.embed footer{padding-bottom:8px}
+body.embed dialog{position:absolute; margin:0 auto; left:0; right:0}
+@media (max-width:760px){
+.grid,.dows{display:none} .list{display:grid; gap:8px}
+.day{background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:10px 12px; display:grid; grid-template-columns:56px 1fr; gap:10px; align-items:start}
+.day .dl{font-family:"Barlow Condensed",sans-serif; text-transform:uppercase; text-align:center; line-height:1}
+.day .dl span{display:block; font-size:13px; color:var(--muted); font-weight:600}
+.day .dl b{display:block; font-size:28px}
+.day .games{display:grid; gap:6px}
+h1{font-size:24px} h2{font-size:28px; min-width:0}
+.getbar .gb-actions .btn{flex:1 1 calc(50% - 4px)}
+}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <h1>Highland Bulldogs <span>Game Calendar</span></h1>
-  <div class="seg" role="group" aria-label="Show team">
-    <button data-team="" aria-pressed="true">All</button><button data-team="varsity" aria-pressed="false">Varsity</button><button data-team="jv" aria-pressed="false">JV</button>
-  </div>
+<h1>Highland Bulldogs <span>Game Calendar</span></h1>
+<div class="seg" role="group" aria-label="Show team">
+<button data-team="" aria-pressed="true">All</button><button data-team="varsity" aria-pressed="false">Varsity</button><button data-team="jv" aria-pressed="false">JV</button>
+</div>
 </div></header>
 <main class="wrap">
-  <div class="toolbar">
-    <div class="nav">
-      <button class="prev" aria-label="Previous month">&#8249;</button>
-      <h2 id="month" aria-live="polite">Loading…</h2>
-      <button class="next" aria-label="Next month">&#8250;</button>
-      <button class="today">Today</button>
-    </div>
-    <div class="legend"><span><i class="h"></i>Home</span><span><i class="a"></i>Away</span></div>
-  </div>
-  <div class="grid dows" aria-hidden="true"></div>
-  <div class="grid" id="grid"></div>
-  <div class="list" id="list"></div>
+<section class="getbar" aria-label="Get the schedule">
+<div class="gb-title">Get the <b id="gbWhich">Varsity + JV</b> game schedule</div>
+<div class="gb-actions">
+<a class="btn primary" id="gbSub" href="#">&#128197; Subscribe</a>
+<a class="btn" id="gbGoogle" href="#" target="_blank" rel="noopener">Add to Google Calendar</a>
+<a class="btn" id="gbDl" href="#" download>Download .ics</a>
+<a class="btn" id="gbPrint" href="#" target="_blank" rel="noopener">&#128424; Printable schedule</a>
+</div>
+<div class="gb-note">Subscribe keeps games up to date automatically (iPhone, Mac, Outlook). On Android or Gmail, use Add to Google Calendar. Download is a one-time copy that won't pick up changes.
+Use the All / Varsity / JV buttons above to pick a team. Games only &mdash; players and parents can get practices and team events by subscribing from the TeamSnap app.</div>
+</section>
+<div class="toolbar">
+<div class="nav">
+<button class="prev" aria-label="Previous month">&#8249;</button>
+<h2 id="month" aria-live="polite">Loading…</h2>
+<button class="next" aria-label="Next month">&#8250;</button>
+<button class="today">Today</button>
+</div>
+<div class="legend"><span><i class="h"></i>Home</span><span><i class="a"></i>Away</span></div>
+</div>
+<div class="grid dows" aria-hidden="true"></div>
+<div class="grid" id="grid"></div>
+<div class="list" id="list"></div>
 </main>
 <footer>Updated hourly from TeamSnap. Times are Central.</footer>
 <dialog id="dlg"></dialog>
@@ -121,135 +142,152 @@
 <script src="games.js"></script>
 <script>
 (function(){
-  var esc = HB.esc, C = HB.CONFIG;
-  var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-  var DOW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
-  var params = new URLSearchParams(location.search);
-  var EMBED = params.get("embed") === "1";
-  if (EMBED) document.body.className += " embed";
-  function reportHeight(){
-    if (!EMBED || window.parent === window) return;
-    var h = Math.ceil(document.documentElement.getBoundingClientRect().height);
-    window.parent.postMessage({ hbCalendarHeight: h }, "*");
-  }
-  window.addEventListener("resize", reportHeight);
-  window.addEventListener("load", reportHeight);
-  var state = { team: (params.get("team") || "").toLowerCase(), y: 0, m: 0, games: [], min: null, max: null };
-  var gridEl = document.getElementById("grid"), listEl = document.getElementById("list"), dlg = document.getElementById("dlg");
-  document.querySelector(".dows").innerHTML = DOW.map(function(d){ return '<div class="dow">' + d + '</div>'; }).join("");
+var esc = HB.esc, C = HB.CONFIG;
+var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+var DOW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+var params = new URLSearchParams(location.search);
+var EMBED = params.get("embed") === "1";
+if (EMBED) document.body.className += " embed";
+function reportHeight(){
+if (!EMBED || window.parent === window) return;
+var h = Math.ceil(document.documentElement.getBoundingClientRect().height);
+window.parent.postMessage({ hbCalendarHeight: h }, "*");
+}
+window.addEventListener("resize", reportHeight);
+window.addEventListener("load", reportHeight);
+var state = { team: (params.get("team") || "").toLowerCase(), y: 0, m: 0, games: [], min: null, max: null };
+var gridEl = document.getElementById("grid"), listEl = document.getElementById("list"), dlg = document.getElementById("dlg");
+document.querySelector(".dows").innerHTML = DOW.map(function(d){ return '<div class="dow">' + d + '</div>'; }).join("");
 
-  function todayKey(){ return HB.dayKey(new Date()); }
-  function shown(){ return state.games.filter(function(g){ return !state.team || g.team.toLowerCase() === state.team; }); }
-  function ym(key){ var p = key.split("-"); return {y:+p[0], m:+p[1]-1}; }
-  function cmp(a,b){ return a.y*12+a.m - (b.y*12+b.m); }
-  function pad(n){ return (n < 10 ? "0" : "") + n; }
+// Subscribe / download / print links for the team that is showing.
+// varsity.ics and jv.ics are written every hour next to games.ics by scripts/update_games.py.
+var FEEDS = { "": { file: "games.ics", label: "Varsity + JV" }, varsity: { file: "varsity.ics", label: "Varsity" }, jv: { file: "jv.ics", label: "JV" } };
+function updateGetBar(){
+var f = FEEDS[state.team] || FEEDS[""];
+var https = new URL(f.file, location.href).href;
+var webcal = https.replace(/^https?:/, "webcal:");
+document.getElementById("gbWhich").textContent = f.label;
+document.getElementById("gbSub").href = webcal;
+document.getElementById("gbGoogle").href = "https://calendar.google.com/calendar/render?cid=" + encodeURIComponent(webcal);
+var dl = document.getElementById("gbDl");
+dl.href = https; dl.setAttribute("download", "HBHC-" + (state.team || "all") + "-games.ics");
+document.getElementById("gbPrint").href = new URL("print.html" + (state.team ? "?team=" + state.team : ""), location.href).href;
+}
 
-  function chip(g, i){
-    var now = new Date();
-    var scored = g.result != null;
-    var cls = "chip" + (g.home ? " home" : "") + (g.end < now && !scored && !g.video ? " past" : "") + (g.cancelled ? " cancel" : "");
-    var when = g.cancelled ? "Canceled" : scored ? '<span class="res ' + g.result + '">' + g.result + ' ' + g.us + '-' + g.them + (g.note ? ' ' + esc(g.note) : '') + '</span>' : g.time;
-    return '<button class="' + cls + '" data-i="' + i + '">'
-      + '<div class="t"><span>' + when + (g.video ? '<span class="vid" title="Game video"></span>' : '') + '</span><b>' + esc(g.team) + '</b></div>'
-      + '<div class="o"><small>' + (g.home ? "vs" : "@") + '</small>' + esc(g.opp) + '</div>'
-      + (g.promo ? '<div class="pr" title="' + esc(g.promo) + '">' + esc(g.promo) + '</div>' : '')
-      + '</button>';
-  }
+function todayKey(){ return HB.dayKey(new Date()); }
+function shown(){ return state.games.filter(function(g){ return !state.team || g.team.toLowerCase() === state.team; }); }
+function ym(key){ var p = key.split("-"); return {y:+p[0], m:+p[1]-1}; }
+function cmp(a,b){ return a.y*12+a.m - (b.y*12+b.m); }
+function pad(n){ return (n < 10 ? "0" : "") + n; }
 
-  function render(){
-    var games = shown(), byDay = {};
-    games.forEach(function(g){ (byDay[g.key] = byDay[g.key] || []).push(g); });
-    document.getElementById("month").textContent = MONTHS[state.m] + " " + state.y;
-    var cur = {y:state.y, m:state.m};
-    document.querySelector(".prev").disabled = state.min && cmp(cur, state.min) <= 0;
-    document.querySelector(".next").disabled = state.max && cmp(cur, state.max) >= 0;
+function chip(g, i){
+var now = new Date();
+var scored = g.result != null;
+var cls = "chip" + (g.home ? " home" : "") + (g.end < now && !scored && !g.video ? " past" : "") + (g.cancelled ? " cancel" : "");
+var when = g.cancelled ? "Canceled" : scored ? '<span class="res ' + g.result + '">' + g.result + ' ' + g.us + '-' + g.them + (g.note ? ' ' + esc(g.note) : '') + '</span>' : g.time;
+return '<button class="' + cls + '" data-i="' + i + '">'
++ '<div class="t"><span>' + when + (g.video ? '<span class="vid" title="Game video"></span>' : '') + '</span><b>' + esc(g.team) + '</b></div>'
++ '<div class="o"><small>' + (g.home ? "vs" : "@") + '</small>' + esc(g.opp) + '</div>'
++ (g.promo ? '<div class="pr" title="' + esc(g.promo) + '">' + esc(g.promo) + '</div>' : '')
++ '</button>';
+}
 
-    var first = new Date(state.y, state.m, 1).getDay(), days = new Date(state.y, state.m + 1, 0).getDate();
-    var cells = [], tk = todayKey(), list = [];
-    for (var i = 0; i < first; i++) cells.push('<div class="cell out"></div>');
-    for (var d = 1; d <= days; d++){
-      var key = state.y + "-" + pad(state.m + 1) + "-" + pad(d), gs = byDay[key] || [];
-      var hol = (HB.holidays || []).filter(function(h){ return h.key === key; }).map(function(h){ return '<div class="hol">' + esc(h.text) + '</div>'; }).join("");
-      cells.push('<div class="cell' + (key === tk ? ' today' : '') + '"><div class="num">' + d + '</div>' + hol
-        + gs.map(function(g){ return chip(g, state.games.indexOf(g)); }).join("") + '</div>');
-      if (gs.length){
-        var wd = DOW[new Date(state.y, state.m, d).getDay()];
-        list.push('<div class="day"><div class="dl"><span>' + wd + '</span><b>' + d + '</b></div><div class="games">'
-          + gs.map(function(g){ return chip(g, state.games.indexOf(g)); }).join("") + '</div></div>');
-      }
-    }
-    while (cells.length % 7) cells.push('<div class="cell out"></div>');
-    gridEl.innerHTML = cells.join("");
-    listEl.innerHTML = list.length ? list.join("") : '<div class="empty">No games this month.</div>';
-    setTimeout(reportHeight, 0);
-  }
+function render(){
+var games = shown(), byDay = {};
+games.forEach(function(g){ (byDay[g.key] = byDay[g.key] || []).push(g); });
+document.getElementById("month").textContent = MONTHS[state.m] + " " + state.y;
+var cur = {y:state.y, m:state.m};
+document.querySelector(".prev").disabled = state.min && cmp(cur, state.min) <= 0;
+document.querySelector(".next").disabled = state.max && cmp(cur, state.max) >= 0;
 
-  function openGame(g, fromEl){
-    var away = g.home ? g.opp : C.US_NAME, home = g.home ? C.US_NAME : g.opp;
-    dlg.innerHTML = '<div class="dlg-head"><div class="d">' + esc(g.longDate) + ' &middot; ' + (g.cancelled ? 'Canceled' : esc(g.time)) + '</div>'
-      + '<div class="m">' + esc(away) + ' @ ' + esc(home) + '</div></div>'
-      + '<div class="dlg-body">'
-      + (g.promo
-          ? (g.promoLink
-              ? '<a class="promo-box" href="' + esc(g.promoLink) + '" target="_blank" rel="noopener">' + esc(g.promo) + '<span>Visit our sponsor &#8599;</span></a>'
-              : '<div class="promo-box">' + esc(g.promo)
-            + (g.sponsors && g.sponsors.length ? '<div class="sp">Thanks to our sponsors: ' + g.sponsors.map(function(sp){
-                return sp.link ? '<a href="' + esc(sp.link) + '" target="_blank" rel="noopener">' + esc(sp.name) + '</a>' : esc(sp.name);
-              }).join(" &middot; ") + '</div>' : '')
-            + '</div>')
-          : '')
-      + (g.result != null ? '<div><div class="k">Final' + (g.note ? ' (' + esc(g.note) + ')' : '') + '</div><b style="font-size:20px">'
-          + (g.result === "W" ? "Win" : g.result === "L" ? "Loss" : "Tie") + ' ' + g.us + '-' + g.them + '</b></div>' : '')
-      + '<div><div class="k">Team</div>' + esc(C.US_NAME + " " + g.team) + ' &middot; ' + (g.home ? "Home" : "Away") + '</div>'
-      + '<div><div class="k">Rink</div>' + esc(g.rink) + (g.address ? '<br>' + esc(g.address) : '') + '</div>'
-      + (g.arrive ? '<div><div class="k">Arrival</div>' + esc(g.arrive.charAt(0).toUpperCase() + g.arrive.slice(1)) + '</div>' : '')
-      + '<div class="dlg-actions">'
-      + (g.video ? '<a class="btn primary" href="' + esc(g.video) + '" target="_blank" rel="noopener">&#9654;&nbsp;Watch</a>'
-                 + '<a class="btn" href="' + g.map + '" target="_blank" rel="noopener">Directions</a>'
-                 : '<a class="btn primary" href="' + g.map + '" target="_blank" rel="noopener">Directions</a>')
-      + '<button class="btn" value="close">Close</button></div></div>';
-    dlg.querySelector('button[value="close"]').onclick = function(){ dlg.close(); };
-    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
-    if (EMBED && fromEl){ // the page is very tall inside the club site, so open the details next to the game
-      var top = fromEl.getBoundingClientRect().top + window.scrollY - 40;
-      var maxTop = document.documentElement.scrollHeight - dlg.offsetHeight - 10;
-      dlg.style.top = Math.max(10, Math.min(top, maxTop)) + "px";
-    }
-  }
-  dlg.addEventListener("click", function(e){ if (e.target === dlg) dlg.close(); });
+var first = new Date(state.y, state.m, 1).getDay(), days = new Date(state.y, state.m + 1, 0).getDate();
+var cells = [], tk = todayKey(), list = [];
+for (var i = 0; i < first; i++) cells.push('<div class="cell out"></div>');
+for (var d = 1; d <= days; d++){
+var key = state.y + "-" + pad(state.m + 1) + "-" + pad(d), gs = byDay[key] || [];
+var hol = (HB.holidays || []).filter(function(h){ return h.key === key; }).map(function(h){ return '<div class="hol">' + esc(h.text) + '</div>'; }).join("");
+cells.push('<div class="cell' + (key === tk ? ' today' : '') + '"><div class="num">' + d + '</div>' + hol
++ gs.map(function(g){ return chip(g, state.games.indexOf(g)); }).join("") + '</div>');
+if (gs.length){
+var wd = DOW[new Date(state.y, state.m, d).getDay()];
+list.push('<div class="day"><div class="dl"><span>' + wd + '</span><b>' + d + '</b></div><div class="games">'
++ gs.map(function(g){ return chip(g, state.games.indexOf(g)); }).join("") + '</div></div>');
+}
+}
+while (cells.length % 7) cells.push('<div class="cell out"></div>');
+gridEl.innerHTML = cells.join("");
+listEl.innerHTML = list.length ? list.join("") : '<div class="empty">No games this month.</div>';
+setTimeout(reportHeight, 0);
+}
 
-  document.addEventListener("click", function(e){
-    var c = e.target.closest && e.target.closest(".chip");
-    if (c) openGame(state.games[+c.getAttribute("data-i")], c);
-  });
-  function move(n){ var d = new Date(state.y, state.m + n, 1); state.y = d.getFullYear(); state.m = d.getMonth(); render(); }
-  document.querySelector(".prev").onclick = function(){ move(-1); };
-  document.querySelector(".next").onclick = function(){ move(1); };
-  document.querySelector(".today").onclick = function(){ var t = ym(todayKey()); state.y = t.y; state.m = t.m; render(); };
-  Array.prototype.forEach.call(document.querySelectorAll(".seg button"), function(b){
-    b.setAttribute("aria-pressed", String(b.getAttribute("data-team") === state.team));
-    b.onclick = function(){
-      state.team = b.getAttribute("data-team");
-      Array.prototype.forEach.call(document.querySelectorAll(".seg button"), function(x){ x.setAttribute("aria-pressed", String(x === b)); });
-      render();
-    };
-  });
+function openGame(g, fromEl){
+var away = g.home ? g.opp : C.US_NAME, home = g.home ? C.US_NAME : g.opp;
+dlg.innerHTML = '<div class="dlg-head"><div class="d">' + esc(g.longDate) + ' &middot; ' + (g.cancelled ? 'Canceled' : esc(g.time)) + '</div>'
++ '<div class="m">' + esc(away) + ' @ ' + esc(home) + '</div></div>'
++ '<div class="dlg-body">'
++ (g.promo
+? (g.promoLink
+? '<a class="promo-box" href="' + esc(g.promoLink) + '" target="_blank" rel="noopener">' + esc(g.promo) + '<span>Visit our sponsor &#8599;</span></a>'
+: '<div class="promo-box">' + esc(g.promo)
++ (g.sponsors && g.sponsors.length ? '<div class="sp">Thanks to our sponsors: ' + g.sponsors.map(function(sp){
+return sp.link ? '<a href="' + esc(sp.link) + '" target="_blank" rel="noopener">' + esc(sp.name) + '</a>' : esc(sp.name);
+}).join(" &middot; ") + '</div>' : '')
++ '</div>')
+: '')
++ (g.result != null ? '<div><div class="k">Final' + (g.note ? ' (' + esc(g.note) + ')' : '') + '</div><b style="font-size:20px">'
++ (g.result === "W" ? "Win" : g.result === "L" ? "Loss" : "Tie") + ' ' + g.us + '-' + g.them + '</b></div>' : '')
++ '<div><div class="k">Team</div>' + esc(C.US_NAME + " " + g.team) + ' &middot; ' + (g.home ? "Home" : "Away") + '</div>'
++ '<div><div class="k">Rink</div>' + esc(g.rink) + (g.address ? '<br>' + esc(g.address) : '') + '</div>'
++ (g.arrive ? '<div><div class="k">Arrival</div>' + esc(g.arrive.charAt(0).toUpperCase() + g.arrive.slice(1)) + '</div>' : '')
++ '<div class="dlg-actions">'
++ (g.video ? '<a class="btn primary" href="' + esc(g.video) + '" target="_blank" rel="noopener">&#9654;&nbsp;Watch</a>'
++ '<a class="btn" href="' + g.map + '" target="_blank" rel="noopener">Directions</a>'
+: '<a class="btn primary" href="' + g.map + '" target="_blank" rel="noopener">Directions</a>')
++ '<button class="btn" value="close">Close</button></div></div>';
+dlg.querySelector('button[value="close"]').onclick = function(){ dlg.close(); };
+if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+if (EMBED && fromEl){ // the page is very tall inside the club site, so open the details next to the game
+var top = fromEl.getBoundingClientRect().top + window.scrollY - 40;
+var maxTop = document.documentElement.scrollHeight - dlg.offsetHeight - 10;
+dlg.style.top = Math.max(10, Math.min(top, maxTop)) + "px";
+}
+}
+dlg.addEventListener("click", function(e){ if (e.target === dlg) dlg.close(); });
 
-  HB.loadGames().then(function(games){
-    state.games = games;
-    var start;
-    if (games.length){
-      state.min = ym(games[0].key); state.max = ym(games[games.length - 1].key);
-      var now = new Date(), next = games.filter(function(g){ return g.end >= now && !g.cancelled; })[0];
-      start = ym((next || games[games.length - 1]).key);
-      var t = ym(todayKey());
-      if (cmp(t, state.min) >= 0 && cmp(t, state.max) <= 0 && cmp(t, start) > 0) start = t;
-    } else start = ym(todayKey());
-    state.y = start.y; state.m = start.m; render();
-  }).catch(function(){
-    document.getElementById("month").textContent = "Schedule unavailable";
-    gridEl.innerHTML = ""; listEl.innerHTML = '<div class="empty">The schedule could not be loaded. Please try again later.</div>';
-  });
+document.addEventListener("click", function(e){
+var c = e.target.closest && e.target.closest(".chip");
+if (c) openGame(state.games[+c.getAttribute("data-i")], c);
+});
+function move(n){ var d = new Date(state.y, state.m + n, 1); state.y = d.getFullYear(); state.m = d.getMonth(); render(); }
+document.querySelector(".prev").onclick = function(){ move(-1); };
+document.querySelector(".next").onclick = function(){ move(1); };
+document.querySelector(".today").onclick = function(){ var t = ym(todayKey()); state.y = t.y; state.m = t.m; render(); };
+Array.prototype.forEach.call(document.querySelectorAll(".seg button"), function(b){
+b.setAttribute("aria-pressed", String(b.getAttribute("data-team") === state.team));
+b.onclick = function(){
+state.team = b.getAttribute("data-team");
+Array.prototype.forEach.call(document.querySelectorAll(".seg button"), function(x){ x.setAttribute("aria-pressed", String(x === b)); });
+updateGetBar();
+render();
+};
+});
+updateGetBar();
+
+HB.loadGames().then(function(games){
+state.games = games;
+var start;
+if (games.length){
+state.min = ym(games[0].key); state.max = ym(games[games.length - 1].key);
+var now = new Date(), next = games.filter(function(g){ return g.end >= now && !g.cancelled; })[0];
+start = ym((next || games[games.length - 1]).key);
+var t = ym(todayKey());
+if (cmp(t, state.min) >= 0 && cmp(t, state.max) <= 0 && cmp(t, start) > 0) start = t;
+} else start = ym(todayKey());
+state.y = start.y; state.m = start.m; render();
+}).catch(function(){
+document.getElementById("month").textContent = "Schedule unavailable";
+gridEl.innerHTML = ""; listEl.innerHTML = '<div class="empty">The schedule could not be loaded. Please try again later.</div>';
+});
 })();
 </script>
 </body>
