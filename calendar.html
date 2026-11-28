@@ -81,6 +81,12 @@ dialog::backdrop{background:rgba(10,12,15,.55)}
 .getbar .gb-actions .btn:hover{border-color:#9AA1AA}
 .getbar .gb-actions .btn.primary:hover{background:#B4300F; border-color:#B4300F}
 .getbar .gb-note{color:var(--muted); font-size:13px; line-height:1.45}
+.getbar{grid-template-columns:190px 1fr; align-items:start; gap:10px 16px}
+.getbar .gb-poster{grid-row:1 / span 3; display:block; text-decoration:none; color:var(--muted); font-size:12px; text-align:center; line-height:1.3}
+.getbar .gb-poster img{display:block; width:100%; aspect-ratio:1; object-fit:cover; border-radius:6px; border:1px solid var(--line); margin-bottom:5px; transition:transform .15s}
+.getbar .gb-poster:hover img{transform:scale(1.03)}
+.getbar .gb-poster b{display:block; color:var(--red); font-weight:600}
+.getbar .gb-credit{display:block; margin-top:2px}
 /* embed mode (?embed=1): used inside a page on the club website */
 body.embed{background:transparent}
 body.embed header{background:transparent; color:var(--ink); border-bottom:0}
@@ -101,6 +107,9 @@ body.embed dialog{position:absolute; margin:0 auto; left:0; right:0}
 .day .games{display:grid; gap:6px}
 h1{font-size:24px} h2{font-size:28px; min-width:0}
 .getbar .gb-actions .btn{flex:1 1 calc(50% - 4px)}
+.getbar{grid-template-columns:1fr}
+.getbar .gb-poster{grid-row:auto; display:grid; grid-template-columns:96px 1fr; gap:10px; align-items:center; text-align:left}
+.getbar .gb-poster img{margin:0}
 }
 </style>
 </head>
@@ -113,12 +122,16 @@ h1{font-size:24px} h2{font-size:28px; min-width:0}
 </div></header>
 <main class="wrap">
 <section class="getbar" aria-label="Get the schedule">
+<a class="gb-poster" href="https://irp.cdn-website.com/5f49ebc6/dms3rep/multi/26-27+Schedule.jpg" target="_blank" rel="noopener">
+<img src="https://irp.cdn-website.com/5f49ebc6/dms3rep/multi/26-27+Schedule.jpg" alt="Highland Bulldogs Hockey 2026-27 schedule poster for Varsity and JV" loading="lazy">
+<span><b>2026&ndash;27 Season Poster</b>View &amp; print<span class="gb-credit" id="gbCredit" hidden></span></span>
+</a>
 <div class="gb-title">Get the <b id="gbWhich">Varsity + JV</b> game schedule</div>
 <div class="gb-actions">
 <a class="btn primary" id="gbSub" href="#">&#128197; Subscribe</a>
 <a class="btn" id="gbGoogle" href="#" target="_blank" rel="noopener">Add to Google Calendar</a>
 <a class="btn" id="gbDl" href="#" download>Download .ics</a>
-<a class="btn" id="gbPrint" href="#" target="_blank" rel="noopener">&#128424; Printable schedule</a>
+<a class="btn" id="gbPrint" href="#" target="_blank" rel="noopener">&#128424; Printable list</a>
 </div>
 <div class="gb-note">Subscribe keeps games up to date automatically (iPhone, Mac, Outlook). On Android or Gmail, use Add to Google Calendar. Download is a one-time copy that won't pick up changes.
 Use the All / Varsity / JV buttons above to pick a team. Games only &mdash; players and parents can get practices and team events by subscribing from the TeamSnap app.</div>
