@@ -104,15 +104,15 @@ background:radial-gradient(120% 90% at 0% 100%, rgba(155,39,12,.35), transparent
 ?cal=<address> sends the calendar button somewhere else (for example a page on the club site). */
 var params = new URLSearchParams(location.search);
 var ONLY = (params.get("team") || "").toLowerCase();
-// Live games: from puck drop until LIVE_MIN minutes later (TeamSnap lists games as 1 hour, real games run longer),
-// or until the final score is posted. During that window the card says LIVE and links to the Facebook live stream.
+// Live games: from puck drop until LIVE_MIN minutes later (1 hour 15 minutes), or until the final score is posted.
+// After that window, an unscored game shows "Game Played" until its score is added to scores.csv. During that window the card says LIVE and links to the Facebook live stream.
 var FB_LIVE = "https://www.facebook.com/HighlandBulldogsHockey/live";
-var LIVE_MIN = 100;
+var LIVE_MIN = 75;
 function isLive(g, now){
   if (g.cancelled || g.club || g.result != null) return false;
-  var stop = Math.max(g.end.getTime(), g.start.getTime() + LIVE_MIN * 60000);
-  return now >= g.start && now.getTime() < stop;
+  return now >= g.start && now.getTime() < g.start.getTime() + LIVE_MIN * 60000;
 }
+function isOver(g, now){ return now.getTime() >= (g.club ? g.end.getTime() : g.start.getTime() + LIVE_MIN * 60000); }
 var root = document.getElementById("hb-bar"), track = root.querySelector(".hb-track");
 var calLink = root.querySelector(".hb-cal");
 if (params.get("cal")){ calLink.href = params.get("cal"); calLink.target = "_top"; }
@@ -208,7 +208,7 @@ return '<div class="hb-item hb-hol">'
 function item(g, isNext, isPast, gi, live){
 var scored = g.result != null;
 if (live){ isNext = false; isPast = false; }
-var status = live ? "Live" : g.cancelled ? "Canceled" : scored ? "Final" + (g.note ? " / " + g.note : "") : isPast ? "Played" : g.time;
+var status = live ? "Live" : g.cancelled ? "Canceled" : scored ? "Final" + (g.note ? " / " + g.note : "") : isPast ? "Game Played" : g.time;
 var cls = "hb-item" + (live ? " hb-live" : "") + (isNext ? " hb-next" : "") + (isPast && !scored && !g.video ? " hb-past" : "") + (scored ? " hb-final" : "") + (g.cancelled ? " hb-cancel" : "");
 // away team on top, home team underneath; club events list their two sides in order
 // short forms so a club event fits the card: "Alumni Game" -> "Alumni"; "Alumni Dark Jersey" -> "Dark Jersey"
@@ -240,14 +240,14 @@ var now = new Date(), seen = {}, firstNext = -1;
 var live = games.map(function(g){ return isLive(g, now); });
 var isNext = games.map(function(g,i){
 if (live[i]){ seen[g.team] = true; if (firstNext < 0) firstNext = i; return false; }
-if (g.cancelled || g.end < now || seen[g.team]) return false;
+if (g.cancelled || isOver(g, now) || seen[g.team]) return false;
 seen[g.team] = true; if (firstNext < 0) firstNext = i; return true;
 });
 // games in date order, with holiday tiles slotted in on their dates (ahead of any game that day)
 var hols = (HB.holidays || []).slice().sort(function(a,b){ return a.key < b.key ? -1 : 1; }), hi = 0, html = "";
 games.forEach(function(g,i){
 while (hi < hols.length && hols[hi].key <= g.key) html += holidayTile(hols[hi++]);
-html += item(g, isNext[i], g.end < now, i, live[i]);
+html += item(g, isNext[i], isOver(g, now), i, live[i]);
 });
 while (hi < hols.length && hols[hi].key <= games[games.length - 1].key) html += holidayTile(hols[hi++]); // only within the season
 track.innerHTML = html;
@@ -255,10 +255,10 @@ startRotation(games);
 var gi = firstNext >= 0 ? Math.max(firstNext - 1, 0) : games.length - 1;
 var target = track.querySelector('[data-g="' + gi + '"]');
 if (target){ track.style.scrollBehavior = "auto"; track.scrollLeft = target.offsetLeft - track.offsetLeft; track.style.scrollBehavior = ""; }
-return live.join();
+return games.map(function(g){ return isLive(g, now) + '' + isOver(g, now); }).join();
 }
 var liveState = render();
-setInterval(function(){ var n = new Date(), st = games.map(function(g){ return isLive(g, n); }).join(); if (st !== liveState) liveState = render(); }, 60000);
+setInterval(function(){ var n = new Date(), st = games.map(function(g){ return isLive(g, n) + '' + isOver(g, n); }).join(); if (st !== liveState) liveState = render(); }, 60000);
 }).catch(function(){
 track.innerHTML = '<div class="hb-msg">Schedule is unavailable right now. Please check back soon.</div>';
 });
