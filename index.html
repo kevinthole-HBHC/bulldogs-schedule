@@ -61,6 +61,11 @@ a.hb-promo:focus-visible{outline:2px solid #fff; outline-offset:-2px}
 .hb-watch svg{width:11px; height:11px; vertical-align:-1px; margin-right:4px; fill:currentColor}
 .hb-game:hover .hb-watch{color:#fff; text-decoration:underline}
 .hb-cancel .hb-pill{background:transparent; color:var(--red); padding:0}
+.hb-live .hb-game::before{content:""; position:absolute; left:0; right:0; top:0; height:3px; background:var(--red)}
+.hb-live .hb-pill{background:var(--red); color:#fff}
+.hb-live .hb-pill::before{content:""; display:inline-block; width:6px; height:6px; border-radius:50%; background:#fff; margin-right:4px; vertical-align:1px; animation:hbBlink 1.2s infinite}
+@keyframes hbBlink{50%{opacity:.25}}
+.hb-live .hb-watch{color:#fff}
 .hb-cal{flex:0 0 64px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
 color:var(--ink); text-decoration:none; border-left:1px solid var(--line); font-size:12px; font-weight:600; letter-spacing:.05em; text-transform:uppercase}
 .hb-cal:hover{background:var(--hover); color:#fff}
@@ -99,6 +104,15 @@ background:radial-gradient(120% 90% at 0% 100%, rgba(155,39,12,.35), transparent
 ?cal=<address> sends the calendar button somewhere else (for example a page on the club site). */
 var params = new URLSearchParams(location.search);
 var ONLY = (params.get("team") || "").toLowerCase();
+// Live games: from puck drop until LIVE_MIN minutes later (TeamSnap lists games as 1 hour, real games run longer),
+// or until the final score is posted. During that window the card says LIVE and links to the Facebook live stream.
+var FB_LIVE = "https://www.facebook.com/HighlandBulldogsHockey/live";
+var LIVE_MIN = 100;
+function isLive(g, now){
+  if (g.cancelled || g.club || g.result != null) return false;
+  var stop = Math.max(g.end.getTime(), g.start.getTime() + LIVE_MIN * 60000);
+  return now >= g.start && now.getTime() < stop;
+}
 var root = document.getElementById("hb-bar"), track = root.querySelector(".hb-track");
 var calLink = root.querySelector(".hb-cal");
 if (params.get("cal")){ calLink.href = params.get("cal"); calLink.target = "_top"; }
@@ -191,10 +205,11 @@ return '<div class="hb-item hb-hol">'
 + '<div class="h3">from HBHC</div></div></div></div>';
 }
 
-function item(g, isNext, isPast, gi){
+function item(g, isNext, isPast, gi, live){
 var scored = g.result != null;
-var status = g.cancelled ? "Canceled" : scored ? "Final" + (g.note ? " / " + g.note : "") : isPast ? "Played" : g.time;
-var cls = "hb-item" + (isNext ? " hb-next" : "") + (isPast && !scored && !g.video ? " hb-past" : "") + (scored ? " hb-final" : "") + (g.cancelled ? " hb-cancel" : "");
+if (live){ isNext = false; isPast = false; }
+var status = live ? "Live" : g.cancelled ? "Canceled" : scored ? "Final" + (g.note ? " / " + g.note : "") : isPast ? "Played" : g.time;
+var cls = "hb-item" + (live ? " hb-live" : "") + (isNext ? " hb-next" : "") + (isPast && !scored && !g.video ? " hb-past" : "") + (scored ? " hb-final" : "") + (g.cancelled ? " hb-cancel" : "");
 // away team on top, home team underneath; club events list their two sides in order
 // short forms so a club event fits the card: "Alumni Game" -> "Alumni"; "Alumni Dark Jersey" -> "Dark Jersey"
 var label = g.club ? g.club.title.replace(/\s+game$/i, "") : g.team;
@@ -204,10 +219,12 @@ var rows = g.club && g.club.a ? clubRow(short(g.club.a), g.us, g.them, g) + club
 : g.home ? row(false, g) + row(true, g) : row(true, g) + row(false, g);
 return '<div class="' + cls + '" data-g="' + gi + '">'
 + '<div class="hb-date"><span class="wd">' + g.weekday + '</span><span class="mo">' + g.month + '</span><span class="dy">' + g.day + '</span></div>'
-+ '<a class="hb-game" href="' + esc(g.video || g.map) + '" target="_blank" rel="noopener" title="' + (g.video ? 'Watch the game video' : esc(g.rink + (g.address ? ", " + g.address : ""))) + '">'
++ '<a class="hb-game" href="' + esc(live ? FB_LIVE : (g.video || g.map)) + '" target="_blank" rel="noopener" title="' + (live ? 'Watch live on Facebook' : g.video ? 'Watch the game video' : esc(g.rink + (g.address ? ", " + g.address : ""))) + '">'
 + '<div class="hb-top"><span class="hb-pill">' + (isNext && !g.cancelled ? 'Next · ' : '') + status + '</span><span class="hb-team">' + esc(label) + '</span></div>'
 + rows
-+ (g.video
++ (live
+? '<div class="hb-rink hb-watch"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z"/></svg>Watch live on Facebook</div>'
+: g.video
 ? '<div class="hb-rink hb-watch"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z"/></svg>Watch the game</div>'
 : '<div class="hb-rink">' + esc(g.rink) + '</div>')
 + '</a>'
@@ -218,8 +235,11 @@ return '<div class="' + cls + '" data-g="' + gi + '">'
 HB.loadGames().then(function(games){
 if (ONLY) games = games.filter(function(g){ return !g.team || g.team.toLowerCase() === ONLY; });
 if (!games.length){ track.innerHTML = '<div class="hb-msg">No games scheduled yet.</div>'; return; }
+function render(){
 var now = new Date(), seen = {}, firstNext = -1;
+var live = games.map(function(g){ return isLive(g, now); });
 var isNext = games.map(function(g,i){
+if (live[i]){ seen[g.team] = true; if (firstNext < 0) firstNext = i; return false; }
 if (g.cancelled || g.end < now || seen[g.team]) return false;
 seen[g.team] = true; if (firstNext < 0) firstNext = i; return true;
 });
@@ -227,7 +247,7 @@ seen[g.team] = true; if (firstNext < 0) firstNext = i; return true;
 var hols = (HB.holidays || []).slice().sort(function(a,b){ return a.key < b.key ? -1 : 1; }), hi = 0, html = "";
 games.forEach(function(g,i){
 while (hi < hols.length && hols[hi].key <= g.key) html += holidayTile(hols[hi++]);
-html += item(g, isNext[i], g.end < now, i);
+html += item(g, isNext[i], g.end < now, i, live[i]);
 });
 while (hi < hols.length && hols[hi].key <= games[games.length - 1].key) html += holidayTile(hols[hi++]); // only within the season
 track.innerHTML = html;
@@ -235,6 +255,10 @@ startRotation(games);
 var gi = firstNext >= 0 ? Math.max(firstNext - 1, 0) : games.length - 1;
 var target = track.querySelector('[data-g="' + gi + '"]');
 if (target){ track.style.scrollBehavior = "auto"; track.scrollLeft = target.offsetLeft - track.offsetLeft; track.style.scrollBehavior = ""; }
+return live.join();
+}
+var liveState = render();
+setInterval(function(){ var n = new Date(), st = games.map(function(g){ return isLive(g, n); }).join(); if (st !== liveState) liveState = render(); }, 60000);
 }).catch(function(){
 track.innerHTML = '<div class="hb-msg">Schedule is unavailable right now. Please check back soon.</div>';
 });
