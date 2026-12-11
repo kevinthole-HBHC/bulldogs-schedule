@@ -97,7 +97,16 @@
   function opp(g) { return (g.home ? 'vs ' : '@ ') + g.opp; }
   function gType(g) { return g.ty === 'P' ? 'Playoffs' : 'Regular season'; }
   function gScore(g) { return g.hs + '–' + g.os; }
-  function extra(g) { var p = g.per || []; return p.indexOf('SO') >= 0 ? 'SO' : p.some(function (x) { return /OT/.test(x); }) ? 'OT' : ''; }
+  /* OT/SO only when goals were scored in those periods (some season files list OT columns for every game) */
+  function extra(g) {
+    var p = g.per || [], hp = g.hp || [], op = g.op || [], ot = '', i;
+    for (i = 0; i < p.length; i++) {
+      var x = String(p[i]), v = n(hp[i]) + n(op[i]);
+      if (x === 'SO' && v) return 'SO';
+      if (/OT/.test(x) && v) ot = 'OT';
+    }
+    return ot;
+  }
   function gameRow(k, s, g) {
     var sh = g.hsh ? g.hsh[g.hsh.length - 1] : '', osh = g.osh ? g.osh[g.osh.length - 1] : '';
     return [TN[k], sl(s), g.d, g.tm || '', g.home ? 'Home' : 'Away', g.opp, gType(g), g.r, g.hs, g.os, extra(g), sh, osh, (g.pim || [])[0] == null ? '' : g.pim[0], (g.pim || [])[1] == null ? '' : g.pim[1], g.rk || ''];
@@ -168,8 +177,8 @@
     var P = playerData(nm), C = careers(P);
     return playerGames(P).then(function (R) {
       var nums = {}; P.sk.concat(P.gl).concat(P.ro).forEach(function (x) { var no = Array.isArray(x[2]) ? x[2][1] : x[2]; if (no != null && no !== '') nums[no] = 1; });
-      var prof = [['Player', nm], ['Numbers', Object.keys(nums).map(function (x) { return '#' + x; }).join(', ')], ['Exported', today()], [], ['Career', 'GP', 'G', 'A', 'PTS', 'PIM', 'GWG']];
-      C.forEach(function (c) { if (c.sk) prof.push([TNL[c.k] + ' (skater)' + (c.sk.pre ? ' †' : ''), c.sk.pre ? '' : c.sk.gp, c.sk.g, c.sk.a, c.sk.p, c.sk.pre ? '' : c.sk.pim, c.sk.gwg]); });
+      var prof = [['Player', nm], ['Numbers', Object.keys(nums).map(function (x) { return '#' + x; }).join(', ')], ['Exported', today()], [], ['Career', 'GP', 'G', 'A', 'PTS', 'PIM']];
+      C.forEach(function (c) { if (c.sk) prof.push([TNL[c.k] + ' (skater)' + (c.sk.pre ? ' †' : ''), c.sk.pre ? '' : c.sk.gp, c.sk.g, c.sk.a, c.sk.p, c.sk.pre ? '' : c.sk.pim]); });
       if (C.some(function (c) { return c.gl; })) {
         prof.push([], ['Career', 'GP', 'MIN', 'W', 'L', 'T', 'SO', 'SA', 'GA', 'SV', 'SV%', 'GAA']);
         C.forEach(function (c) { var q = c.gl; if (q) prof.push([TNL[c.k] + ' (goalie)' + (q.pre ? ' †' : ''), q.pre ? '' : q.gp, q.min, q.w, q.l, q.t, q.so, q.sa, q.ga, q.sv, pct(q.sv, q.sa), gaa(q.ga, q.min)]); });
@@ -271,10 +280,10 @@
     if (type === 'sk') L = L.filter(function (c) { return c.gp || c.p || c.pim || c.pre; });
     L.sort(type === 'sk' ? function (a, c) { return c.p - a.p || c.g - a.g || a.n.localeCompare(c.n); } : function (a, c) { return c.w - a.w || a.n.localeCompare(c.n); });
     function yrs(c) { var ss = c.ss.slice().sort(); if (!ss.length) return 'before 2015–16'; var f = ss[0], l = ss[ss.length - 1]; return (f === l ? sl(f) : f.slice(0, 4) + '–' + (+l.slice(0, 4) + 1).toString().slice(2)) + (c.pre ? ' †' : ''); }
-    var rows = type === 'sk' ? [['Player', 'Years', 'GP', 'G', 'A', 'PTS', 'PIM', 'GWG']] : [['Goalie', 'Years', 'GP', 'MIN', 'W', 'L', 'T', 'SO', 'SA', 'GA', 'SV', 'SV%', 'GAA']];
+    var rows = type === 'sk' ? [['Player', 'Years', 'GP', 'G', 'A', 'PTS', 'PIM']] : [['Goalie', 'Years', 'GP', 'MIN', 'W', 'L', 'T', 'SO', 'SA', 'GA', 'SV', 'SV%', 'GAA']];
     L.forEach(function (c) {
       var only = !c.ss.length;
-      rows.push(type === 'sk' ? [c.n, yrs(c), only ? '' : c.gp, c.g, c.a, c.p, only ? '' : c.pim, only ? '' : c.gwg]
+      rows.push(type === 'sk' ? [c.n, yrs(c), only ? '' : c.gp, c.g, c.a, c.p, only ? '' : c.pim]
         : [c.n, yrs(c), only ? '' : c.gp, only ? '' : c.min, c.w, c.l, c.t, only ? '' : c.so, only ? '' : c.sa, only ? '' : c.ga, only ? '' : c.sv, only ? '' : pct(c.sv, c.sa), only ? '' : gaa(c.ga, c.min)]);
     });
     if (k === 'varsity') rows.push([], ['† Includes Varsity seasons before 2015–16 from the club\'s all-time stat sheet; games played and PIM are not available for those seasons.']);
