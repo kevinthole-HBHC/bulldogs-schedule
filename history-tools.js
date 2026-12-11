@@ -329,7 +329,7 @@
     var d = f.contentWindow.document;
     d.open();
     d.write('<!doctype html><html><head><meta charset="utf-8"><title>' + esc(title) + '</title><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet"><style>' + PCSS + '</style></head><body>' +
-      '<div class="page"><div class="hd"><div class="club">Highland Bulldogs Hockey Club</div><small>highlandbulldogshockeyclub.com · printed ' + today() + '</small></div>' + body + '</div></body></html>');
+      '<div class="page"><div class="hd"><div class="club">Highland Bulldogs Hockey Club</div><small>highlandbulldogshockeyclub.com</small></div>' + body + '</div></body></html>');
     d.close();
     if (review) return;
     var w = f.contentWindow, done = 0;
