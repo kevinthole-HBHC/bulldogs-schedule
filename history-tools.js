@@ -302,22 +302,32 @@
 
   /* ---------- printing ---------- */
   var PCSS = '@page{size:letter;margin:.5in}*{box-sizing:border-box}body{font-family:Poppins,"Segoe UI",Arial,sans-serif;color:#1a1a1a;margin:0;font-size:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
-    '.bar{display:flex;gap:8px;justify-content:flex-end;padding:12px 16px;background:#f4f4f4;border-bottom:1px solid #ddd}.bar button{background:' + RED + ';color:#fff;border:0;border-radius:999px;padding:8px 18px;font:600 13px Poppins,sans-serif;cursor:pointer}.bar button.alt{background:#fff;color:' + RED + ';border:1.5px solid ' + RED + '}' +
     '.page{max-width:7.5in;margin:0 auto;padding:18px 0}.hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:4px solid ' + RED + ';padding-bottom:8px;margin-bottom:16px}.club{font:700 15px Oswald,"Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:' + RED + '}.hd small{color:#777;font-size:10px}' +
     '.top{display:grid;grid-template-columns:2.1in 1fr;gap:22px;align-items:start;margin-bottom:16px}.pic{aspect-ratio:4/5;border-radius:8px;overflow:hidden;background:#141414;display:flex;align-items:center;justify-content:center}.pic img{width:100%;height:100%;object-fit:cover;display:block}.pic span{font:56px Oswald,sans-serif;color:' + RED + '}' +
     '.kick{font:600 10px Poppins,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:' + RED + '}.name{font:700 30px/1.05 Oswald,"Arial Narrow",sans-serif;margin:4px 0 6px;text-transform:uppercase}.sub{color:#555;font-size:12px;margin-bottom:12px;line-height:1.5}' +
     '.grp{margin:0 0 10px}.gl{font:600 10px Poppins,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#555;margin:0 0 4px}.sts{display:flex;flex-wrap:wrap;gap:6px}.st{border:1px solid #ddd;border-radius:6px;padding:5px 10px;min-width:62px;text-align:center}.st b{display:block;font:18px Oswald,sans-serif}.st span{font:600 9px Poppins,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:' + RED + '}' +
     'h2{font:700 16px Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.04em;margin:16px 0 6px;color:#141414}h3{font:600 13px Oswald,sans-serif;text-transform:uppercase;margin:14px 0 4px;color:' + RED + '}h3 small{color:#888;font:400 11px Poppins,sans-serif;text-transform:none}' +
     'table{width:100%;border-collapse:collapse;font-size:11px;page-break-inside:auto}tr{page-break-inside:avoid}th{background:#141414;color:#fff;font:600 9px Poppins,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:5px 6px;text-align:center}td{padding:4px 6px;border-bottom:1px solid #eee;text-align:center}th.l,td.l{text-align:left}tbody tr:nth-child(even) td{background:#faf7f6}tr.tot td{background:#f3e5e1;font-weight:600}' +
-    '.W{color:#2e7d32;font-weight:700}.L{color:' + RED + ';font-weight:700}.T{color:#777;font-weight:700}.note{color:#777;font-size:10px;margin-top:10px}@media print{.bar{display:none}.page{padding:0}}';
+    '.W{color:#2e7d32;font-weight:700}.L{color:' + RED + ';font-weight:700}.T{color:#777;font-weight:700}.note{color:#777;font-size:10px;margin-top:10px}@media print{.page{padding:0}}';
+  /* Prints through a hidden frame on the page, so pop-up blockers don't get in the way. */
   function printDoc(title, body) {
-    var w = window.open('', '_blank');
-    if (!w) { alert('Please allow pop-ups for this site to print.'); return; }
-    w.document.open();
-    w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>' + esc(title) + '</title><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet"><style>' + PCSS + '</style></head><body>' +
-      '<div class="bar"><button class="alt" onclick="window.close()">Close</button><button onclick="window.print()">Print</button></div><div class="page"><div class="hd"><div class="club">Highland Bulldogs Hockey Club</div><small>highlandbulldogshockeyclub.com · printed ' + today() + '</small></div>' + body + '</div>' +
-      '<script>(function(){var im=[].slice.call(document.images),left=im.length;function go(){setTimeout(function(){window.focus();window.print()},350)}if(!left)return (document.fonts&&document.fonts.ready?document.fonts.ready.then(go):go());im.forEach(function(i){if(i.complete){if(--left===0)go()}else{i.onload=i.onerror=function(){if(--left===0)go()}}})})();<\/script></body></html>');
-    w.document.close();
+    var old = document.getElementById('hbt-print'); if (old) old.remove();
+    var f = document.createElement('iframe'); f.id = 'hbt-print'; f.title = title;
+    var review = !!window.__hbtNoPrint;
+    f.setAttribute('style', review ? 'position:fixed;inset:40px;width:calc(100% - 80px);height:calc(100% - 80px);z-index:99999;background:#fff;border:2px solid ' + RED + ';box-shadow:0 0 0 9999px rgba(0,0,0,.5)'
+      : 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden');
+    document.body.appendChild(f);
+    var d = f.contentWindow.document;
+    d.open();
+    d.write('<!doctype html><html><head><meta charset="utf-8"><title>' + esc(title) + '</title><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet"><style>' + PCSS + '</style></head><body>' +
+      '<div class="page"><div class="hd"><div class="club">Highland Bulldogs Hockey Club</div><small>highlandbulldogshockeyclub.com · printed ' + today() + '</small></div>' + body + '</div></body></html>');
+    d.close();
+    if (review) return;
+    var w = f.contentWindow, done = 0;
+    function go() { if (done++) return; setTimeout(function () { try { w.focus(); w.print(); } catch (e) { } setTimeout(function () { f.remove(); }, 60000); }, 300); }
+    var im = [].slice.call(d.images), left = im.length;
+    function fonts() { (d.fonts && d.fonts.ready ? d.fonts.ready : Promise.resolve()).then(go); setTimeout(go, 4000); }
+    if (!left) fonts(); else im.forEach(function (i) { if (i.complete) { if (--left === 0) fonts(); } else i.onload = i.onerror = function () { if (--left === 0) fonts(); }; });
   }
   function statBox(lab, v) { return '<div class="st"><b>' + esc(v) + '</b><span>' + lab + '</span></div>'; }
   function printProfile(pv, nm) {
