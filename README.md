@@ -9,3 +9,14 @@ When the person who set this up leaves the club, the new webmaster should get th
 calendar links in TeamSnap and replace both secrets. Nothing else needs to change.
 
 Show one team only by adding `?team=varsity` or `?team=jv` to the page address.
+
+## Print and Excel export (`history-tools.js`)
+
+Adds the print and spreadsheet buttons on the site: player profiles on the HBHC History page
+(Print profile, Print games, Export to Excel), each season page, the all-time stats pages, a
+"Download Stats" section on the History home, and a download link on the /varsity and /jv Stats and Results tabs.
+
+It is loaded by one line at the end of the header Custom HTML block in the TeamSnap site editor,
+and reads its data from `window.HBHC`, which the main site script sets at the top of `mount()`.
+It uses the same `seasons/*.json` files as the History page, so new games show up in every
+printout and spreadsheet automatically. Spreadsheets are built in the visitor's browser with SheetJS.
