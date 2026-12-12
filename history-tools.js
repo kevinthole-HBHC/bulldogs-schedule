@@ -528,3 +528,51 @@
   }
   (function wait(i) { if (start()) return; if (i < 120) setTimeout(function () { wait(i + 1); }, 250); })(0);
 })();
+
+/* Photo credit: albums.json entries with "cr" (credit) and "u" (original gallery URL) */
+(function () {
+  var map = null;
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function load() {
+    var src = (document.querySelector('script[src*="history-tools.js"]') || {}).src || '';
+    var base = src ? src.replace(/history-tools\.js.*$/, '') : 'https://kevinthole-hbhc.github.io/bulldogs-schedule/';
+    fetch(base + 'albums.json').then(function (r) { return r.json(); }).then(function (a) {
+      map = {};
+      (a.albums || []).forEach(function (x) { if (x.cr) map[x.team + '-' + x.d] = { cr: x.cr, u: x.u || '' }; });
+      fix();
+    }).catch(function () {});
+  }
+  function fix() {
+    if (!map) return;
+    var cards = document.querySelectorAll('a.hx-card[data-al]');
+    for (var i = 0; i < cards.length; i++) {
+      var c = map[cards[i].getAttribute('data-al')], ci = cards[i].querySelector('.hx-ci');
+      if (!c || !ci || ci.querySelector('.hx-cr')) continue;
+      var s = document.createElement('div'); s.className = 'hx-cr hp-s';
+      s.textContent = 'Photos: ' + c.cr + (c.u ? ' ↗' : '');
+      s.style.cssText = 'margin-top:2px;opacity:.75;';
+      if (c.u) {
+        s.style.textDecoration = 'underline'; s.style.cursor = 'pointer';
+        (function (u) { s.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); window.open(u, '_blank', 'noopener'); }); })(c.u);
+      }
+      ci.appendChild(s);
+    }
+    var g = document.getElementById('hbhc-gal');
+    if (g) {
+      var m = (location.hash || '').match(/^#photos-(.+)$/), k = m ? decodeURIComponent(m[1]) : '';
+      var gs = g.querySelector('.g-s'), cc = map[k];
+      if (gs && cc && !gs.querySelector('.g-cr')) {
+        var sp = document.createElement('span'); sp.className = 'g-cr';
+        sp.innerHTML = ' · Photos by ' + (cc.u ? '<a href="' + esc(cc.u) + '" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">' + esc(cc.cr) + ' ↗</a>' : esc(cc.cr));
+        gs.appendChild(sp);
+      }
+    }
+  }
+  function start() {
+    if (!document.body) return false;
+    new MutationObserver(function () { fix(); }).observe(document.body, { childList: true, subtree: true });
+    window.addEventListener('hashchange', function () { setTimeout(fix, 50); });
+    load(); return true;
+  }
+  (function wait(i) { if (start()) return; if (i < 120) setTimeout(function () { wait(i + 1); }, 250); })(0);
+})();
