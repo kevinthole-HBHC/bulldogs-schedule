@@ -531,14 +531,19 @@
 
 /* Photo credit: albums.json entries with "cr" (credit) and "u" (original gallery URL) */
 (function () {
-  var map = null;
+  var map = null, hosted = {};
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function load() {
     var src = (document.querySelector('script[src*="history-tools.js"]') || {}).src || '';
     var base = src ? src.replace(/history-tools\.js.*$/, '') : 'https://kevinthole-hbhc.github.io/bulldogs-schedule/';
     fetch(base + 'albums.json').then(function (r) { return r.json(); }).then(function (a) {
       map = {};
-      (a.albums || []).forEach(function (x) { if (x.cr) map[x.team + '-' + x.d] = { cr: x.cr, u: x.u || '' }; });
+      hosted = {};
+      (a.albums || []).forEach(function (x) {
+        if (x.cr) map[x.team + '-' + x.d] = { cr: x.cr, u: x.u || '' };
+        var dt = new Date(x.d + 'T12:00:00');
+        hosted[x.team + '|' + dt.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })] = 1;
+      });
       fix();
     }).catch(function () {});
   }
@@ -556,6 +561,14 @@
         (function (u) { s.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); window.open(u, '_blank', 'noopener'); }); })(c.u);
       }
       ci.appendChild(s);
+    }
+    var ext = document.querySelectorAll('a.hx-card:not([data-al])');
+    for (var j = 0; j < ext.length; j++) {
+      var tx = ext[j].textContent || '';
+      if (!/\u2197/.test(tx)) continue;
+      var tm = /varsity/i.test((ext[j].querySelector('.hx-tm') || {}).textContent || tx) ? 'varsity' : 'jv';
+      var ds = ((ext[j].querySelector('.hp-s') || {}).textContent || '').split('\u00b7')[0].trim();
+      if (hosted[tm + '|' + ds] && ext[j].style.display !== 'none') ext[j].style.display = 'none';
     }
     var g = document.getElementById('hbhc-gal');
     if (g) {
