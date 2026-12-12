@@ -507,3 +507,24 @@
 
   window.HBHCTools = { exportPlayer: exportPlayer, exportSeason: exportSeason, exportTeams: exportTeams, printProfile: printProfile, printGames: printGames };
 })();
+
+/* Past seasons: show "Photo unavailable" instead of "Photo coming soon" */
+(function () {
+  function current() { var d = new Date(), y = d.getFullYear(); if (d.getMonth() < 6) y -= 1; return y + '-' + String((y + 1) % 100).padStart(2, '0'); }
+  function fix() {
+    var cur = current();
+    var els = document.querySelectorAll('.hs-soon');
+    for (var i = 0; i < els.length; i++) {
+      var sv = els[i].closest('[data-s]');
+      var s = sv ? sv.getAttribute('data-s') : '';
+      var want = (s && s !== cur) ? 'Photo unavailable' : 'Photo coming soon';
+      if (els[i].textContent !== want) els[i].textContent = want;
+    }
+  }
+  function start() {
+    if (!document.body) return false;
+    new MutationObserver(function () { fix(); }).observe(document.body, { childList: true, subtree: true });
+    fix(); return true;
+  }
+  (function wait(i) { if (start()) return; if (i < 120) setTimeout(function () { wait(i + 1); }, 250); })(0);
+})();
