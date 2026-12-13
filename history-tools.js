@@ -541,11 +541,12 @@
       map = {};
       hosted = {}; urls = {};
       (a.albums || []).forEach(function (x) {
-        if (x.cr) map[x.team + '-' + x.d] = { cr: x.cr, u: x.u || '' };
+        if (x.cr) { var cl = [{ cr: x.cr, u: x.u || '' }]; if (x.cr2) cl.push({ cr: x.cr2, u: x.u2 || '' }); map[x.team + '-' + x.d] = cl; }
         var dt = new Date(x.d + 'T12:00:00');
         var hk = x.team + '|' + dt.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-        hosted[hk] = (hosted[hk] || '') + (x.u ? kind(x.u) || '*' : '*');
+        hosted[hk] = (hosted[hk] || '') + (x.u ? kind(x.u) || '*' : '*') + (x.u2 ? kind(x.u2) : '');
         if (x.u) urls[x.u.replace(/\/+$/, '')] = 1;
+        if (x.u2) urls[x.u2.replace(/\/+$/, '')] = 1;
       });
       fix();
     }).catch(function () {});
@@ -557,12 +558,17 @@
       var c = map[cards[i].getAttribute('data-al')], ci = cards[i].querySelector('.hx-ci');
       if (!c || !ci || ci.querySelector('.hx-cr')) continue;
       var s = document.createElement('div'); s.className = 'hx-cr hp-s';
-      s.textContent = 'Photos: ' + c.cr + (c.u ? ' ↗' : '');
       s.style.cssText = 'margin-top:2px;opacity:.75;';
-      if (c.u) {
-        s.style.textDecoration = 'underline'; s.style.cursor = 'pointer';
-        (function (u) { s.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); window.open(u, '_blank', 'noopener'); }); })(c.u);
-      }
+      s.appendChild(document.createTextNode('Photos: '));
+      c.forEach(function (it, n) {
+        if (n) s.appendChild(document.createTextNode(' & '));
+        var sp = document.createElement('span'); sp.textContent = it.cr + (it.u ? ' ↗' : '');
+        if (it.u) {
+          sp.style.textDecoration = 'underline'; sp.style.cursor = 'pointer';
+          sp.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); window.open(it.u, '_blank', 'noopener'); });
+        }
+        s.appendChild(sp);
+      });
       ci.appendChild(s);
     }
     var ext = document.querySelectorAll('a.hx-card:not([data-al])');
@@ -582,7 +588,7 @@
       var gs = g.querySelector('.g-s'), cc = map[k];
       if (gs && cc && !gs.querySelector('.g-cr')) {
         var sp = document.createElement('span'); sp.className = 'g-cr';
-        sp.innerHTML = ' · Photos by ' + (cc.u ? '<a href="' + esc(cc.u) + '" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">' + esc(cc.cr) + ' ↗</a>' : esc(cc.cr));
+        sp.innerHTML = ' · Photos by ' + cc.map(function (it) { return it.u ? '<a href="' + esc(it.u) + '" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">' + esc(it.cr) + ' ↗</a>' : esc(it.cr); }).join(' & ');
         gs.appendChild(sp);
       }
     }
