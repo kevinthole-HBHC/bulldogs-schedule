@@ -21,7 +21,7 @@
 
   function B() { return window.HBHC || null; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function sl(s) { return String(s).replace('-', '–'); }
+  function sl(s) { return String(s) === '2020-21' ? '2021' : String(s).replace('-', '–'); }
   function n(v) { return v || 0; }
   function num(v) { return v == null || v === '' ? '' : v; }
   function pct(sv, sa) { return sa ? Math.round(sv / sa * 1000) / 1000 : ''; }
@@ -600,4 +600,26 @@
     load(); return true;
   }
   (function wait(i) { if (start()) return; if (i < 120) setTimeout(function () { wait(i + 1); }, 250); })(0);
+})();
+
+/* The 2020-21 season was played entirely in spring/summer 2021 (COVID delay), so it is shown as "2021".
+   Display only: data keys, file names and page anchors keep "2020-21". */
+(function () {
+  if (window.__hbhc2021) return; window.__hbhc2021 = 1;
+  var RE = /\b2020\s*[-\u2013\u2014]\s*(?:20)?21\b/g;
+  function fixNode(root) {
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), t, L = [];
+    while ((t = w.nextNode())) { var p = t.parentNode; if (p && /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)) continue; RE.lastIndex = 0; if (RE.test(t.nodeValue)) L.push(t); }
+    L.forEach(function (n) { n.nodeValue = n.nodeValue.replace(RE, '2021'); });
+    var a = root.querySelectorAll ? root.querySelectorAll('[aria-label],[title]') : [];
+    for (var i = 0; i < a.length; i++) ['aria-label', 'title'].forEach(function (k) { var v = a[i].getAttribute(k); if (v && /2020\s*[-\u2013]\s*(?:20)?21/.test(v)) a[i].setAttribute(k, v.replace(RE, '2021')); });
+  }
+  function go() {
+    if (!document.body) return false;
+    fixNode(document.body);
+    var busy = false;
+    new MutationObserver(function () { if (busy) return; busy = true; setTimeout(function () { fixNode(document.body); busy = false; }, 30); }).observe(document.body, { childList: true, subtree: true, characterData: true });
+    return true;
+  }
+  (function wait(i) { if (go()) return; if (i < 120) setTimeout(function () { wait(i + 1); }, 250); })(0);
 })();
