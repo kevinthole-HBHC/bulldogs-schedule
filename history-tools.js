@@ -623,3 +623,46 @@
   }
   (function wait(i) { if (go()) return; if (i < 120) setTimeout(function () { wait(i + 1); }, 250); })(0);
 })();
+
+/* Program Book links: team pages (next to Schedule / Coaches / Game Sheets) and history season pages.
+   Add a season here when its program book is posted on /program-book. */
+(function () {
+  if (window.__hbhcPB) return; window.__hbhcPB = 1;
+  var PB = { '2026-27': 1, '2025-26': 1 };
+  function seasonOf(el) {
+    var m = ((el && el.textContent) || '').match(/(20\d\d)\s*[-–]\s*(\d\d)/);
+    return m ? m[1] + '-' + m[2] : '';
+  }
+  function link(s) {
+    var a = document.createElement('a');
+    a.className = 'hb-pb';
+    a.href = '/program-book#' + s;
+    a.textContent = s.replace('-', '–') + ' Program Book';
+    return a;
+  }
+  function fix() {
+    var tops = document.querySelectorAll('.ht-top');
+    for (var i = 0; i < tops.length; i++) {
+      var top = tops[i];
+      if (top.querySelector('.hb-pb')) continue;
+      var s = seasonOf(top.querySelector('.ht-kicker'));
+      if (!PB[s]) continue;
+      var row = top.querySelector('.ht-links');
+      if (!row) {
+        var co = top.querySelector('.ht-coaches');
+        if (!co || !co.parentNode) continue;
+        row = document.createElement('div'); row.className = 'ht-links';
+        co.parentNode.appendChild(row);
+      }
+      row.appendChild(link(s));
+    }
+  }
+  function go() {
+    if (!document.body) return false;
+    fix();
+    var busy = false;
+    new MutationObserver(function () { if (busy) return; busy = true; setTimeout(function () { fix(); busy = false; }, 60); }).observe(document.body, { childList: true, subtree: true });
+    return true;
+  }
+  (function wait(i) { if (go()) return; if (i < 120) setTimeout(function () { wait(i + 1); }, 250); })(0);
+})();
