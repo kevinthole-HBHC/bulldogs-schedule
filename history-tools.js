@@ -531,18 +531,21 @@
 
 /* Photo credit: albums.json entries with "cr" (credit) and "u" (original gallery URL) */
 (function () {
-  var map = null, hosted = {};
+  var map = null, hosted = {}, urls = {};
+  function kind(u) { return /goo\.gl|google\./i.test(u) ? 'g' : /hgfphoto/i.test(u) ? 'h' : /shutterfly/i.test(u) ? 's' : ''; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function load() {
     var src = (document.querySelector('script[src*="history-tools.js"]') || {}).src || '';
     var base = src ? src.replace(/history-tools\.js.*$/, '') : 'https://kevinthole-hbhc.github.io/bulldogs-schedule/';
     fetch(base + 'albums.json').then(function (r) { return r.json(); }).then(function (a) {
       map = {};
-      hosted = {};
+      hosted = {}; urls = {};
       (a.albums || []).forEach(function (x) {
         if (x.cr) map[x.team + '-' + x.d] = { cr: x.cr, u: x.u || '' };
         var dt = new Date(x.d + 'T12:00:00');
-        hosted[x.team + '|' + dt.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })] = 1;
+        var hk = x.team + '|' + dt.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+        hosted[hk] = (hosted[hk] || '') + (x.u ? kind(x.u) || '*' : '*');
+        if (x.u) urls[x.u.replace(/\/+$/, '')] = 1;
       });
       fix();
     }).catch(function () {});
@@ -568,7 +571,10 @@
       if (!/\u2197/.test(tx)) continue;
       var tm = /varsity/i.test((ext[j].querySelector('.hx-tm') || {}).textContent || tx) ? 'varsity' : 'jv';
       var ds = ((ext[j].querySelector('.hp-s') || {}).textContent || '').split('\u00b7')[0].trim();
-      if (hosted[tm + '|' + ds] && ext[j].style.display !== 'none') ext[j].style.display = 'none';
+      var hv = hosted[tm + '|' + ds] || '', href = (ext[j].getAttribute('href') || '').replace(/\/+$/, '');
+      var tk = /google/i.test(tx) ? 'g' : /hgf/i.test(tx) ? 'h' : /shutterfly/i.test(tx) ? 's' : (kind(href) || '?');
+      var hide = urls[href] || (hv && (hv.indexOf('*') >= 0 || hv.indexOf(tk) >= 0));
+      if (hide && ext[j].style.display !== 'none') ext[j].style.display = 'none';
     }
     var g = document.getElementById('hbhc-gal');
     if (g) {
