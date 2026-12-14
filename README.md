@@ -31,9 +31,11 @@ A new recap is matched to its game automatically when its first line is the game
 For a post covering two games, or one that isn't found, add a line to `recaps.csv`:
 post address, team, and the GameSheet game id(s).
 
-## Team logos (`logos.json`)
+## Team logos (`logos.json`, `logos/`)
 
-The strip shows each team's logo from GameSheet (MVCHA season standings) instead of the lettered circle.
-`logos.json` lists logo image links by team (varsity / jv) and name, plus short names TeamSnap uses
-(EAWR, FBWTL). A team with no entry, or an image that fails to load, falls back to the lettered circle.
-For a new season or a new opponent, copy the logo links from the GameSheet standings page into this file.
+The strip shows each team's logo instead of the lettered circle. The logos are hosted here in `logos/`
+(128px transparent PNGs, trimmed and centered so they sit on the strip's dark background without white boxes).
+`logos/original/` keeps the files as downloaded from GameSheet; `scripts/make_logos.py` rebuilds `logos/`
+from them (run it from the repo root). `logos.json` maps team (varsity / jv) and name to a logo file, plus the
+short names TeamSnap uses (EAWR, FBWTL). A team with no entry, or a missing image, falls back to the lettered circle.
+To add a team: save its logo in `logos/original/`, add a line for it in `make_logos.py`, rerun, and add it to `logos.json`.
