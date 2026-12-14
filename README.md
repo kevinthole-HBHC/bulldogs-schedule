@@ -20,3 +20,13 @@ It is loaded by one line at the end of the header Custom HTML block in the TeamS
 and reads its data from `window.HBHC`, which the main site script sets at the top of `mount()`.
 It uses the same `seasons/*.json` files as the History page, so new games show up in every
 printout and spreadsheet automatically. Spreadsheets are built in the visitor's browser with SheetJS.
+
+## Game recap score header and box score (`history-tools.js` + `recaps.csv`)
+
+Recap posts get a score header under the date line and a box score (line score, goalies, Highland skaters)
+above "Watch the Replay". Everything comes from `seasons/*.json` and `scores.csv`; nothing is typed into the post.
+
+A new recap is matched to its game automatically when its first line is the game date
+(for example "December 13, 2026 · R.P. Lumber Center") and its title says JV or Varsity.
+For a post covering two games, or one that isn't found, add a line to `recaps.csv`:
+post address, team, and the GameSheet game id(s).
