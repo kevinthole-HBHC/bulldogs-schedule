@@ -30,3 +30,10 @@ A new recap is matched to its game automatically when its first line is the game
 (for example "December 13, 2026 · R.P. Lumber Center") and its title says JV or Varsity.
 For a post covering two games, or one that isn't found, add a line to `recaps.csv`:
 post address, team, and the GameSheet game id(s).
+
+## Team logos (`logos.json`)
+
+The strip shows each team's logo from GameSheet (MVCHA season standings) instead of the lettered circle.
+`logos.json` lists logo image links by team (varsity / jv) and name, plus short names TeamSnap uses
+(EAWR, FBWTL). A team with no entry, or an image that fails to load, falls back to the lettered circle.
+For a new season or a new opponent, copy the logo links from the GameSheet standings page into this file.
