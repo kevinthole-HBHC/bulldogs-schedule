@@ -38,6 +38,8 @@ border-right:1px solid var(--line); line-height:1; text-transform:uppercase; bac
 .hb-badge.us{background:var(--red)}
 .hb-badge.dark{background:#0B0C0E; border:1px solid #3A3F46}
 .hb-badge.light{background:#F2F3F5; color:#16181C}
+.hb-badge.logo{background:#fff; padding:2px; box-sizing:border-box; overflow:hidden}
+.hb-badge.logo img{width:100%; height:100%; object-fit:contain; display:block}
 .hb-name{overflow:hidden; text-overflow:ellipsis}
 .hb-row.us .hb-name{color:#fff}
 .hb-row .side{margin-left:auto; font-size:12px; font-weight:600; color:var(--muted); letter-spacing:.04em}
@@ -122,12 +124,24 @@ var C = HB.CONFIG, esc = HB.esc;
 function badge(text, us, extra){
 return '<span class="hb-badge' + (us ? ' us' : '') + (extra ? ' ' + extra : '') + (text.length > 3 ? ' long' : '') + '">' + esc(text) + '</span>';
 }
+// team logos from logos.json (GameSheet); falls back to the lettered circle when a team has no logo or the image fails
+var LOGOS = null;
+function logoFor(team, name){
+if (!LOGOS || !name) return "";
+var k = String(name).toLowerCase().replace(/\s+/g," ").trim(), t = String(team || "").toLowerCase();
+k = (LOGOS.alias || {})[k] || k;
+return ((LOGOS[t] || {})[k]) || ((LOGOS.varsity || {})[k]) || ((LOGOS.jv || {})[k]) || "";
+}
+function logoBadge(text, us, url){
+if (!url) return badge(text, us);
+return '<span class="hb-badge logo' + (us ? ' us' : '') + '"><img src="' + esc(url) + '" alt="" loading="lazy" onerror="var b=this.parentNode;b.className=\'hb-badge' + (us ? ' us' : '') + '\';b.textContent=\'' + esc(text).replace(/'/g,"") + '\'"></span>';
+}
 function row(isUs, g){
 var scored = g.result != null, mine = isUs ? g.us : g.them, theirs = isUs ? g.them : g.us;
 var cls = "hb-row" + (isUs ? " us" : "") + (scored ? (mine > theirs ? " win" : mine < theirs ? " lose" : "") : "");
 var right = scored ? '<span class="score">' + mine + '</span>' : (isUs ? '<span class="side">' + (g.home ? 'HOME' : 'AWAY') + '</span>' : '');
 var name = isUs ? C.US_NAME : g.opp;
-return '<div class="' + cls + '">' + badge(isUs ? C.US_ABBR : g.oppAbbr, isUs) + '<span class="hb-name">' + esc(name) + '</span>' + right + '</div>';
+return '<div class="' + cls + '">' + logoBadge(isUs ? C.US_ABBR : g.oppAbbr, isUs, logoFor(g.team, name)) + '<span class="hb-name">' + esc(name) + '</span>' + right + '</div>';
 }
 // club-wide events (e.g. Alumni Dark Jersey vs Alumni Light Jersey): both sides by name, no Highland row
 function clubRow(name, mine, theirs, g){
@@ -232,7 +246,8 @@ return '<div class="' + cls + '" data-g="' + gi + '">'
 + '</div>';
 }
 
-HB.loadGames().then(function(games){
+Promise.all([HB.loadGames(), fetch('logos.json', {cache:'no-cache'}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; })]).then(function(res){
+var games = res[0]; LOGOS = res[1];
 if (ONLY) games = games.filter(function(g){ return !g.team || g.team.toLowerCase() === ONLY; });
 if (!games.length){ track.innerHTML = '<div class="hb-msg">No games scheduled yet.</div>'; return; }
 function render(){
