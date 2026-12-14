@@ -666,3 +666,165 @@
   }
   (function wait(i) { if (go()) return; if (i < 120) setTimeout(function () { wait(i + 1); }, 250); })(0);
 })();
+
+/* Game recap posts: score header under the date line and a box score above "Watch the Replay".
+   Games come from recaps.csv (post address -> GameSheet game ids), or automatically from the post's
+   first line ("December 13, 2026 · ...") plus "JV" or "Varsity" in the title. Data: seasons/*.json, scores.csv. */
+(function () {
+  if (window.__hbhcRecap) return; window.__hbhcRecap = 1;
+  var MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  var TN = { varsity: 'Varsity', jv: 'JV' };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function base() {
+    var src = (document.querySelector('script[src*="history-tools.js"]') || {}).src || '';
+    return src ? src.replace(/history-tools\.js.*$/, '') : 'https://kevinthole-hbhc.github.io/bulldogs-schedule/';
+  }
+  function txt(u) { return fetch(base() + u, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }); }
+  var SC = {};
+  function seasonOf(d) { var y = +d.slice(0, 4), m = +d.slice(5, 7); var a = m >= 8 ? y : y - 1; return a + '-' + String((a + 1) % 100).padStart(2, '0'); }
+  function season(k, s) {
+    var id = k + '-' + s;
+    if (!SC[id]) SC[id] = fetch(base() + 'seasons/' + id + '.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).catch(function () { return null; });
+    return SC[id];
+  }
+  function slug() { return decodeURIComponent(location.pathname.replace(/^\/+|\/+$/g, '')).toLowerCase(); }
+  function body() {
+    var row = document.querySelector('.blog-post-row'); if (!row) return null;
+    var best = null, ps = row.querySelectorAll('.dmNewParagraph');
+    for (var i = 0; i < ps.length; i++) if (!best || ps[i].children.length > best.children.length) best = ps[i];
+    return best && best.children.length > 3 ? best : null;
+  }
+  function oppName(o) { return String(o || '').replace(/\s+(Varsity|JV)$/i, ''); }
+  function rec(J, g) {
+    var w = 0, l = 0, t = 0;
+    J.games.forEach(function (x) { if (x.d <= g.d && x.r) { if (x.r === 'W') w++; else if (x.r === 'L') l++; else t++; } });
+    return w + '-' + l + '-' + t;
+  }
+  function fmtDate(d) { var x = new Date(d + 'T12:00:00'); return DOW[x.getDay()] + ', ' + MON[x.getMonth()].slice(0, 3) + ' ' + x.getDate(); }
+  function cols(g) {
+    var per = g.per || [], keep = [];
+    per.forEach(function (p, i) {
+      if (p === 'F') return;
+      if (/^[123]$/.test(p)) { keep.push(i); return; }
+      var v = [g.hp, g.op, g.hsh, g.osh].some(function (a) { return a && +a[i] > 0; });
+      if (v) keep.push(i);
+    });
+    return keep;
+  }
+  function css() {
+    if (document.getElementById('hb-recap-css')) return;
+    var s = document.createElement('style'); s.id = 'hb-recap-css';
+    s.textContent = '.hb-rh{background:#111;color:#fff;border-radius:10px;padding:16px 20px;margin:14px 0 18px;font-family:inherit}' +
+      '.hb-rh+.hb-rh{margin-top:-8px}.hb-rh .r1{display:flex;align-items:center;justify-content:space-between;gap:10px}' +
+      '.hb-rh .tm{flex:1;text-align:center;min-width:0}.hb-rh .tn{font-size:15px;color:#ddd;line-height:1.25}.hb-rh .tr{font-size:12px;color:#888;margin-top:2px}' +
+      '.hb-rh .sc{text-align:center;white-space:nowrap}.hb-rh .sn{font-size:40px;font-weight:700;line-height:1.1;letter-spacing:.03em}.hb-rh .sn span{color:#666;margin:0 4px}' +
+      '.hb-rh .fl{display:inline-block;font-size:11px;letter-spacing:.08em;padding:2px 9px;border-radius:10px;background:#9b270c;color:#fff;margin-top:2px}.hb-rh .fl.L,.hb-rh .fl.T{background:#444}' +
+      '.hb-rh .mt{font-size:13px;color:#999;text-align:center;margin-top:10px}.hb-rh .bt{text-align:center;margin-top:10px}' +
+      '.hb-rh .bt a{display:inline-block;font-size:13px;background:#9b270c;color:#fff!important;text-decoration:none!important;padding:6px 14px;border-radius:6px}' +
+      '.hb-bx{margin:18px 0 22px;border-top:3px solid #9b270c;padding-top:10px}.hb-bx h4.hb-bh{margin:0 0 8px}.hb-bx .gl{font-size:14px;font-weight:700;margin:12px 0 4px}' +
+      '.hb-bx .tw{overflow-x:auto;margin:0 0 12px}.hb-bx table{width:100%;border-collapse:collapse;font-size:14px}' +
+      '.hb-bx th,.hb-bx td{padding:5px 8px;text-align:center;border-bottom:1px solid #e3e3e3;white-space:nowrap}.hb-bx th{font-size:12px;color:#777;font-weight:600;background:#f6f6f6}' +
+      '.hb-bx td:first-child,.hb-bx th:first-child{text-align:left}.hb-bx tr.hl td{font-weight:700}' +
+      '@media(max-width:600px){.hb-rh{padding:14px 12px}.hb-rh .sn{font-size:32px}.hb-rh .tn{font-size:13px}.hb-bx table{font-size:13px}.hb-bx th,.hb-bx td{padding:4px 5px}}';
+    document.head.appendChild(s);
+  }
+  function header(k, J, g, vid) {
+    var me = '<div class="tm"><div class="tn">Highland ' + TN[k] + '</div><div class="tr">' + rec(J, g) + '</div></div>';
+    var op = '<div class="tm"><div class="tn">' + esc(oppName(g.opp)) + '</div></div>';
+    var sc = g.home ? [g.os, g.hs] : [g.hs, g.os];
+    var ot = (g.per || []).indexOf('SO') >= 0 && g.hp && g.hp[(g.per || []).indexOf('SO')] != null ? '/SO' : cols(g).some(function (i) { return /OT/.test(g.per[i]); }) ? '/OT' : '';
+    var mid = '<div class="sc"><div class="sn">' + sc[0] + '<span>–</span>' + sc[1] + '</div><div class="fl ' + g.r + '">FINAL' + ot + ' · ' + g.r + '</div></div>';
+    var r1 = g.home ? op + mid + me : me + mid + op;
+    var hs = g.hsh && g.hsh.length ? g.hsh[g.hsh.length - 1] : null, os = g.osh && g.osh.length ? g.osh[g.osh.length - 1] : null;
+    var meta = [fmtDate(g.d), esc(g.rk || ''), hs != null && os != null ? 'Shots ' + hs + '–' + os : ''].filter(Boolean).join(' · ');
+    var bt = vid ? '<div class="bt"><a href="' + esc(vid) + '" target="_blank" rel="noopener">▶ Watch the replay</a></div>' : '';
+    var d = document.createElement('div'); d.className = 'hb-rh';
+    d.innerHTML = '<div class="r1">' + r1 + '</div><div class="mt">' + meta + '</div>' + bt;
+    return d;
+  }
+  function box(k, g, multi) {
+    var c = cols(g), opp = esc(oppName(g.opp)), me = 'Highland ' + TN[k];
+    var lab = function (p) { return /^[123]$/.test(p) ? ['1st', '2nd', '3rd'][p - 1] : p; };
+    function line(name, sc, sh, tot, totsh) {
+      return '<tr><td>' + name + '</td>' + c.map(function (i) { return '<td>' + (sc && sc[i] != null ? sc[i] : '') + '</td>'; }).join('') + '<td><b>' + tot + '</b></td><td>' + (totsh != null ? totsh : '') + '</td></tr>';
+    }
+    var last = function (a) { return a && a.length ? a[a.length - 1] : null; };
+    var h = (multi ? '<div class="gl">' + fmtDate(g.d) + ' vs ' + opp + '</div>' : '') +
+      '<div class="tw"><table><tr><th>Team</th>' + c.map(function (i) { return '<th>' + lab(g.per[i]) + '</th>'; }).join('') + '<th>T</th><th>SOG</th></tr>' +
+      line(me, g.hp, g.hsh, g.hs, last(g.hsh)) + line(opp, g.op, g.osh, g.os, last(g.osh)) + '</table></div>';
+    var gl = [];
+    (g.hg || []).forEach(function (x) { gl.push([x[1] + ' (' + TN[k] + ')', x]); });
+    (g.og || []).forEach(function (x) { gl.push([x[1] + ' (' + opp + ')', x]); });
+    if (gl.length) {
+      h += '<div class="tw"><table><tr><th>Goalie</th><th>MIN</th><th>SA</th><th>SV</th><th>GA</th><th>SV%</th><th>DEC</th></tr>' + gl.map(function (r) {
+        var x = r[1], sa = +x[4] || 0, sv = +x[6] || 0;
+        return '<tr><td>' + esc(r[0]) + '</td><td>' + (x[2] != null ? x[2] : '') + '</td><td>' + sa + '</td><td>' + sv + '</td><td>' + (x[5] != null ? x[5] : '') + '</td><td>' + (sa ? (sv / sa).toFixed(3).replace(/^0/, '') : '–') + '</td><td>' + esc(x[3] || '') + '</td></tr>';
+      }).join('') + '</table></div>';
+    }
+    if (g.hsk && g.hsk.length) {
+      var sk = g.hsk.slice().sort(function (a, b) { return (b[4] - a[4]) || (b[2] - a[2]) || (+a[0] - +b[0]); });
+      h += '<div class="tw"><table><tr><th>' + esc(me) + '</th><th>G</th><th>A</th><th>P</th><th>PIM</th></tr>' + sk.map(function (x) {
+        return '<tr' + (x[4] > 0 ? ' class="hl"' : '') + '><td>#' + esc(x[0]) + ' ' + esc(x[1]) + '</td><td>' + x[2] + '</td><td>' + x[3] + '</td><td>' + x[4] + '</td><td>' + (x[5] || 0) + '</td></tr>';
+      }).join('') + '</table></div>';
+    }
+    return h;
+  }
+  function parseCsv(t) {
+    var m = {};
+    t.split(/\r?\n/).forEach(function (l) { if (!l.trim() || l.charAt(0) === '#') return; var p = l.split(','); if (p.length >= 3) m[p[0].trim().toLowerCase()] = { k: p[1].trim().toLowerCase(), ids: p[2].trim().split(/\s+/) }; });
+    return m;
+  }
+  function videos(t) {
+    var v = {};
+    t.split(/\r?\n/).forEach(function (l) { if (!l.trim() || l.charAt(0) === '#') return; var p = l.split(','), u = ''; p.forEach(function (x) { if (/^https?:/.test(x.trim())) u = x.trim(); }); if (u && p[1]) v[p[0].trim() + '|' + p[1].trim().toLowerCase()] = u; });
+    return v;
+  }
+  function auto(B) {
+    var first = B.children[0], m = first && first.textContent.match(/(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),\s*(20\d\d)/);
+    if (!m) return null;
+    var d = m[3] + '-' + String(MON.indexOf(m[1]) + 1).padStart(2, '0') + '-' + String(m[2]).padStart(2, '0');
+    var t = (document.title || '') + ' ' + ((document.querySelector('h1') || {}).textContent || '');
+    var ks = /\bJV\b/.test(t) ? ['jv'] : /Varsity/i.test(t) ? ['varsity'] : ['varsity', 'jv'];
+    return { d: d, ks: ks };
+  }
+  function run() {
+    var B = body(); if (!B || B.querySelector('.hb-rh') || B.__hbRecap) return !!B;
+    B.__hbRecap = 1;
+    Promise.all([txt('recaps.csv').then(parseCsv).catch(function () { return {}; }), txt('scores.csv').then(videos).catch(function () { return {}; })]).then(function (r) {
+      var map = r[0], vid = r[1], e = map[slug()], jobs;
+      if (e) {
+        var y = new Date().getFullYear(), ss = [];
+        for (var a = y - 1; a >= 2015; a--) ss.push(a + '-' + String((a + 1) % 100).padStart(2, '0'));
+        ss.unshift(y + '-' + String((y + 1) % 100).padStart(2, '0'));
+        jobs = (function find(i) {
+          if (i >= ss.length) return Promise.resolve([]);
+          return season(e.k, ss[i]).then(function (J) {
+            var gs = J ? e.ids.map(function (id) { return J.games.filter(function (g) { return String(g.id) === id; })[0]; }).filter(Boolean) : [];
+            return gs.length ? gs.map(function (g) { return [e.k, J, g]; }) : find(i + 1);
+          });
+        })(0);
+      } else {
+        var a = auto(B); if (!a) return;
+        jobs = Promise.all(a.ks.map(function (k) { return season(k, seasonOf(a.d)).then(function (J) { return J ? J.games.filter(function (g) { return g.d === a.d; }).map(function (g) { return [k, J, g]; }) : []; }); }))
+          .then(function (l) { var f = [].concat.apply([], l); return f.length === 1 ? f : []; });
+      }
+      return jobs.then(function (G) {
+        if (!G.length || B.querySelector('.hb-rh')) return;
+        css();
+        var first = B.children[0], anchor = first && /\b20\d\d\b/.test(first.textContent) && first.textContent.length < 120 ? first : null;
+        var ref = anchor ? anchor.nextSibling : B.firstChild;
+        G.forEach(function (x) { B.insertBefore(header(x[0], x[1], x[2], vid[x[2].d + '|' + TN[x[0]].toLowerCase()]), ref); });
+        var bx = document.createElement('div'); bx.className = 'hb-bx';
+        bx.innerHTML = '<h4 class="hb-bh">Box Score</h4>' + G.map(function (x) { return box(x[0], x[2], G.length > 1); }).join('');
+        var hs = B.querySelectorAll('h1,h2,h3,h4,h5'), at = null;
+        for (var i = 0; i < hs.length && !at; i++) if (/^watch the replay/i.test(hs[i].textContent.trim())) at = hs[i];
+        for (i = 0; i < hs.length && !at; i++) if (/^up next/i.test(hs[i].textContent.trim())) at = hs[i];
+        var h4 = B.querySelector('h4'); if (h4) bx.querySelector('h4').className = 'hb-bh ' + h4.className;
+        if (at) B.insertBefore(bx, at); else B.appendChild(bx);
+      });
+    }).catch(function () {});
+    return true;
+  }
+  (function wait(i) { if (run()) return; if (i < 60) setTimeout(function () { wait(i + 1); }, 250); })(0);
+})();

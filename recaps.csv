@@ -1,0 +1,24 @@
+# Which game(s) each game recap post covers. Used by the score header and box score on recap posts.
+# post address (the part after highlandbulldogshockeyclub.com/), team (varsity or jv), GameSheet game id(s) separated by spaces
+# A new recap usually needs no line here: if the post's first line is the game date (for example "December 13, 2026 · R.P. Lumber Center")
+# and the title says JV or Varsity, the game is found automatically. Add a line only for posts that cover two games or are not found.
+schmitt-scores-twice-including-a-shorthanded-goal-as-hbhc-jv-beats-edwardsville-south-41,jv,3112941
+renko-scores-twice-as-short-handed-hbhc-jv-rallies-to-33-tie-with-freeburg-waterloo,jv,3112936
+hicks-scores-twice-gunter-adds-three-points-as-hbhc-varsity-tops-bethalto-63,varsity,3143515
+landon-hicks-scores-four-as-hbhc-varsity-rallies-past-rival-triad-53,varsity,3143506
+hbhc-jv-outshoots-edwardsville-north-but-falls-40,jv,3112928
+shorthanded-hbhc-jv-falls-30-to-alton-as-jaxton-ohren-steps-in-as-ebug,jv,3112923
+frey-blanks-unbeaten-columbia-as-hbhc-varsity-rolls-to-50-victory,varsity,3143501
+lucas-frey-blanks-belleville-as-hbhc-varsity-wins-30,varsity,3143498
+hbhc-jv-rolls-past-mascoutah-12-2-behind-three-hat-tricks,jv,3112919
+hbhc-varsity-s-unbeaten-start-to-the-season-ends-in-32-loss-to-o-fallon,varsity,3143482
+hbhc-jv-sweeps-the-weekend-with-back-to-back-shutouts,jv,3112904 3112907
+lucas-frey-blanks-freeburg-waterloo-as-hbhc-varsity-moves-to-6-0-0,varsity,3143469
+hbhc-jv-falls-31-at-bethalto-despite-outshooting-hosts,jv,3112890
+highland-dodges-a-bullet-in-granite-city-hoyts-late-goal-lifts-bulldogs-past-warriors,varsity,3143462
+resmann-jr-scores-four-goals-and-five-points-hicks-adds-four-points-as-hbhc-varsity-blanks-eawr-roxana-90,varsity,3143461
+luke-gunter-scores-four-as-hbhc-varsity-tops-collinsville-94,varsity,3143456
+hbhc-jv-battles-belleville-to-33-tie-in-home-opener,jv,3112888
+luke-gunter-hat-trick-powers-hbhc-varsity-past-vianney-51,varsity,3143449
+hbhc-varsity-blacks-out-the-rink-in-90-home-opener-win-over-mascoutah,varsity,3143441
+hbhc-jv-opens-season-with-32-road-win-at-east-alton-wood-river,jv,3112866
