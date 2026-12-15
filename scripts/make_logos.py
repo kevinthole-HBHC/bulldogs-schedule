@@ -102,11 +102,11 @@ def bright_bbox(im, thr=200):
     return g.getbbox()
 
 
-def on_white(im, shape='round', margin=0.06, r=0.16):
+def on_white(im, shape='round', margin=0.06, r=0.16, grow=1.18):
     """Put artwork (transparent background) on a white rounded square or disc."""
     im = im.crop(alpha_bbox(im))
     if shape == 'disc':
-        side = int(max(im.size) * (1 + 2 * margin) * 1.18)
+        side = int(max(im.size) * (1 + 2 * margin) * grow)
         back = Image.new('RGBA', (side, side), (0, 0, 0, 0))
         m = Image.new('L', (side * 4, side * 4), 0)
         ImageDraw.Draw(m).ellipse((0, 0, side * 4 - 1, side * 4 - 1), fill=255)
@@ -130,14 +130,25 @@ def key_out(im, test):
     return im
 
 
+def purple_to_white(im, lo=40, span=60):
+    """Fade the shirt purple to white (keeps thin white/black detail like feathers)."""
+    px = im.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            r, g, b, a = px[x, y]
+            k = min(1.0, max(0.0, (b - g - lo) / span))
+            px[x, y] = (round(r + (255 - r) * k), round(g + (255 - g) * k), round(b + (255 - b) * k), a)
+    return im
+
+
 def make():
     out = {}
-    out['alton'] = fit(load('alton'))
+    out['alton'] = fit(on_white(load('alton'), shape='disc', margin=0.07, grow=1.0))
     out['belleville'] = fit(circle(load('belleville'), inset=1))
     be = flood_clear(load('bethalto'), tol=70)          # drop the dark backdrop around the eagle
     out['bethalto'] = fit(on_white(be, margin=0.05, r=0.14))
-    # chief-C only: the white disc inside the COLLINSVILLE HOCKEY ring
-    out['collinsville'] = fit(circle(load('collinsville').convert('RGBA'), (111 - 73, 121 - 73, 111 + 73, 121 + 73)))
+    # chief-C only, from kahokathletics.com (transparent), on a white disc
+    out['collinsville'] = fit(on_white(load('collinsville-c'), shape='disc', margin=0.02, grow=1.12))
     out['columbia'] = fit(load('columbia'))
     eawr = load('east-alton-wood-river')
     bb = bright_bbox(eawr, 150)
@@ -145,7 +156,7 @@ def make():
     r = max(bb[2] - bb[0], bb[3] - bb[1]) / 2 + 1
     out['east-alton-wood-river'] = fit(circle(eawr, (int(cx - r), int(cy - r), int(cx + r), int(cy + r))))
     out['edwardsville'] = fit(load('edwardsville'))
-    out['freeburg-waterloo'] = fit(load('freeburg-waterloo-site'))   # from ragingbulldogshockey.com (cleaner than GameSheet's)
+    out['freeburg-waterloo'] = fit(on_white(load('freeburg-waterloo-site'), shape='disc', margin=0.04, grow=1.0))   # from ragingbulldogshockey.com (cleaner than GameSheet's)
     out['granite-city'] = fit(on_white(load('granite-city'), margin=0.07, r=0.16))
     hl = load('highland')
     hl = hl.crop(alpha_bbox(hl))
@@ -164,8 +175,8 @@ def make():
     hl = hl.resize((round(hl.width * k), round(hl.height * k)), Image.LANCZOS)
     disc.paste(hl, ((disc.width - hl.width) // 2, (disc.height - hl.height) // 2), hl)
     out['highland'] = fit(disc)
-    # just the M with the feather, on a rounded square of the team's own purple
-    out['mascoutah'] = fit(rounded(load('mascoutah'), (54, 110, 131, 172), r=0.2))
+    # just the M with the feather; shirt purple faded to white, on a white rounded square like Vianney
+    out['mascoutah'] = fit(rounded(purple_to_white(load('mascoutah').crop((54, 110, 131, 172)), lo=35, span=45), r=0.16))
     out['o-fallon'] = fit(load('o-fallon'))
     out['triad'] = fit(flood_clear(load('triad'), tol=60))
     vi = load('vianney')
