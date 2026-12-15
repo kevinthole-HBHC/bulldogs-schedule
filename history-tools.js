@@ -961,3 +961,99 @@
   }
   (function wait(i) { if (start()) return; if (i < 120) setTimeout(function () { wait(i + 1); }, 250); })(0);
 })();
+
+/* ---- Game-day "Watch Live" button in the header ----
+   Shows on the day of any HBHC game (from games.ics), until 3 hours after the start.
+   Games marked canceled/postponed in scores.csv are skipped. Test with ?hbtestlive=1 */
+(function () {
+  if (window.__hbhcLive) return; window.__hbhcLive = 1;
+  var FB = 'https://www.facebook.com/HighlandBulldogsHockey/';
+  function base() {
+    var s = document.querySelector('script[src*="history-tools.js"]'), src = s && s.src;
+    return src ? src.replace(/history-tools\.js.*$/, '') : 'https://kevinthole-hbhc.github.io/bulldogs-schedule/';
+  }
+  function get(u) { return fetch(base() + u, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }); }
+  function ymd(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function teamOf(s) { return /\bJV\b/i.test(s) ? 'jv' : /varsity/i.test(s) ? 'varsity' : 'other'; }
+  function games(ics, csv) {
+    var off = {};
+    csv.split(/\r?\n/).forEach(function (l) {
+      var c = l.split(','); if (c.length > 2 && /^(canceled|cancelled|postponed|ppd)$/i.test((c[2] || '').trim())) off[c[0].trim() + '|' + c[1].trim().toLowerCase()] = 1;
+    });
+    var out = [];
+    ics.replace(/\r\n[ \t]/g, '').split('BEGIN:VEVENT').slice(1).forEach(function (ev) {
+      var m = ev.match(/DTSTART[^:\n]*:(\d{8}T\d{6}Z?)/), sm = ev.match(/SUMMARY:(.*)/); if (!m) return;
+      var t = m[1], d = new Date(Date.UTC(+t.slice(0, 4), +t.slice(4, 6) - 1, +t.slice(6, 8), +t.slice(9, 11), +t.slice(11, 13)));
+      if (!/Z$/.test(t)) d = new Date(+t.slice(0, 4), +t.slice(4, 6) - 1, +t.slice(6, 8), +t.slice(9, 11), +t.slice(11, 13));
+      var s = sm ? sm[1] : '';
+      if (off[ymd(d) + '|' + teamOf(s)]) return;
+      out.push({ d: d, s: s });
+    });
+    return out;
+  }
+  function css() {
+    if (document.getElementById('hb-live-css')) return;
+    var st = document.createElement('style'); st.id = 'hb-live-css';
+    st.textContent = '.hb-live{display:inline-flex!important;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;background:#cc2622;color:#fff!important;font:700 14px Poppins,sans-serif;letter-spacing:.04em;text-transform:uppercase;text-decoration:none!important;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.25)}' +
+      '.hb-live:hover{background:#a91d1a}.hb-live i{width:9px;height:9px;border-radius:50%;background:#fff;flex:none}.hb-live.on i{animation:hbpulse 1.2s infinite}' +
+      '@keyframes hbpulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.8)}100%{box-shadow:0 0 0 9px rgba(255,255,255,0)}}' +
+      '.hb-live small{font-weight:500;opacity:.9;font-size:12px;text-transform:none;letter-spacing:0}' +
+      '@media(max-width:767px){.hb-live{height:34px;padding:0 12px;font-size:12px;gap:6px}.hb-live small{display:none}}';
+    document.head.appendChild(st);
+  }
+  function place(g) {
+    var now = new Date(), on = now >= new Date(g.d - 15 * 60000);
+    var time = g.d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    var html = '<i></i>' + (on ? 'Live now' : 'Watch live <small>' + time + '</small>');
+    var spots = document.querySelectorAll('#hbhc-brand .hb-social, .hb-live-spot');
+    Array.prototype.forEach.call(spots, function (sp) {
+      var a = sp.querySelector('.hb-live');
+      if (!a) { a = document.createElement('a'); a.className = 'hb-live'; a.href = FB; a.target = '_blank'; a.rel = 'noopener'; sp.insertBefore(a, sp.firstChild); }
+      a.classList.toggle('on', on); a.innerHTML = html;
+      a.title = 'Watch ' + g.s.replace(/^Game:\s*/, '').replace(/\s*\(.*$/, '').replace(/ 26-27/, '') + ' live on Facebook';
+    });
+    return spots.length;
+  }
+  function start() {
+    if (!document.querySelector('#hbhc-brand .hb-social')) return false;
+    Promise.all([get('games.ics'), get('scores.csv').catch(function () { return ''; })]).then(function (r) {
+      var list = games(r[0], r[1]), test = /[?&]hbtestlive=1/.test(location.search);
+      function tick() {
+        var now = new Date(), today = ymd(now), g = null;
+        list.forEach(function (x) { if (!g && ymd(x.d) === today && now < new Date(+x.d + 3 * 3600000)) g = x; });
+        if (!g && test) g = { d: new Date(+now + 3 * 3600000), s: 'Varsity vs Test' };
+        if (g) { css(); place(g); }
+        else Array.prototype.forEach.call(document.querySelectorAll('.hb-live'), function (a) { a.remove(); });
+      }
+      tick(); setInterval(tick, 60000);
+    }).catch(function () {});
+    return true;
+  }
+  (function wait(i) { if (start()) return; if (i < 120) setTimeout(function () { wait(i + 1); }, 250); })(0);
+})();
+
+/* ---- Team page tabs from the address: /varsity#stats, /jv#standings, etc. ---- */
+(function () {
+  if (window.__hbhcTabHash) return; window.__hbhcTabHash = 1;
+  function tabs() { return document.querySelectorAll('#hbhc-team .ht-tabs button[data-t]'); }
+  function open(scroll) {
+    var h = (location.hash || '').slice(1).toLowerCase(); if (!h) return false;
+    var b = Array.prototype.filter.call(tabs(), function (x) { return x.getAttribute('data-t') === h; })[0];
+    if (!b) return false;
+    b.click();
+    if (scroll) { var t = b.parentNode, y = t.getBoundingClientRect().top + window.pageYOffset - 110; window.scrollTo({ top: y, behavior: 'smooth' }); }
+    return true;
+  }
+  function start() {
+    if (!tabs().length) return false;
+    Array.prototype.forEach.call(tabs(), function (b) {
+      b.addEventListener('click', function () {
+        var k = b.getAttribute('data-t'); if (history.replaceState && location.hash.slice(1) !== k) history.replaceState(null, '', '#' + k);
+      });
+    });
+    if (location.hash) setTimeout(function () { open(true); }, 300);
+    window.addEventListener('hashchange', function () { open(true); });
+    return true;
+  }
+  (function wait(i) { if (start()) return; if (i < 120) setTimeout(function () { wait(i + 1); }, 250); })(0);
+})();
