@@ -994,11 +994,11 @@
   function css() {
     if (document.getElementById('hb-live-css')) return;
     var st = document.createElement('style'); st.id = 'hb-live-css';
-    st.textContent = '.hb-live{display:inline-flex!important;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;background:#cc2622;color:#fff!important;font:700 14px Poppins,sans-serif;letter-spacing:.04em;text-transform:uppercase;text-decoration:none!important;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.25)}' +
-      '.hb-live:hover{background:#a91d1a}.hb-live i{width:9px;height:9px;border-radius:50%;background:#fff;flex:none}.hb-live.on i{animation:hbpulse 1.2s infinite}' +
-      '@keyframes hbpulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.8)}100%{box-shadow:0 0 0 9px rgba(255,255,255,0)}}' +
-      '.hb-live small{font-weight:500;opacity:.9;font-size:12px;text-transform:none;letter-spacing:0}' +
-      '@media(max-width:767px){.hb-live{height:34px;padding:0 12px;font-size:12px;gap:6px}.hb-live small{display:none}}';
+    st.textContent = '#hbhc-brand .hb-social a.hb-live,a.hb-live{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;width:auto!important;min-width:0!important;height:44px!important;padding:0 20px!important;border-radius:999px!important;background:#fff!important;color:#9b270c!important;font:700 14px Poppins,sans-serif!important;letter-spacing:.05em!important;text-transform:uppercase!important;text-decoration:none!important;white-space:nowrap!important;box-shadow:0 2px 8px rgba(0,0,0,.25)!important;line-height:1!important}' +
+      '#hbhc-brand .hb-social a.hb-live:hover{background:#111!important;color:#fff!important}a.hb-live i{display:block;width:10px;height:10px;border-radius:50%;background:#cc2622;flex:none}a.hb-live.on i{animation:hbpulse 1.2s infinite}' +
+      '@keyframes hbpulse{0%{box-shadow:0 0 0 0 rgba(204,38,34,.7)}100%{box-shadow:0 0 0 9px rgba(204,38,34,0)}}' +
+      'a.hb-live small{font:500 12px Poppins,sans-serif!important;opacity:.85;text-transform:none;letter-spacing:0}' +
+      '@media(max-width:767px){#hbhc-brand .hb-social a.hb-live,a.hb-live{height:34px!important;padding:0 13px!important;font-size:12px!important;gap:6px!important}a.hb-live small{display:none}}';
     document.head.appendChild(st);
   }
   function place(g) {
