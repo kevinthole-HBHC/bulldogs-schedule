@@ -45,3 +45,7 @@ The strip shows each team's logo instead of the lettered circle. The logos are h
 from them (run it from the repo root). `logos.json` maps team (varsity / jv) and name to a logo file, plus the
 short names TeamSnap uses (EAWR, FBWTL). A team with no entry, or a missing image, falls back to the lettered circle.
 To add a team: save its logo in `logos/original/`, add a line for it in `make_logos.py`, rerun, and add it to `logos.json`.
+
+## Watch Live button and menu links (`history-tools.js`)
+- A white **Watch Live** button appears in the header on any day with an HBHC game in the TeamSnap feed, until 3 hours after the start. It links to the HBHC Facebook page. Games marked canceled/postponed in `scores.csv` don't show it. Nothing to update by hand. To preview it on a non-game day, add `?hbtestlive=1` to any page address.
+- Team page tabs can be opened from a link: `/varsity#stats`, `/jv#standings`, `/varsity#roster`, `#results`, `#photos`. The site menu's Stats and Standings folders use these.
