@@ -174,16 +174,16 @@ CATEGORIES:Varsity
 END:VEVENT
 BEGIN:VEVENT
 UID:event-1917777@teamsnapone.com
-SUMMARY:Game: Varsity 26-27 vs Edwardsville (Arrive 60 minutes early)
-DTSTAMP:20261002T183306Z
+SUMMARY:CANCELED: Game: Varsity 26-27 vs Edwardsville (Arrive 60 minutes early)
+DTSTAMP:20261214T233145Z
 DTSTART:20261215T021500Z
-SEQUENCE:1790965986
-DESCRIPTION:Game: Varsity 26-27 vs Edwardsville\nLocation: R.P. Lumber Center\n6289 Tiger Dr\, Edwardsville\, IL 62025\, USA\nDuration: 1 hour\nArrival: 60 minutes early\nLink: https://link.teamsnapone.com/j8yu/lti6qv3a?deep_link_value=tsone%3A%2F%2Fevent%3Fevent_id%3D1917777%26team_id%3D019ef23d-f181-7929-989f-63d85724240c
+SEQUENCE:1797291105
+DESCRIPTION:CANCELED: Game: Varsity 26-27 vs Edwardsville\nLocation: R.P. Lumber Center\n6289 Tiger Dr\, Edwardsville\, IL 62025\, USA\nDuration: 1 hour\nArrival: 60 minutes early\nLink: https://link.teamsnapone.com/j8yu/lti6qv3a?deep_link_value=tsone%3A%2F%2Fevent%3Fevent_id%3D1917777%26team_id%3D019ef23d-f181-7929-989f-63d85724240c
 GEO:38.7905931;-89.9721232
 LOCATION:R.P. Lumber Center\n6289 Tiger Dr\, Edwardsville\, IL 62025\, USA
-STATUS:CONFIRMED
+STATUS:CANCELLED
 CREATED:20260917T131640Z
-LAST-MODIFIED:20261002T183306Z
+LAST-MODIFIED:20261214T233145Z
 DURATION:PT1H
 CATEGORIES:Varsity
 END:VEVENT
