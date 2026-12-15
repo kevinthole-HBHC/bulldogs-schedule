@@ -717,7 +717,7 @@
     var s = document.createElement('style'); s.id = 'hb-recap-css';
     s.textContent = '.hb-rh{background:#111;color:#fff;border-radius:10px;padding:16px 20px;margin:14px 0 18px;font-family:inherit}' +
       '.hb-rh+.hb-rh{margin-top:-8px}.hb-rh .r1{display:flex;align-items:center;justify-content:space-between;gap:10px}' +
-      '.hb-rh .tm{flex:1;text-align:center;min-width:0}.hb-rh .tn{font-size:15px;color:#ddd;line-height:1.25}.hb-rh .tr{font-size:12px;color:#888;margin-top:2px}' +
+      '.hb-rh .tm{flex:1;text-align:center;min-width:0}.hb-rh .lg{display:block;width:54px;height:54px;object-fit:contain;margin:0 auto 6px}.hb-rh .tn{font-size:15px;color:#ddd;line-height:1.25}.hb-rh .tr{font-size:12px;color:#888;margin-top:2px}' +
       '.hb-rh .sc{text-align:center;white-space:nowrap}.hb-rh .sn{font-size:40px;font-weight:700;line-height:1.1;letter-spacing:.03em}.hb-rh .sn span{color:#666;margin:0 4px}' +
       '.hb-rh .fl{display:inline-block;font-size:11px;letter-spacing:.08em;padding:2px 9px;border-radius:10px;background:#9b270c;color:#fff;margin-top:2px}.hb-rh .fl.L,.hb-rh .fl.T{background:#444}' +
       '.hb-rh .mt{font-size:13px;color:#999;text-align:center;margin-top:10px}.hb-rh .bt{text-align:center;margin-top:10px}' +
@@ -726,19 +726,28 @@
       '.hb-bx .tw{overflow-x:auto;margin:0 0 12px}.hb-bx table{width:100%;border-collapse:collapse;font-size:14px}' +
       '.hb-bx th,.hb-bx td{padding:5px 8px;text-align:center;border-bottom:1px solid #e3e3e3;white-space:nowrap}.hb-bx th{font-size:12px;color:#777;font-weight:600;background:#f6f6f6}' +
       '.hb-bx td:first-child,.hb-bx th:first-child{text-align:left}.hb-bx tr.hl td{font-weight:700}' +
-      '@media(max-width:600px){.hb-rh{padding:14px 12px}.hb-rh .sn{font-size:32px}.hb-rh .tn{font-size:13px}.hb-bx table{font-size:13px}.hb-bx th,.hb-bx td{padding:4px 5px}}';
+      '@media(max-width:600px){.hb-rh .lg{width:40px;height:40px}.hb-rh{padding:14px 12px}.hb-rh .sn{font-size:32px}.hb-rh .tn{font-size:13px}.hb-bx table{font-size:13px}.hb-bx th,.hb-bx td{padding:4px 5px}}';
     document.head.appendChild(s);
   }
+  var LOGOS = null;
+  function logo(k, name) {
+    if (!LOGOS || !name) return '';
+    var n = String(name).toLowerCase().replace(/\s+(varsity|jv)$/, '').replace(/\s+/g, ' ').trim();
+    n = (LOGOS.alias || {})[n] || n;
+    var p = (LOGOS[k] || {})[n] || (LOGOS.varsity || {})[n] || (LOGOS.jv || {})[n] || '';
+    return p ? '<img class="lg" src="' + esc(base() + p) + '" alt="">' : '';
+  }
+  var PLAY = '<svg viewBox="0 0 10 10" aria-hidden="true" style="width:11px;height:11px;fill:currentColor;vertical-align:-1px;margin-right:6px"><path d="M1 0l9 5-9 5z"/></svg>';
   function header(k, J, g, vid) {
-    var me = '<div class="tm"><div class="tn">Highland ' + TN[k] + '</div><div class="tr">' + rec(J, g) + '</div></div>';
-    var op = '<div class="tm"><div class="tn">' + esc(oppName(g.opp)) + '</div></div>';
+    var me = '<div class="tm">' + logo(k, 'highland') + '<div class="tn">Highland ' + TN[k] + '</div><div class="tr">' + rec(J, g) + '</div></div>';
+    var op = '<div class="tm">' + logo(k, g.opp) + '<div class="tn">' + esc(oppName(g.opp)) + '</div></div>';
     var sc = g.home ? [g.os, g.hs] : [g.hs, g.os];
     var ot = (g.per || []).indexOf('SO') >= 0 && g.hp && g.hp[(g.per || []).indexOf('SO')] != null ? '/SO' : cols(g).some(function (i) { return /OT/.test(g.per[i]); }) ? '/OT' : '';
     var mid = '<div class="sc"><div class="sn">' + sc[0] + '<span>–</span>' + sc[1] + '</div><div class="fl ' + g.r + '">FINAL' + ot + ' · ' + g.r + '</div></div>';
     var r1 = g.home ? op + mid + me : me + mid + op;
     var hs = g.hsh && g.hsh.length ? g.hsh[g.hsh.length - 1] : null, os = g.osh && g.osh.length ? g.osh[g.osh.length - 1] : null;
     var meta = [fmtDate(g.d), esc(g.rk || ''), hs != null && os != null ? 'Shots ' + hs + '–' + os : ''].filter(Boolean).join(' · ');
-    var bt = vid ? '<div class="bt"><a href="' + esc(vid) + '" target="_blank" rel="noopener">▶ Watch the replay</a></div>' : '';
+    var bt = vid ? '<div class="bt"><a href="' + esc(vid) + '" target="_blank" rel="noopener">' + PLAY + 'Watch the replay</a></div>' : '';
     var d = document.createElement('div'); d.className = 'hb-rh';
     d.innerHTML = '<div class="r1">' + r1 + '</div><div class="mt">' + meta + '</div>' + bt;
     return d;
@@ -791,7 +800,9 @@
   function run() {
     var B = body(); if (!B || B.querySelector('.hb-rh') || B.__hbRecap) return !!B;
     B.__hbRecap = 1;
-    Promise.all([txt('recaps.csv').then(parseCsv).catch(function () { return {}; }), txt('scores.csv').then(videos).catch(function () { return {}; })]).then(function (r) {
+    Promise.all([txt('recaps.csv').then(parseCsv).catch(function () { return {}; }), txt('scores.csv').then(videos).catch(function () { return {}; }),
+      txt('logos.json').then(JSON.parse).catch(function () { return null; })]).then(function (r) {
+      LOGOS = r[2];
       var map = r[0], vid = r[1], e = map[slug()], jobs;
       if (e) {
         var y = new Date().getFullYear(), ss = [];
@@ -827,4 +838,126 @@
     return true;
   }
   (function wait(i) { if (run()) return; if (i < 60) setTimeout(function () { wait(i + 1); }, 250); })(0);
+})();
+
+/* Home page Game Recaps row: each card's picture becomes a score card (GAME RECAP, both logos, score, result),
+   built from recaps.csv / seasons/*.json / logos.json. Adds "All game recaps" (opens /news with the Game Recaps
+   filter on). On /news, #game-recaps turns that filter on. */
+(function () {
+  if (window.__hbhcHomeRecaps) return; window.__hbhcHomeRecaps = 1;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function base() {
+    var src = (document.querySelector('script[src*="history-tools.js"]') || {}).src || '';
+    return src ? src.replace(/history-tools\.js.*$/, '') : 'https://kevinthole-hbhc.github.io/bulldogs-schedule/';
+  }
+  function get(u, json) { return fetch(base() + u, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return json ? r.json() : r.text(); }); }
+  function seasonNow() { var d = new Date(), a = d.getMonth() >= 7 ? d.getFullYear() : d.getFullYear() - 1; return a + '-' + String((a + 1) % 100).padStart(2, '0'); }
+  var TN = { varsity: 'Varsity', jv: 'JV' };
+  function oppName(o) { return String(o || '').replace(/\s+(Varsity|JV)$/i, ''); }
+
+  /* /news#game-recaps: switch the page's filter to Game Recaps */
+  if (/^\/news\/?$/.test(location.pathname) && /^#game-recaps$/i.test(location.hash)) {
+    (function wait(i) {
+      var b = [].slice.call(document.querySelectorAll('button')).filter(function (x) { return /^\s*game recaps\s*$/i.test(x.textContent); })[0];
+      if (b) { b.click(); return; }
+      if (i < 80) setTimeout(function () { wait(i + 1); }, 150);
+    })(0);
+  }
+
+  var DATA = null;
+  function data() {
+    if (!DATA) DATA = Promise.all([
+      get('recaps.csv').catch(function () { return ''; }),
+      get('logos.json', true).catch(function () { return null; }),
+      get('seasons/varsity-' + seasonNow() + '.json', true).catch(function () { return null; }),
+      get('seasons/jv-' + seasonNow() + '.json', true).catch(function () { return null; })
+    ]).then(function (r) {
+      var map = {};
+      r[0].split(/\r?\n/).forEach(function (l) { if (!l.trim() || l.charAt(0) === '#') return; var p = l.split(','); if (p.length >= 3) map[p[0].trim().toLowerCase()] = { k: p[1].trim().toLowerCase(), ids: p[2].trim().split(/\s+/) }; });
+      return { map: map, logos: r[1], J: { varsity: r[2], jv: r[3] } };
+    });
+    return DATA;
+  }
+  function logo(D, k, name) {
+    var L = D.logos; if (!L || !name) return '';
+    var n = String(name).toLowerCase().replace(/\s+(varsity|jv)$/, '').replace(/\s+/g, ' ').trim();
+    n = (L.alias || {})[n] || n;
+    var p = (L[k] || {})[n] || (L.varsity || {})[n] || (L.jv || {})[n] || '';
+    return p ? base() + p : '';
+  }
+  function findGame(D, a) {
+    var slug = decodeURIComponent((a.pathname || '').replace(/^\/+|\/+$/g, '')).toLowerCase();
+    var e = D.map[slug];
+    if (e) { var J = D.J[e.k]; var g = J && J.games.filter(function (x) { return String(x.id) === e.ids[0]; })[0]; if (g) return [e.k, g]; }
+    // not listed: match by team (card label), score and opponent in the title
+    var cat = ((a.querySelector('.hh-cat') || {}).textContent || '').toUpperCase();
+    var title = ((a.querySelector('.hh-rtitle') || {}).textContent || '').toLowerCase();
+    if (!/RECAP/.test(cat)) return null;
+    var ks = /\bJV\b/.test(cat) ? ['jv'] : /VARSITY/.test(cat) ? ['varsity'] : ['varsity', 'jv'];
+    var best = null;
+    ks.forEach(function (k) {
+      var J = D.J[k]; if (!J) return;
+      J.games.forEach(function (g) {
+        var sc = new RegExp('(^|\\D)(' + g.hs + '\\s*[\u2013-]\\s*' + g.os + '|' + g.os + '\\s*[\u2013-]\\s*' + g.hs + ')(\\D|$)');
+        var o = oppName(g.opp).toLowerCase().split(/[\s/&-]+/)[0];
+        if (sc.test(title) && o && title.indexOf(o) >= 0 && (!best || g.d > best[1].d)) best = [k, g];
+      });
+    });
+    return best;
+  }
+  function tile(D, k, g) {
+    var me = { n: 'Highland', l: logo(D, k, 'highland'), s: g.hs }, op = { n: oppName(g.opp), l: logo(D, k, g.opp), s: g.os };
+    var L = g.home ? op : me, R = g.home ? me : op;
+    function side(t) { return '<div class="s">' + (t.l ? '<img src="' + esc(t.l) + '" alt="">' : '<span class="ph">' + esc(t.n.charAt(0)) + '</span>') + '<span class="n">' + esc(t.n) + '</span></div>'; }
+    return '<div class="hb-rt"><div class="k">GAME RECAP \u00b7 ' + TN[k].toUpperCase() + '</div><div class="row">' + side(L)
+      + '<div class="sc">' + L.s + '<i>\u2013</i>' + R.s + '</div>' + side(R) + '</div><div class="f ' + g.r + '">FINAL \u00b7 ' + g.r + '</div></div>';
+  }
+  function css() {
+    if (document.getElementById('hb-rt-css')) return;
+    var s = document.createElement('style'); s.id = 'hb-rt-css';
+    s.textContent = '.hb-rt{position:relative;width:100%;aspect-ratio:16/9;background:#111;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6%;box-sizing:border-box;padding:5% 4%;overflow:hidden;font-family:inherit}'
+      + '.hb-rt:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:#9b270c}'
+      + '.hb-rt .k{font-size:11px;letter-spacing:.14em;font-weight:700;color:#e0533c}'
+      + '.hb-rt .row{display:flex;align-items:center;justify-content:center;width:100%;gap:4%}'
+      + '.hb-rt .s{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0}'
+      + '.hb-rt .s img,.hb-rt .s .ph{width:46px;height:46px;object-fit:contain}'
+      + '.hb-rt .s .ph{border-radius:50%;background:#3a3f46;display:flex;align-items:center;justify-content:center;font-weight:700}'
+      + '.hb-rt .n{margin-top:4px;font-size:11px;color:#bbb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}'
+      + '.hb-rt .sc{font-size:30px;font-weight:800;letter-spacing:.02em;white-space:nowrap;line-height:1}.hb-rt .sc i{font-style:normal;color:#666;margin:0 6px}'
+      + '.hb-rt .f{font-size:10px;letter-spacing:.1em;font-weight:700;background:#9b270c;border-radius:10px;padding:2px 9px}.hb-rt .f.L,.hb-rt .f.T{background:#444}';
+    document.head.appendChild(s);
+  }
+  function addLink() {
+    var h = [].slice.call(document.querySelectorAll('#hbhc-home .hh-head h2')).filter(function (x) { return /^\s*game recaps\s*$/i.test(x.textContent); })[0];
+    if (!h || h.parentNode.querySelector('.hb-allrecaps')) return;
+    var arrows = h.parentNode.querySelector('.hh-arrows');
+    var wrap = document.createElement('div'); wrap.className = 'hh-tvhead';
+    var a = document.createElement('a'); a.className = 'hh-more hb-allrecaps'; a.style.margin = '0'; a.href = '/news#game-recaps'; a.textContent = 'All game recaps \u203a';
+    wrap.appendChild(a);
+    if (arrows) { arrows.parentNode.insertBefore(wrap, arrows); wrap.appendChild(arrows); } else h.parentNode.appendChild(wrap);
+  }
+  function process(box, D) {
+    [].slice.call(box.querySelectorAll('a')).forEach(function (a) {
+      if (a.__hbrt) return; a.__hbrt = 1;
+      var img = a.querySelector('img'); if (!img) return;
+      var m = findGame(D, a); if (!m) return;
+      var w = document.createElement('div'); w.innerHTML = tile(D, m[0], m[1]);
+      var t = w.firstChild, cs = getComputedStyle(img);
+      t.style.borderRadius = cs.borderRadius; t.style.marginBottom = cs.marginBottom;
+      img.parentNode.replaceChild(t, img);
+    });
+  }
+  function start() {
+    var box = document.querySelector('#hbhc-home .hh-recaps');
+    if (!box) return false;
+    addLink();
+    if (!box.querySelector('a')) return false;
+    css();
+    data().then(function (D) {
+      process(box, D);
+      new MutationObserver(function () { process(box, D); }).observe(box, { childList: true, subtree: true });
+    }).catch(function () {});
+    return true;
+  }
+  (function wait(i) { if (start()) return; if (i < 120) setTimeout(function () { wait(i + 1); }, 250); })(0);
 })();
