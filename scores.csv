@@ -1,6 +1,6 @@
 # Final scores and game videos. Add one line after each game, then commit.
 # date (YYYY-MM-DD), team (Varsity or JV), Highland score, opponent score, then optional OT or SO, then optional video link
-# A game that was canceled or postponed: date,team,canceled  or  date,team,postponed (shows as Canceled / Postponed on the strip)
+# A game that was canceled or postponed: date,team,canceled  or  date,team,postponed (shows as Canceled / Postponed on the strip); add a news post link at the end to make the game link to it
 # Examples:
 #   2026-10-24,JV,3,2,https://youtu.be/abc123
 #   2026-11-02,Varsity,4,3,OT,https://youtu.be/def456
@@ -27,4 +27,4 @@ date,team,highland,opponent,note,video
 2026-12-10,Varsity,6,3,https://youtu.be/FCBl7j1HMzc
 2026-12-12,JV,3,3,https://youtu.be/kSR4LobJcDY
 2026-12-13,JV,4,1,https://youtu.be/V1dznPRm-5w
-2026-12-14,Varsity,postponed
+2026-12-14,Varsity,postponed,https://www.highlandbulldogshockeyclub.com/hbhc-varsity-game-at-edwardsville-postponed-due-to-weather
