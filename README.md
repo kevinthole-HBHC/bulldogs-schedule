@@ -49,3 +49,6 @@ To add a team: save its logo in `logos/original/`, add a line for it in `make_lo
 ## Watch Live button and menu links (`history-tools.js`)
 - A white **Watch Live** button appears in the header on any day with an HBHC game in the TeamSnap feed, until 3 hours after the start. It links to the HBHC Facebook page. Games marked canceled/postponed in `scores.csv` don't show it. Nothing to update by hand. To preview it on a non-game day, add `?hbtestlive=1` to any page address.
 - Team page tabs can be opened from a link: `/varsity#stats`, `/jv#standings`, `/varsity#roster`, `#results`, `#photos`. The site menu's Stats and Standings folders use these.
+
+## Schedule not updating?
+The schedule bar reads TeamSnap through the "Update game schedule" job, which checks every 15 minutes. GitHub doesn't guarantee scheduled runs and sometimes skips them for hours. If a TeamSnap change hasn't shown up, open the repo's **Actions** tab > **Update game schedule** > **Run workflow** > **Run workflow**. It finishes in about 10 seconds, and the site updates a minute or two later.
