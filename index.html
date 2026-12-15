@@ -148,7 +148,8 @@ function clubRow(name, mine, theirs, g){
 var scored = g.result != null;
 var cls = "hb-row" + (scored ? (mine > theirs ? " win" : mine < theirs ? " lose" : "") : "");
 var tone = /dark/i.test(name) ? "dark" : /light|white/i.test(name) ? "light" : "";
-return '<div class="' + cls + '">' + badge(HB.abbr(name), false, tone) + '<span class="hb-name">' + esc(name) + '</span>'
+var hl = logoFor(g.team || 'varsity', C.US_NAME); // club events (Alumni game): both sides are Highland
+return '<div class="' + cls + '">' + (hl ? logoBadge(HB.abbr(name), false, hl) : badge(HB.abbr(name), false, tone)) + '<span class="hb-name">' + esc(name) + '</span>'
 + (scored ? '<span class="score">' + mine + '</span>' : '') + '</div>';
 }
 // sponsor ticker. With a link in promos.csv it links to that sponsor; otherwise it thanks the
