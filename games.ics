@@ -247,6 +247,21 @@ DURATION:PT1H
 CATEGORIES:Varsity
 END:VEVENT
 BEGIN:VEVENT
+UID:event-3570514@teamsnapone.com
+SUMMARY:Game: Varsity 26-27 vs Edwardsville (Arrive 60 minutes early)
+DTSTAMP:20261215T180147Z
+DTSTART:20270106T030000Z
+SEQUENCE:1797357707
+DESCRIPTION:Game: Varsity 26-27 vs Edwardsville\nLocation: R.P. Lumber Center\n6289 Tiger Dr\, Edwardsville\, IL 62025\, USA\nDuration: 1 hour\nArrival: 60 minutes early\nLink: https://link.teamsnapone.com/j8yu/lti6qv3a?deep_link_value=tsone%3A%2F%2Fevent%3Fevent_id%3D3570514%26team_id%3D019ef23d-f181-7929-989f-63d85724240c
+GEO:38.7905931;-89.9721232
+LOCATION:R.P. Lumber Center\n6289 Tiger Dr\, Edwardsville\, IL 62025\, USA
+STATUS:CONFIRMED
+CREATED:20261215T180034Z
+LAST-MODIFIED:20261215T180147Z
+DURATION:PT1H
+CATEGORIES:Varsity
+END:VEVENT
+BEGIN:VEVENT
 UID:event-1917944@teamsnapone.com
 SUMMARY:Game: Varsity 26-27 vs Granite city (Arrive 60 minutes early)
 DTSTAMP:20261002T183307Z
