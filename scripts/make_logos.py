@@ -158,23 +158,8 @@ def make():
     out['edwardsville'] = fit(load('edwardsville'))
     out['freeburg-waterloo'] = fit(on_white(load('freeburg-waterloo-site'), shape='disc', margin=0.04, grow=1.0))   # from ragingbulldogshockey.com (cleaner than GameSheet's)
     out['granite-city'] = fit(on_white(load('granite-city'), margin=0.07, r=0.16))
-    hl = load('highland')
-    hl = hl.crop(alpha_bbox(hl))
-    # keep only the orange H (drop the faint dark ring), place it on a white disc like the club logo
-    px = hl.load()
-    for y in range(hl.height):
-        for x in range(hl.width):
-            r, g, b, a = px[x, y]
-            if not (r > 150 and r > g + 40):
-                px[x, y] = (r, g, b, 0)
-    hl = hl.crop(alpha_bbox(hl, 100))
-    disc = Image.new('RGBA', (SIZE * 4, SIZE * 4), (0, 0, 0, 0))
-    ImageDraw.Draw(disc).ellipse((0, 0, SIZE * 4 - 1, SIZE * 4 - 1), fill=(255, 255, 255, 255))
-    disc = disc.resize((SIZE - 2 * PAD, SIZE - 2 * PAD), Image.LANCZOS)
-    k = (disc.height * 0.62) / hl.height
-    hl = hl.resize((round(hl.width * k), round(hl.height * k)), Image.LANCZOS)
-    disc.paste(hl, ((disc.width - hl.width) // 2, (disc.height - hl.height) // 2), hl)
-    out['highland'] = fit(disc)
+    # the club's own double-circle H logo, from highlandbulldogshockeyclub.com
+    out['highland'] = fit(load('highland-site'))
     # just the M with the feather; shirt purple faded to white, on a white rounded square like Vianney
     out['mascoutah'] = fit(rounded(purple_to_white(load('mascoutah').crop((54, 110, 131, 172)), lo=35, span=45), r=0.16))
     out['o-fallon'] = fit(load('o-fallon'))
