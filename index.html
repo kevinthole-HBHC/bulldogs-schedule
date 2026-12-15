@@ -99,7 +99,7 @@ background:radial-gradient(120% 90% at 0% 100%, rgba(155,39,12,.35), transparent
 <span>Calendar</span>
 </a>
 </div>
-<script src="games.js"></script>
+<script src="games.js?v=20261214b"></script>
 <script>
 (function(){
 /* Optional: ?team=varsity or ?team=jv shows one team only.
@@ -223,7 +223,7 @@ return '<div class="hb-item hb-hol">'
 function item(g, isNext, isPast, gi, live){
 var scored = g.result != null;
 if (live){ isNext = false; isPast = false; }
-var status = live ? "Live" : g.cancelled ? "Canceled" : scored ? "Final" + (g.note ? " / " + g.note : "") : isPast ? "Game Played" : g.time;
+var status = live ? "Live" : g.cancelled ? (g.postponed ? "Postponed" : "Canceled") : scored ? "Final" + (g.note ? " / " + g.note : "") : isPast ? "Game Played" : g.time;
 var cls = "hb-item" + (live ? " hb-live" : "") + (isNext ? " hb-next" : "") + (isPast && !scored && !g.video ? " hb-past" : "") + (scored ? " hb-final" : "") + (g.cancelled ? " hb-cancel" : "");
 // away team on top, home team underneath; club events list their two sides in order
 // short forms so a club event fits the card: "Alumni Game" -> "Alumni"; "Alumni Dark Jersey" -> "Dark Jersey"

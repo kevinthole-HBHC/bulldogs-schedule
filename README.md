@@ -10,6 +10,12 @@ calendar links in TeamSnap and replace both secrets. Nothing else needs to chang
 
 Show one team only by adding `?team=varsity` or `?team=jv` to the page address.
 
+To mark a game canceled or postponed, add a line to `scores.csv`: `2026-12-14,Varsity,postponed` (or `canceled`).
+The strip then shows "Postponed" (or "Canceled") and skips it when picking the next game.
+
+`index.html`, `calendar.html` and `print.html` load `games.js?v=...`. After editing `games.js`, change that
+`v=` value in all three so browsers pick up the new copy right away instead of after their 10-minute cache.
+
 ## Print and Excel export (`history-tools.js`)
 
 Adds the print and spreadsheet buttons on the site: player profiles on the HBHC History page

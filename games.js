@@ -107,8 +107,8 @@ c.slice(4).forEach(function(x){
 if (/^https?:\/\/[^\s"'<>]+$/i.test(x)) rec.video = x;
 else if (x) rec.note = x.toUpperCase();
 });
-// a canceled or postponed game: date,team,canceled (or postponed)
-if (/^(cancel+ed|canceled|cancelled|postponed|ppd)$/i.test(c[2] || "")){ out[c[0] + "|" + c[1].toLowerCase()] = { cancelled: true, note: "", video: "" }; return; }
+// a canceled or postponed game: date,team,canceled  or  date,team,postponed
+if (/^(cancel+ed|canceled|cancelled|postponed|ppd)$/i.test(c[2] || "")){ out[c[0] + "|" + c[1].toLowerCase()] = { cancelled: true, postponed: /^(postponed|ppd)$/i.test(c[2]), note: "", video: "" }; return; }
 var hasScore = c[2] !== undefined && c[3] !== undefined && c[2] !== "" && c[3] !== "" && !isNaN(+c[2]) && !isNaN(+c[3]);
 if (hasScore){ rec.us = +c[2]; rec.them = +c[3]; }
 if (!hasScore && !rec.video) return;
@@ -208,7 +208,7 @@ var ha = homeAway[g.key + "|" + g.team.toLowerCase()];
 if (ha === undefined) ha = homeAway[g.key + "|"]; // team left blank: every game that day
 if (ha !== undefined && !g.club) g.home = ha;
 var sc = scores[g.key + "|" + g.team.toLowerCase()];
-if (sc && sc.cancelled){ g.cancelled = true; sc = null; }
+if (sc && sc.cancelled){ g.cancelled = true; g.postponed = sc.postponed; sc = null; }
 if (sc){
 if (sc.us != null){
 g.us = sc.us; g.them = sc.them; g.note = sc.note;

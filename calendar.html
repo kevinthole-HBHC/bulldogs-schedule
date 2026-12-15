@@ -153,7 +153,7 @@ Use the All / Varsity / JV buttons above to pick a team. Games only &mdash; play
 <footer>Updated hourly from TeamSnap. Times are Central.</footer>
 <dialog id="dlg"></dialog>
 
-<script src="games.js"></script>
+<script src="games.js?v=20261214b"></script>
 <script>
 (function(){
 var esc = HB.esc, C = HB.CONFIG;
@@ -198,7 +198,7 @@ function chip(g, i){
 var now = new Date();
 var scored = g.result != null;
 var cls = "chip" + (g.home ? " home" : "") + (g.end < now && !scored && !g.video ? " past" : "") + (g.cancelled ? " cancel" : "");
-var when = g.cancelled ? "Canceled" : scored ? '<span class="res ' + g.result + '">' + (g.club ? 'Final' : g.result) + ' ' + g.us + '-' + g.them + (g.note ? ' ' + esc(g.note) : '') + '</span>' : g.time;
+var when = g.cancelled ? (g.postponed ? "Postponed" : "Canceled") : scored ? '<span class="res ' + g.result + '">' + (g.club ? 'Final' : g.result) + ' ' + g.us + '-' + g.them + (g.note ? ' ' + esc(g.note) : '') + '</span>' : g.time;
 return '<button class="' + cls + '" data-i="' + i + '">'
 + '<div class="t"><span>' + when + (g.video ? '<span class="vid" title="Game video"></span>' : '') + '</span><b>' + esc(g.team) + '</b></div>'
 + (g.club
@@ -239,7 +239,7 @@ setTimeout(reportHeight, 0);
 function openGame(g, fromEl){
 var away = g.home ? g.opp : C.US_NAME, home = g.home ? C.US_NAME : g.opp;
 var matchup = g.club ? (g.club.a ? esc(g.club.a) + ' vs ' + esc(g.club.b) : esc(g.club.title)) : esc(away) + ' @ ' + esc(home);
-dlg.innerHTML = '<div class="dlg-head"><div class="d">' + esc(g.longDate) + ' &middot; ' + (g.cancelled ? 'Canceled' : esc(g.time)) + '</div>'
+dlg.innerHTML = '<div class="dlg-head"><div class="d">' + esc(g.longDate) + ' &middot; ' + (g.cancelled ? (g.postponed ? 'Postponed' : 'Canceled') : esc(g.time)) + '</div>'
 + '<div class="m">' + matchup + '</div></div>'
 + '<div class="dlg-body">'
 + (g.promo

@@ -66,7 +66,7 @@ tr.home td{-webkit-print-color-adjust:exact; print-color-adjust:exact}
 </div>
 </div>
 
-<script src="games.js"></script>
+<script src="games.js?v=20261214b"></script>
 <script>
 (function(){
 var esc = HB.esc;
@@ -101,7 +101,7 @@ curMonth = month;
 html += "<h2>" + esc(month) + "</h2><table><thead><tr><th class=\"c-date\">Date</th><th class=\"c-time\">Time</th>"
 + (showTeam ? "<th class=\"c-team\">Team</th>" : "") + "<th>Opponent</th><th class=\"rink c-rink\">Rink</th><th class=\"c-res\">Result</th></tr></thead><tbody>";
 }
-var res = g.cancelled ? "Canceled" : g.result != null ? (g.club ? "Final" : g.result) + " " + g.us + "-" + g.them + (g.note ? " " + esc(g.note) : "") : "";
+var res = g.cancelled ? (g.postponed ? "Postponed" : "Canceled") : g.result != null ? (g.club ? "Final" : g.result) + " " + g.us + "-" + g.them + (g.note ? " " + esc(g.note) : "") : "";
 var oppCell = g.club ? esc(g.club.title) + (g.club.a ? '<br><small>' + esc(g.club.a) + " vs " + esc(g.club.b) + "</small>" : "")
 : "<small>" + (g.home ? "vs" : "@") + "</small>" + esc(g.opp);
 html += '<tr class="' + (g.home ? "home" : "") + (g.cancelled ? " cancel" : "") + '">'
