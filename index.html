@@ -62,7 +62,7 @@ a.hb-promo:focus-visible{outline:2px solid #fff; outline-offset:-2px}
 .hb-watch{color:var(--ink); font-weight:600}
 .hb-watch svg{width:11px; height:11px; vertical-align:-1px; margin-right:4px; fill:currentColor}
 .hb-game:hover .hb-watch{color:#fff; text-decoration:underline}
-.hb-cancel .hb-pill{background:transparent; color:var(--red); padding:0}
+.hb-cancel .hb-pill{background:var(--red); color:#fff}
 .hb-live .hb-game::before{content:""; position:absolute; left:0; right:0; top:0; height:3px; background:var(--red)}
 .hb-live .hb-pill{background:var(--red); color:#fff}
 .hb-live .hb-pill::before{content:""; display:inline-block; width:6px; height:6px; border-radius:50%; background:#fff; margin-right:4px; vertical-align:1px; animation:hbBlink 1.2s infinite}
@@ -224,7 +224,7 @@ function item(g, isNext, isPast, gi, live){
 var scored = g.result != null;
 if (live){ isNext = false; isPast = false; }
 var status = live ? "Live" : g.cancelled ? (g.postponed ? "Postponed" : "Canceled") : scored ? "Final" + (g.note ? " / " + g.note : "") : isPast ? "Game Played" : g.time;
-var cls = "hb-item" + (live ? " hb-live" : "") + (isNext ? " hb-next" : "") + (isPast && !scored && !g.video ? " hb-past" : "") + (scored ? " hb-final" : "") + (g.cancelled ? " hb-cancel" : "");
+var cls = "hb-item" + (live ? " hb-live" : "") + (isNext ? " hb-next" : "") + (isPast && !scored && !g.video && !g.cancelled ? " hb-past" : "") + (scored ? " hb-final" : "") + (g.cancelled ? " hb-cancel" : "");
 // away team on top, home team underneath; club events list their two sides in order
 // short forms so a club event fits the card: "Alumni Game" -> "Alumni"; "Alumni Dark Jersey" -> "Dark Jersey"
 var label = g.club ? g.club.title.replace(/\s+game$/i, "") : g.team;
