@@ -1,0 +1,75 @@
+name: Add game score or video
+
+# A form for updating the site after a game. Open the repo's Actions tab, pick
+# "Add game score or video", click "Run workflow", fill in the boxes and click the green "Run workflow".
+# It saves one line in scores.csv. That updates the schedule bar, the calendar and the video on the game's recap post.
+# Run it again any time to add a video later, fix a score, or mark a game postponed or canceled.
+
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Game date (like 12/17/2026)"
+        required: true
+        type: string
+      team:
+        description: "Team"
+        required: true
+        type: choice
+        options: [Varsity, JV]
+      highland:
+        description: "Highland score (leave blank if you're only adding a video)"
+        required: false
+        type: string
+      opponent:
+        description: "Opponent score"
+        required: false
+        type: string
+      ending:
+        description: "How it ended"
+        required: true
+        type: choice
+        default: regulation
+        options: [regulation, OT, SO, postponed, canceled]
+      video:
+        description: "YouTube link for the game replay (optional)"
+        required: false
+        type: string
+      news:
+        description: "Only for postponed/canceled: link to the news post about it (optional)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-data
+
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Save the game
+        env:
+          DATE: ${{ inputs.date }}
+          TEAM: ${{ inputs.team }}
+          HIGHLAND: ${{ inputs.highland }}
+          OPPONENT: ${{ inputs.opponent }}
+          ENDING: ${{ inputs.ending }}
+          VIDEO: ${{ inputs.video }}
+          NEWS: ${{ inputs.news }}
+        run: python3 scripts/set_game.py
+      - name: Publish
+        env:
+          TEAM: ${{ inputs.team }}
+          DATE: ${{ inputs.date }}
+        run: |
+          git config user.name "game-form"
+          git config user.email "game-form@users.noreply.github.com"
+          git add scores.csv
+          git diff --cached --quiet && { echo "Nothing changed."; exit 0; }
+          git commit -m "$TEAM $DATE: score/video from the game form"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done
+          echo "::error::Couldn't save. Try running the form again."; exit 1
