@@ -52,3 +52,14 @@ To add a team: save its logo in `logos/original/`, add a line for it in `make_lo
 
 ## Schedule not updating?
 The schedule bar reads TeamSnap through the "Update game schedule" job, which checks every 15 minutes. GitHub doesn't guarantee scheduled runs and sometimes skips them for hours. If a TeamSnap change hasn't shown up, open the repo's **Actions** tab > **Update game schedule** > **Run workflow** > **Run workflow**. It finishes in about 10 seconds, and the site updates a minute or two later.
+
+## After a game: the score/video form (no file editing)
+1. Open the repo's **Actions** tab and click **Add game score or video** (left side).
+2. Click **Run workflow**, then fill in the date, team, both scores, how it ended (regulation, OT, SO) and the YouTube link if you have it.
+3. Click the green **Run workflow**. The site updates about 2 minutes later.
+
+Run it again at any time to add a video later (leave the scores blank), fix a score, or mark a game **postponed** or **canceled** (add the news post link to point the game there). It saves one line in `scores.csv`, which drives the schedule bar, the calendar and the video on the game's recap post. Works from a phone browser or the GitHub mobile app.
+
+## Program books (`programs/`)
+Older program books live here as flipbooks: `programs/<season>/index.html` plus `programs/<season>/pages/page-01.jpg`, `page-02.jpg`, … (2000-01 and 2001-02 so far; 2025-26 and 2026-27 are on Netlify).
+To add a season: copy one season's folder, replace the page images (keep the names page-01.jpg, page-02.jpg, …), then in its `index.html` change the season in the title and subtitle and list the pages in `const PAGES`. Then add the season to the switcher on the site's /program-book page and to `PB` in `history-tools.js`.

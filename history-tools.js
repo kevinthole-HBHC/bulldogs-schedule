@@ -628,7 +628,7 @@
    Add a season here when its program book is posted on /program-book. */
 (function () {
   if (window.__hbhcPB) return; window.__hbhcPB = 1;
-  var PB = { '2026-27': 1, '2025-26': 1 };
+  var PB = { '2026-27': 1, '2025-26': 1, '2001-02': 1, '2000-01': 1 };
   function seasonOf(el) {
     var m = ((el && el.textContent) || '').match(/(20\d\d)\s*[-–]\s*(\d\d)/);
     return m ? m[1] + '-' + m[2] : '';
