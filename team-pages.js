@@ -38,7 +38,7 @@ window.HBHC={HIST:HIST,ADJ:ADJ,HX:HX,CUR:CUR,SEASON_BASE:SEASON_BASE};
   '#hbhc-team .hpv-tag{display:inline-block;font:600 11px/1 Poppins,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:4px 7px;border-radius:4px;white-space:nowrap}'+
   '#hbhc-team .hpv-gamesheet,#hbhc-team .hpv-mvcha{background:#e8f1e8;color:#2e5e2e}#hbhc-team .hpv-reconstructed{background:#f6ece8;color:#9b270c}'+
   '#hbhc-team .hpv-st{margin:0 0 12px;font-size:14px;line-height:1.5}#hbhc-team .hpv-st .hpv-tag{margin-right:8px}'+
-  '#hbhc-team .hpv-t td{text-align:left;vertical-align:top}#hbhc-team .hpv-t th{text-align:left}#hbhc-team .hpv-m{font-weight:700;width:22px;text-align:center!important}'+
+  '#hbhc-team .hpv-t td{text-align:left;vertical-align:top;white-space:normal}#hbhc-team .hpv-t td:nth-child(2){white-space:nowrap}#hbhc-team .hpv-t th{text-align:left}#hbhc-team .hpv-m{font-weight:700;width:22px;text-align:center!important}'+
   '#hbhc-team .hpv-ok{color:#2e7d32}#hbhc-team .hpv-part{color:#c27c0e}#hbhc-team .hpv-none{color:#999}'+
   '#hbhc-team .hpv-docs{margin:12px 0 0}#hbhc-team .hpv-docs summary{cursor:pointer;font-weight:600}#hbhc-team .hpv-docs h4{margin:12px 0 4px;font:600 14px Poppins,sans-serif}#hbhc-team .hpv-docs ul{margin:0 0 6px 18px;padding:0;font-size:13px;line-height:1.6}#hbhc-team .hpv-docs p{margin:2px 0 4px;font-size:13px;color:#666}';
   document.head.appendChild(st)}
@@ -54,7 +54,7 @@ window.HBHC={HIST:HIST,ADJ:ADJ,HX:HX,CUR:CUR,SEASON_BASE:SEASON_BASE};
   rows.push(R?row('Roster',h=='assembled'?'part':'ok',R+' players'+(h=='league'?', league roster':h=='club'?', club game day rosters':h=='published'?', published roster':', assembled from game reports and photos (not a published roster)'),'roster'):row('Roster','none','Not on file','roster'));
   rows.push(head||nA||nSt?row('Coaches',head?'ok':'part',head?'Head coach'+(nA?' and '+nA+' assistant'+(nA>1?'s':''):''):(nA+nSt)+' coach'+(nA+nSt>1?'es':'')+' named, head coach not stated','coaches'):row('Coaches','none','Not on file','coaches'));
   rows.push(nG?row('Schedule & scores',nS==nG&&!S.partial?'ok':'part',nG+' game'+(nG>1?'s':'')+(nS==nG?', all with final scores':', '+nS+' with final scores'),'schedule'):row('Schedule & scores','none','Not on file','schedule'));
-  rows.push(nB?row('Box scores',nB>=nS&&nS?'ok':'part',(nB>=nS&&nS?'All '+nB+' scored games':nB+' of '+nS+' scored games')+(lg?'':', most list scorers only'),'box'):row('Box scores','none','Not on file','box'));
+  rows.push(nB?row('Box scores',nB>=nS&&nS?'ok':'part',(nB>=nS&&nS?'All '+nS+' scored games'+(nB>nS?' (and '+(nB-nS)+' without a final score)':''):nB+' of '+nS+' scored games')+(lg?'':', most list scorers only'),'box'):row('Box scores','none','Not on file','box'));
   var sh=(C.stats||{}).how,hasSt=!S.nostats&&((S.sk||[]).length||(S.gl||[]).length);
   rows.push(!hasSt?row('Player stats','none','Not on file','stats'):row('Player stats',sh=='league'||sh=='published'?'ok':'part',sh=='league'?lgName+' season totals':sh=='published'?'Published season totals (documented minimums)':sh=='partial'?'Partial, from newspaper reports':'Totals from the box scores on file','stats'));
   var rq=S.team&&S.team.w!=null;
@@ -70,7 +70,7 @@ window.HBHC={HIST:HIST,ADJ:ADJ,HX:HX,CUR:CUR,SEASON_BASE:SEASON_BASE};
    D.push('<h4>'+lgName+'</h4><p>'+e((T[st=='official-gamesheet'?'gamesheet':'mvcha']||{}).long||'')+'</p><ul>'+L.join('')+(P.archive?'<li><a href="'+e(P.archive)+'" target="_blank" rel="noopener">HBHC archived copy of these MVCHA box scores (Nov 29, 2026)</a></li>':'')+'</ul>');
    if(head)D.push('<h4>Coaches</h4><p>From HBHC club records.</p>')}
   else Object.keys(P.docs||{}).forEach(function(t){var L=P.docs[t];n+=L.length;D.push('<h4>'+e((T[t]||{}).name||t)+' ('+L.length+')</h4><p>'+e((T[t]||{}).long||'')+'</p><ul>'+L.map(function(x){return '<li>'+(/^(https?:|\/)/.test(x[0])?'<a href="'+e(x[0])+'"'+(/^https?:/.test(x[0])?' target="_blank" rel="noopener"':'')+'>'+e(x[1])+'</a>':e(x[1]))+'</li>'}).join('')+'</ul>')});
-  if(!lg&&((C.roster||{}).src||[]).indexOf('club')>-1)D.unshift('<h4>HBHC club records</h4><p>'+e((T.club||{}).long||'')+'. '+e((J.source||'').split(';')[0])+'.</p>');
+  if(!lg&&((C.roster||{}).src||[]).indexOf('club')>-1)D.unshift('<h4>HBHC club records</h4><p>'+e((J.source||'').split(';')[0])+'.</p>');
   if(D.length)out+='<details class="hpv-docs"><summary>Source documents ('+(n||D.length)+')</summary>'+D.join('')+'</details>';
   return out}
 

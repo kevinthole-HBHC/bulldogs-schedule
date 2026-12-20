@@ -52,6 +52,15 @@ photo decisions) and `history/additions/*.csv` (new records, such as Coach Hawki
 secretary documents). `history/README.md` explains each file and how to add new records.
 Seasons from 2015-16 on are not touched by the build.
 
+Every season page, from 1998-99 to the current season, ends with the same **Sources & Coverage**
+section: whether the season is an official league record (GameSheet from 2026-27, MVCHA 2015-16 to
+2025-26) or reconstructed by HBHC, what is on file for roster, coaches, schedule and scores, box scores,
+player stats and record, and every source document behind it. It comes from `history/provenance.json`,
+built by `scripts/build_provenance.py` (run automatically by `build_history.py`). Every box score links
+to its own source (MVCHA box score, GameSheet game sheet, STL box score, newspaper). MVCHA and GameSheet
+data are shown exactly as the league recorded it; where a league box score contradicts itself, the game
+carries a note instead of a correction.
+
 A dash on the site means "not on file". Most pre-2015 sources list only players who scored, so
 games played and penalty minutes are left blank instead of being undercounted, and a season whose
 full record isn't known is labeled "Documented games" with an asterisk in the season table.
