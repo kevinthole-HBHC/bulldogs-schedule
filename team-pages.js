@@ -212,7 +212,7 @@ window.HBHC={HIST:HIST,ADJ:ADJ,HX:HX,CUR:CUR,SEASON_BASE:SEASON_BASE};
    if(!g.hsk.length&&!g.hg.length)return h+'<div class="hp-empty">'+(g.src?'No player stats on file for this game.':'MVCHA has no player stats on file for this game, only the final score.')+'</div>'+gx;
    h+=sideHtml('Highland Bulldogs Hockey Club',g.hsk,g.hg,1);
    h+='<details class="hs-opp"><summary>'+O+' box score</summary>'+sideHtml(O,g.osk,g.og)+'</details>';
-   if(g.pim&&(g.pim[0]!=null||g.pim[1]!=null))h+='<div class="hs-meta">Penalty minutes: Highland '+n(g.pim[0])+', '+O+' '+n(g.pim[1])+'</div>';
+   if(g.pim&&(g.pim[0]!=null||g.pim[1]!=null))h+='<div class="hs-meta">Penalty minutes: Highland '+nd(g.pim[0])+', '+O+' '+nd(g.pim[1])+'</div>';
    return h+gx}
   function gamesHtml(J){
    gameSrc(J);
