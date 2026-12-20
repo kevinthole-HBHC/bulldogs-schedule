@@ -1,0 +1,1382 @@
+{
+ "note": "Site data before the V29 import (2026-12-20): inline HIST entries for 2013-14 and 2014-15, HX (titles, playoffs, division finishes) and ADJ (pre-2015 varsity career totals from the HBHC all-time stat sheet). Never edit: the build reads these as the record of what the site showed.",
+ "hist": {
+  "varsity": {
+   "2013-14": {
+    "nostats": 1,
+    "team": {
+     "w": 11,
+     "l": 10,
+     "t": 2,
+     "gf": 62,
+     "ga": 69
+    },
+    "sk": [
+     [
+      "Lucas Sowell",
+      "3",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Daniel Deibert",
+      "8",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Shane Skelt",
+      "9",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Matt Vohlken",
+      "10",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Austin Zurliene",
+      "12",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Nick Lange",
+      "13",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Kyle Craig",
+      "16",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Bryan Abbe",
+      "18",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Eric Vice",
+      "21",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Tyler Lange",
+      "31",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Tyler Verson",
+      "33",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Trevor Klostermann",
+      "34",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Isaac Imming",
+      "41",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Shayne Korte",
+      "47",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Jacob Troxell",
+      "72",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Blake Abbe",
+      "95",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ]
+    ],
+    "gl": [
+     [
+      "Hunter Micheletto",
+      "39",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   "2014-15": {
+    "nostats": 1,
+    "team": {
+     "w": 4,
+     "l": 13,
+     "t": 4,
+     "gf": 46,
+     "ga": 90
+    },
+    "sk": [
+     [
+      "Lucas Sowell",
+      "3",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Daniel Deibert",
+      "8",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Austin Zurliene",
+      "12",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Nick Lange",
+      "13",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Bryan Abbe",
+      "18",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Eric Vice",
+      "21",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Tyler Lange",
+      "31",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Tyler Verson",
+      "33",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Mitchell Duncan",
+      "95",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Brandon Gieseking",
+      "4",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Brock Troxell",
+      "24",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Ryker Grove",
+      "60",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Devin Korte",
+      "78",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Zackery Korte",
+      "7",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Isaac Imming",
+      "41",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Shayne Korte",
+      "47",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ]
+    ],
+    "gl": [
+     [
+      "Hunter Micheletto",
+      "39",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "Jordan Medina",
+      "88",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  "jv": {
+   "2013-14": {
+    "nostats": 1,
+    "team": {
+     "w": 6,
+     "l": 13,
+     "t": 3,
+     "gf": 60,
+     "ga": 91
+    },
+    "sk": [
+     [
+      "Lucas Sowell",
+      "3",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Zackery Korte",
+      "7",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Daniel Deibert",
+      "8",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Austin Zurliene",
+      "12",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Nick Lange",
+      "13",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Kyle Craig",
+      "16",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Bryan Abbe",
+      "18",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Eric Vice",
+      "21",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Brock Troxell",
+      "24",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Tyler Lange",
+      "31",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Tyler Verson",
+      "33",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Isaac Imming",
+      "41",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Shayne Korte",
+      "47",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Ryker Grove",
+      "60",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Devin Korte",
+      "78",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ]
+    ],
+    "gl": [
+     [
+      "Hunter Micheletto",
+      "39",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   "2014-15": {
+    "nostats": 1,
+    "team": {
+     "w": 7,
+     "l": 16,
+     "t": 1,
+     "gf": 56,
+     "ga": 114
+    },
+    "sk": [
+     [
+      "Zackery Korte",
+      "7",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Bryan Abbe",
+      "18",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Eric Vice",
+      "21",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Brock Troxell",
+      "24",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Tyler Lange",
+      "31",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Tyler Verson",
+      "33",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Isaac Imming",
+      "41",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Ryker Grove",
+      "60",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Isaac Cruthis",
+      "23",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Caleb Hooton",
+      "9",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Cameron Verson",
+      "77",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Brandon Gieseking",
+      "4",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ],
+     [
+      "Devin Korte",
+      "78",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      null
+     ]
+    ],
+    "gl": [
+     [
+      "Hunter Micheletto",
+      "39",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      "Dale Miller",
+      "11",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   }
+  }
+ },
+ "hx": {
+  "varsity": {
+   "titles": [
+    [
+     "2021–22",
+     "MVCHA 1A Champions",
+     "Beat Vianney 2–0, then Alton in the final series (shootout tie, 2–1, 2–1)."
+    ],
+    [
+     "2017–18",
+     "MVCHA 1A Champions",
+     "First-round bye, beat Bethalto 2–0, then Triad 2–0 in the final (5–4 SO, 4–2)."
+    ],
+    [
+     "2013–14",
+     "1A West Regular-Season Champions",
+     "Finished 1st in the MVCHA 1A West."
+    ],
+    [
+     "2001–02",
+     "1A West Regular-Season Co-Champions",
+     "Tied Roxana for 1st in the MVCHA 1A West."
+    ],
+    [
+     "2000–01",
+     "MVCHA 1A Playoff & Division Champions",
+     "The club's first championship, won March 6, 2001."
+    ]
+   ],
+   "po": {
+    "2025-26": "Lost semifinal to Triad (0–2) after a first-round bye",
+    "2024-25": "Lost first round to Triad (1–2)",
+    "2023-24": "Lost first round to EAWR in shootouts (two ties)",
+    "2022-23": "Lost first round to Columbia (0–2)",
+    "2021-22": "★ MVCHA 1A Champions",
+    "2020-21": "No playoffs",
+    "2019-20": "Lost first round to Edwardsville East and Edwardsville",
+    "2018-19": "Lost first round to Edwardsville (0–2)",
+    "2017-18": "★ MVCHA 1A Champions",
+    "2016-17": "Lost first round to Alton (1–2)",
+    "2015-16": "Lost first round to Collinsville (0–2)"
+   },
+   "early": [
+    [
+     "2014–15",
+     "1A East",
+     "4th",
+     ""
+    ],
+    [
+     "2013–14",
+     "1A West",
+     "1st",
+     "Regular-season champions"
+    ],
+    [
+     "2012–13",
+     "1A West",
+     "3rd",
+     ""
+    ],
+    [
+     "2011–12",
+     "1A East",
+     "5th",
+     ""
+    ],
+    [
+     "2010–11",
+     "1A East",
+     "5th",
+     ""
+    ],
+    [
+     "2009–10",
+     "1A West",
+     "3rd",
+     ""
+    ],
+    [
+     "2008–09",
+     "1A West",
+     "4th",
+     ""
+    ],
+    [
+     "2007–08",
+     "1A West",
+     "3rd",
+     ""
+    ],
+    [
+     "2006–07",
+     "1A West",
+     "5th",
+     ""
+    ],
+    [
+     "2005–06",
+     "1A West",
+     "4th",
+     ""
+    ],
+    [
+     "2004–05",
+     "1A West",
+     "5th",
+     ""
+    ],
+    [
+     "2003–04",
+     "1A West",
+     "5th",
+     ""
+    ],
+    [
+     "2002–03",
+     "1A West",
+     "4th",
+     ""
+    ],
+    [
+     "2001–02",
+     "1A West",
+     "1st",
+     "Regular-season co-champions"
+    ],
+    [
+     "2000–01",
+     "1A West",
+     "2nd",
+     "MVCHA 1A playoff & division champions"
+    ],
+    [
+     "1999–00",
+     "1A West",
+     "5th",
+     ""
+    ],
+    [
+     "1998–99",
+     "1A West",
+     "4th",
+     ""
+    ]
+   ]
+  },
+  "jv": {
+   "titles": [
+    [
+     "2023–24",
+     "MVCHA JV Silver Division Champions",
+     "Beat Edwardsville South 2–0, Bethalto 2–0, then Triad 2–1 in the final, winning game 3 with 1.4 seconds left."
+    ],
+    [
+     "2015–16",
+     "Playoff Runner-Up",
+     "Went 4–0–1 in the playoff pool, then lost the final series to Edwardsville South."
+    ]
+   ],
+   "po": {
+    "2025-26": "Beat Triad, lost semifinal to Edwardsville North (0–2)",
+    "2024-25": "Lost first round to Triad (1–2)",
+    "2023-24": "★ JV Silver Division Champions",
+    "2022-23": "2–4–1 in playoff pool",
+    "2021-22": "3–3 in playoff pool",
+    "2020-21": "No playoffs",
+    "2019-20": "3–3 in playoff pool",
+    "2018-19": "1–5 in playoff pool",
+    "2017-18": "4–2 in playoff pool",
+    "2016-17": "2–4 in playoff pool",
+    "2015-16": "Runner-up: 4–0–1 in pool, lost final to Edwardsville South"
+   },
+   "early": []
+  }
+ },
+ "adj": {
+  "sk": {
+   "Ryker Grove": [
+    0,
+    1
+   ],
+   "Devin Korte": [
+    2,
+    2
+   ],
+   "Zackery Korte": [
+    4,
+    3
+   ],
+   "Brock Troxell": [
+    2,
+    1
+   ],
+   "Tyler Lange": [
+    0,
+    1
+   ],
+   "Tyler Verson": [
+    1,
+    0
+   ],
+   "Shayne Korte": [
+    11,
+    14
+   ],
+   "Daniel Deibert": [
+    1,
+    2
+   ],
+   "Jacob Troxell": [
+    22,
+    9
+   ],
+   "Trey Branson": [
+    0,
+    0
+   ],
+   "Matt Vohlken": [
+    3,
+    8
+   ],
+   "Blake Abbe": [
+    2,
+    1
+   ],
+   "RJ Arend": [
+    2,
+    3
+   ],
+   "Kaleb Kampwerth": [
+    10,
+    11
+   ],
+   "Nick Lange": [
+    3,
+    1
+   ],
+   "Lucas Sowell": [
+    8,
+    1
+   ],
+   "Shayne Skelt": [
+    6,
+    10
+   ],
+   "Austin Stanek": [
+    4,
+    3
+   ],
+   "Brandon Troxell": [
+    10,
+    8
+   ],
+   "Austin Zurliene": [
+    2,
+    1
+   ],
+   "Sawyer Bricker": [
+    15,
+    5
+   ],
+   "Bret Eilermann": [
+    5,
+    2
+   ],
+   "Cory Gibbons": [
+    23,
+    24
+   ],
+   "Jim Hoffman": [
+    3,
+    6
+   ],
+   "Adam Rose": [
+    3,
+    6
+   ],
+   "Justin Troxell": [
+    15,
+    15
+   ],
+   "Travis Anderson": [
+    4,
+    4
+   ],
+   "Blake Bircher": [
+    3,
+    7
+   ],
+   "Derek Sallee": [
+    10,
+    6
+   ],
+   "Ben Eilermann": [
+    7,
+    4
+   ],
+   "Adam Bray": [
+    5,
+    3
+   ],
+   "Kale Frank": [
+    6,
+    8
+   ],
+   "Justin Lowe": [
+    1,
+    1
+   ],
+   "Ryan Melosi": [
+    4,
+    3
+   ],
+   "Brady Riechmann": [
+    1,
+    6
+   ],
+   "Colten Shimer": [
+    0,
+    2
+   ],
+   "Austen Zimmer": [
+    0,
+    2
+   ],
+   "Zack Zimmer": [
+    0,
+    3
+   ],
+   "Jeremy Bardill": [
+    3,
+    10
+   ],
+   "Garrett Hoyt": [
+    5,
+    3
+   ],
+   "Dakota Huey": [
+    6,
+    8
+   ],
+   "Zach Resmann": [
+    11,
+    8
+   ],
+   "Brad Held": [
+    8,
+    7
+   ],
+   "Kyle Piurek": [
+    0,
+    1
+   ],
+   "Anthony Zappia": [
+    4,
+    1
+   ],
+   "Keith Duffin": [
+    7,
+    4
+   ],
+   "Tyler Bricker": [
+    5,
+    13
+   ],
+   "Kyle Ilges": [
+    32,
+    22
+   ],
+   "Nathan Luther": [
+    1,
+    0
+   ],
+   "Tim Manville": [
+    6,
+    5
+   ],
+   "Thomas Rose": [
+    2,
+    3
+   ],
+   "Andy Schreiber": [
+    3,
+    0
+   ],
+   "Justin Frank": [
+    2,
+    7
+   ],
+   "Kyle Gehrig": [
+    0,
+    1
+   ],
+   "Joe Gitersonke": [
+    0,
+    5
+   ],
+   "Ned Kampwerth": [
+    0,
+    1
+   ],
+   "Sean Riggins": [
+    3,
+    3
+   ],
+   "Michael Sorge": [
+    2,
+    1
+   ],
+   "Ryan Boxell": [
+    8,
+    21
+   ],
+   "Andy Casper": [
+    28,
+    19
+   ],
+   "Jason Drda": [
+    3,
+    13
+   ],
+   "Tim Duffin": [
+    9,
+    8
+   ],
+   "John Messerli": [
+    9,
+    20
+   ],
+   "Travis Navickas": [
+    21,
+    23
+   ],
+   "Ty Renko": [
+    6,
+    13
+   ],
+   "Ty Small": [
+    3,
+    2
+   ],
+   "Eric Urban": [
+    5,
+    5
+   ],
+   "Jeff Weinacht": [
+    15,
+    22
+   ],
+   "CJ Weis": [
+    29,
+    22
+   ],
+   "Eric Zobrist": [
+    6,
+    9
+   ],
+   "Ben Gitersonke": [
+    0,
+    1
+   ],
+   "James Holloway": [
+    1,
+    0
+   ],
+   "Jeremy Kirsch": [
+    17,
+    15
+   ],
+   "Chad Zurliene": [
+    0,
+    1
+   ],
+   "Ben Hall": [
+    0,
+    3
+   ],
+   "Danny Thomas": [
+    0,
+    1
+   ],
+   "Austin Goldsborough": [
+    6,
+    11
+   ],
+   "Taylor Heinold": [
+    39,
+    28
+   ],
+   "Tyler Klostermann": [
+    15,
+    29
+   ],
+   "Trevor Isaak": [
+    1,
+    0
+   ],
+   "Ryan Newton": [
+    11,
+    10
+   ],
+   "Josh Perigen": [
+    7,
+    4
+   ],
+   "Adam Allen": [
+    10,
+    18
+   ]
+  },
+  "gl": {
+   "Ryker Grove": [
+    0,
+    1,
+    0
+   ],
+   "Hunter Micheletto": [
+    1,
+    1,
+    0
+   ],
+   "Trevor Klostermann": [
+    11,
+    34,
+    6
+   ],
+   "RJ Arend": [
+    0,
+    9,
+    0
+   ],
+   "Aaron Wilcox": [
+    7,
+    9,
+    1
+   ],
+   "Blake Manville": [
+    9,
+    30,
+    1
+   ],
+   "Kelsey Medina": [
+    8,
+    24,
+    1
+   ],
+   "Devin Riechmann": [
+    1,
+    4,
+    0
+   ],
+   "Adam Allen": [
+    0,
+    1,
+    0
+   ],
+   "Kyle VanDeVoorde": [
+    1,
+    6,
+    2
+   ],
+   "Derek Bardill": [
+    15,
+    14,
+    2
+   ],
+   "Ty Renko": [
+    1,
+    0,
+    0
+   ],
+   "Tim Nagel": [
+    19,
+    15,
+    5
+   ]
+  }
+ }
+}
