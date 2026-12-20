@@ -664,9 +664,15 @@
 {
 "id": "hbhc-72a66b3c8f14ed94",
 "name": "Joe Gitersonke",
-"alternates": [],
-"identity_status": "exact_name_candidate",
-"merged_from": [],
+"alternates": [
+"Gitersonke (surname only)",
+"Joe Gittersonke"
+],
+"identity_status": "unconfirmed variant",
+"merged_from": [
+"provisional-f0cee4221fb30eda",
+"provisional-07d14b29367bee0d"
+],
 "numbers": [
 "11"
 ],
@@ -674,25 +680,12 @@
 "seasons": [
 "1999-00 varsity",
 "2000-01 varsity",
+"2001-02 jv",
 "2001-02 varsity",
 "2002-03 varsity"
 ],
 "graduation": "2003",
-"note": ""
-},
-{
-"id": "provisional-f0cee4221fb30eda",
-"name": "Joe Gittersonke",
-"alternates": [],
-"identity_status": "provisional season-specific identity",
-"merged_from": [],
-"numbers": [],
-"alternate_numbers": [],
-"seasons": [
-"2001-02 jv"
-],
-"graduation": "",
-"note": ""
+"note": "Investigated after the import audit: 2001-02 JV newspaper recaps name 'Joe Gittersonke' and a surname-only 'Gitersonke'. Joe Gitersonke (#11) was on the 2001-02 varsity roster; Ben Gitersonke graduated in 2001, so Joe is the only Gitersonke active that season. No statistics are attached to either JV entry, so nothing is double counted."
 },
 {
 "id": "hbhc-b0165669fc8b9c6b",
@@ -1018,36 +1011,27 @@
 {
 "id": "hbhc-a16d36da021413a3",
 "name": "Trevor Isaak",
-"alternates": [],
-"identity_status": "exact_name_candidate",
-"merged_from": [],
+"alternates": [
+"Trevor Issac"
+],
+"identity_status": "unconfirmed variant",
+"merged_from": [
+"provisional-982b1645f5ffc875"
+],
 "numbers": [
 "9"
 ],
 "alternate_numbers": [],
 "seasons": [
 "2004-05 club (level unknown)",
+"2004-05 jv",
 "2005-06 varsity",
 "2006-07 jv",
 "2006-07 varsity",
 "2007-08 varsity"
 ],
 "graduation": "2008",
-"note": ""
-},
-{
-"id": "provisional-982b1645f5ffc875",
-"name": "Trevor Issac",
-"alternates": [],
-"identity_status": "provisional season-specific identity",
-"merged_from": [],
-"numbers": [],
-"alternate_numbers": [],
-"seasons": [
-"2004-05 jv"
-],
-"graduation": "",
-"note": ""
+"note": "Investigated after the import audit: 'Trevor Issac' appears only in a 2004-05 JV newspaper recap (goal vs Bethalto, Feb 26, 2005); Trevor Isaak is in the 2004-05 club caption and on the 2005-06 to 2007-08 rosters (#9). Same player; 'Issac' is unconfirmed."
 },
 {
 "id": "hbhc-de853545c96ef01b",
@@ -1087,9 +1071,13 @@
 {
 "id": "hbhc-afd5801b9b31e1a9",
 "name": "Ned Kampwerth",
-"alternates": [],
-"identity_status": "exact_name_candidate",
-"merged_from": [],
+"alternates": [
+"Kampwerth (surname only)"
+],
+"identity_status": "unconfirmed variant",
+"merged_from": [
+"provisional-1e6439c030b58afb"
+],
 "numbers": [
 "23"
 ],
@@ -1102,7 +1090,7 @@
 "2003-04 varsity"
 ],
 "graduation": "2003;2004",
-"note": ""
+"note": "Investigated after the import audit: a surname-only 'Kampwerth' appears in 2001-02 JV newspaper coverage; Ned Kampwerth is named in the same season's JV recap (Jan 10, 2002) and was on the 2001-02 varsity roster. Kaleb Kampwerth did not play until 2008-09. No statistics are attached to the surname-only entry."
 },
 {
 "id": "hbhc-a062f5412d65d1bd",
@@ -2677,34 +2665,6 @@
 "1999-00 varsity"
 ],
 "graduation": "2001",
-"note": ""
-},
-{
-"id": "provisional-07d14b29367bee0d",
-"name": "Gitersonke (surname only)",
-"alternates": [],
-"identity_status": "provisional season-specific identity",
-"merged_from": [],
-"numbers": [],
-"alternate_numbers": [],
-"seasons": [
-"2001-02 jv"
-],
-"graduation": "",
-"note": ""
-},
-{
-"id": "provisional-1e6439c030b58afb",
-"name": "Kampwerth (surname only)",
-"alternates": [],
-"identity_status": "provisional season-specific identity",
-"merged_from": [],
-"numbers": [],
-"alternate_numbers": [],
-"seasons": [
-"2001-02 jv"
-],
-"graduation": "",
 "note": ""
 }
 ]
