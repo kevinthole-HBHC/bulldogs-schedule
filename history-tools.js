@@ -680,6 +680,9 @@
    first line ("December 13, 2026 · ...") plus "JV" or "Varsity" in the title. Data: seasons/*.json, scores.csv. */
 (function () {
   if (window.__hbhcRecap) return; window.__hbhcRecap = 1;
+  // Never inject into the TeamSnap site editor: its text editor saves whatever is on the page,
+  // so an injected score header or box score would become a flattened copy inside the post.
+  if (!/(^|\.)highlandbulldogshockeyclub\.com$/i.test(location.hostname)) return;
   var MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   var DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   var TN = { varsity: 'Varsity', jv: 'JV' };
@@ -756,7 +759,7 @@
     var hs = g.hsh && g.hsh.length ? g.hsh[g.hsh.length - 1] : null, os = g.osh && g.osh.length ? g.osh[g.osh.length - 1] : null;
     var meta = [fmtDate(g.d), esc(g.rk || ''), hs != null && os != null ? 'Shots ' + hs + '–' + os : ''].filter(Boolean).join(' · ');
     var bt = vid ? '<div class="bt"><a href="' + esc(vid) + '" target="_blank" rel="noopener">' + PLAY + 'Watch the replay</a></div>' : '';
-    var d = document.createElement('div'); d.className = 'hb-rh';
+    var d = document.createElement('div'); d.className = 'hb-rh'; d.setAttribute('contenteditable', 'false');
     d.innerHTML = '<div class="r1">' + r1 + '</div><div class="mt">' + meta + '</div>' + bt;
     return d;
   }
@@ -834,7 +837,7 @@
         var first = B.children[0], anchor = first && /\b20\d\d\b/.test(first.textContent) && first.textContent.length < 120 ? first : null;
         var ref = anchor ? anchor.nextSibling : B.firstChild;
         G.forEach(function (x) { B.insertBefore(header(x[0], x[1], x[2], vid[x[2].d + '|' + TN[x[0]].toLowerCase()]), ref); });
-        var bx = document.createElement('div'); bx.className = 'hb-bx';
+        var bx = document.createElement('div'); bx.className = 'hb-bx'; bx.setAttribute('contenteditable', 'false');
         bx.innerHTML = '<h4 class="hb-bh">Box Score</h4>' + G.map(function (x) { return box(x[0], x[2], G.length > 1); }).join('');
         var hs = B.querySelectorAll('h1,h2,h3,h4,h5'), at = null;
         for (var i = 0; i < hs.length && !at; i++) if (/^watch the replay/i.test(hs[i].textContent.trim())) at = hs[i];
