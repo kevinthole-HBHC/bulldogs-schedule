@@ -1,6 +1,4 @@
 severity,area,team,season,item,detail
-info,record,jv,2000-01,,Documented games only (only 1 game documented); the full-season record isn't on file.
-info,record,jv,2001-02,,Documented games only (3 of 4 scheduled entries have a final score); the full-season record isn't on file.
 info,record,jv,2004-05,,Documented games only (only 4 games documented); the full-season record isn't on file.
 info,record,jv,2006-07,,Documented games only (only 6 games documented); the full-season record isn't on file.
 info,record,jv,2009-10,,Documented games only (only 2 games documented); the full-season record isn't on file.
@@ -53,9 +51,20 @@ info,career,varsity,,Shayne Skelt,"career 6-11, was 6-10"
 info,career,varsity,,Justin Troxell,"career 14-15, was 15-15 (approved correction)"
 info,career,varsity,,Jeremy Bardill,"career 4-10, was 3-10"
 info,career,varsity,,Garrett Hoyt,"career 6-5, was 5-3"
+info,career,varsity,,Kyle Ilges,"career 33-22, was 32-22"
 info,career,varsity,,Justin Frank,"career 3-7, was 2-7"
 info,career,varsity,,Ned Kampwerth,"career 0-3, was 0-1"
-info,career,varsity,,Jeff Weinacht,"career 20-23, was 15-22"
+info,career,varsity,,Andy Casper,"career 28-22, was 28-19"
+info,career,varsity,,Jason Drda,"career 3-14, was 3-13"
+info,career,varsity,,Tim Duffin,"career 9-9, was 9-8"
+info,career,varsity,,John Messerli,"career 9-22, was 9-20"
+info,career,varsity,,Travis Navickas,"career 21-24, was 21-23"
+info,career,varsity,,Ty Renko,"career 7-15, was 6-13"
+info,career,varsity,,Eric Urban,"career 6-6, was 5-5"
+info,career,varsity,,Jeff Weinacht,"career 20-28, was 15-22"
+info,career,varsity,,CJ Weis,"career 31-22, was 29-22"
+info,career,varsity,,Eric Zobrist,"career 6-10, was 6-9"
+info,career,varsity,,Jeremy Kirsch,"career 19-17, was 17-15"
 info,career,varsity,,Austin Goldsborough,"career 1-3, was 6-11 (approved correction)"
 info,career,varsity,,Aaron Netemeyer,new career on the site: 4-4
 info,career,varsity,,Craig Manville,new career on the site: 0-0
@@ -89,29 +98,29 @@ info,career,jv,,Eric Vice,"career 1-1, was 0-0"
 info,career,jv,,Tyler Verson,"career 5-7, was 0-0"
 info,career,jv,,Shayne Korte,"career 14-11, was 0-0"
 info,career,jv,,Daniel Holloway,new career on the site: 0-0
-info,career,jv,,Justin Frank,new career on the site: 0-0
+info,career,jv,,Justin Frank,new career on the site: 3-5
 info,career,jv,,John Messerli,new career on the site: 0-0
-info,career,jv,,Chad Zurliene,new career on the site: 0-0
-info,career,jv,,Tyler Bricker,new career on the site: 0-0
-info,career,jv,,Tim Duffin,new career on the site: 0-1
+info,career,jv,,Chad Zurliene,new career on the site: 0-3
+info,career,jv,,Tyler Bricker,new career on the site: 0-2
+info,career,jv,,Tim Duffin,new career on the site: 3-5
 info,career,jv,,Nathan Luther,new career on the site: 0-0
-info,career,jv,,Kyle Ilges,new career on the site: 2-0
+info,career,jv,,Kyle Ilges,new career on the site: 7-4
 info,career,jv,,Eric Zobrist,new career on the site: 0-0
 info,career,jv,,Chad Jakel,new career on the site: 0-0
-info,career,jv,,Ned Kampwerth,new career on the site: 0-0
-info,career,jv,,Eric Urban,new career on the site: 2-0
-info,career,jv,,Ty Small,new career on the site: 3-1
+info,career,jv,,Ned Kampwerth,new career on the site: 1-1
+info,career,jv,,Eric Urban,new career on the site: 4-4
+info,career,jv,,Ty Small,new career on the site: 9-4
 info,career,jv,,Ty Renko,new career on the site: 0-0
 info,career,jv,,James Holloway,new career on the site: 0-0
 info,career,jv,,Ben Gitersonke,new career on the site: 0-0
 info,career,jv,,Joe Gitersonke,new career on the site: 0-0
-info,career,jv,,Tim Manville,new career on the site: 1-0
-info,career,jv,,Michael Sorge,new career on the site: 0-0
-info,career,jv,,Andrew Schreiber,new career on the site: 0-0
-info,career,jv,,Jeremy Bardill,new career on the site: 0-0
-info,career,jv,,Brad Held,new career on the site: 0-0
+info,career,jv,,Tim Manville,new career on the site: 1-2
+info,career,jv,,Michael Sorge,new career on the site: 1-2
+info,career,jv,,Andrew Schreiber,new career on the site: 1-1
+info,career,jv,,Jeremy Bardill,new career on the site: 1-1
+info,career,jv,,Brad Held,new career on the site: 2-1
 info,career,jv,,Cory Luitjohan,new career on the site: 0-0
-info,career,jv,,Tom Rose,new career on the site: 0-0
+info,career,jv,,Tom Rose,new career on the site: 1-3
 info,career,jv,,Ben Eilermann,new career on the site: 5-3
 info,career,jv,,Brady Riechmann,new career on the site: 0-0
 info,career,jv,,Colten Shimer,new career on the site: 1-1
