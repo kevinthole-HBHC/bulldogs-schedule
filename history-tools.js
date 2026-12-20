@@ -963,8 +963,9 @@
 })();
 
 /* ---- Game-day "Watch Live" button in the header ----
-   Shows on the day of any HBHC game (from games.ics), until 3 hours after the start.
-   Games marked canceled/postponed in scores.csv are skipped. Test with ?hbtestlive=1 */
+   Shows on the day of any HBHC game (from games.ics), until the final score is added to scores.csv
+   (or 2 hours after the start if no score is added). Games marked canceled/postponed in scores.csv
+   are skipped. Test with ?hbtestlive=1 */
 (function () {
   if (window.__hbhcLive) return; window.__hbhcLive = 1;
   var FB = 'https://www.facebook.com/HighlandBulldogsHockey/';
@@ -978,7 +979,7 @@
   function games(ics, csv) {
     var off = {};
     csv.split(/\r?\n/).forEach(function (l) {
-      var c = l.split(','); if (c.length > 2 && /^(canceled|cancelled|postponed|ppd)$/i.test((c[2] || '').trim())) off[c[0].trim() + '|' + c[1].trim().toLowerCase()] = 1;
+      var c = l.split(','); if (c.length > 2 && (/^(canceled|cancelled|postponed|ppd)$/i.test((c[2] || '').trim()) || (/^\d+$/.test((c[2] || '').trim()) && /^\d+$/.test((c[3] || '').trim())))) off[c[0].trim() + '|' + c[1].trim().toLowerCase()] = 1;
     });
     var out = [];
     ics.replace(/\r\n[ \t]/g, '').split('BEGIN:VEVENT').slice(1).forEach(function (ev) {
@@ -1020,8 +1021,8 @@
       var list = games(r[0], r[1]), test = /[?&]hbtestlive=1/.test(location.search);
       function tick() {
         var now = new Date(), today = ymd(now), g = null;
-        list.forEach(function (x) { if (!g && ymd(x.d) === today && now < new Date(+x.d + 3 * 3600000)) g = x; });
-        if (!g && test) g = { d: new Date(+now + 3 * 3600000), s: 'Varsity vs Test' };
+        list.forEach(function (x) { if (!g && ymd(x.d) === today && now < new Date(+x.d + 2 * 3600000)) g = x; });
+        if (!g && test) g = { d: new Date(+now + 2 * 3600000), s: 'Varsity vs Test' };
         if (g) { css(); place(g); }
         else Array.prototype.forEach.call(document.querySelectorAll('.hb-live'), function (a) { a.remove(); });
       }
