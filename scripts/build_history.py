@@ -521,6 +521,14 @@ def season_file(t, s):
     if pr:
         notes.append('Record: ' + (pr['primary'] or 'no reliable full-season record') + '. ' + pr['conflict'] + ' ' + pr['finding'])
         J['sum']['recnote'] = (pr['primary'] or 'Record incomplete') + ' · ' + pr['conflict']
+        m = re.match(r'(\d+)-(\d+)(?:-(\d+))?', pr['primary'] or '')
+        tm = J['sum']['team']
+        if m:
+            w, l, tt = int(m.group(1)), int(m.group(2)), int(m.group(3) or 0)
+            if (w, l, tt) != (tm.get('w'), tm.get('l'), tm.get('t') or 0):
+                # the approved primary (published) record is the season record; documented games go in the note
+                J['sum']['recnote'] += ' Documented games: %s-%s-%s, %s goals for, %s against.' % (tm.get('w'), tm.get('l'), tm.get('t'), tm.get('gf'), tm.get('ga'))
+                J['sum']['team'] = {'w': w, 'l': l, 't': tt, 'gf': None, 'ga': None}
     # Partial records: never present a few documented games as a full-season record
     ng = len([g for g in J['games'] if g.get('r') != 'PPD']); nsc = len([g for g in J['games'] if g.get('r')])
     if nsc and (nsc < ng or ng < 12) and not (pr and pr.get('primary')):
