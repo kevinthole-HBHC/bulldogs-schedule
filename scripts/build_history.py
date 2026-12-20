@@ -145,9 +145,15 @@ for r in V['integrated_rosters']:
 for r in ADD['rosters']:
     t = r['team'].lower(); s = r['season']; c = site_id(r['player']) or ('add-' + norm(r['player']))
     if c not in DISPLAY: CANON[c] = c; DISPLAY[c] = r['player']
-    R = seas(t, s)['roster']
-    R.setdefault(c, {'jersey': r.get('jersey', ''), 'goalie': (r.get('position', '') or '').upper().startswith('G'), 'status': 'added record',
-                     'swing': '', 'evidence': {'added: ' + r.get('source_id', '')}, 'grad': None, 'sources': [r.get('source_id', '')]})
+    R = seas(t, s)['roster']; jr = str(r.get('jersey', '') or '').strip(); gk = (r.get('position', '') or '').upper().startswith('G')
+    src = ADD_SRC.get(r.get('source_id'), {}).get('type') or 'added record'
+    if c in R:   # known player: fill a missing number, never overwrite one (the conflict is recorded instead)
+        e = R[c]; e['evidence'] = set(e['evidence']) | {src}; e['goalie'] = e['goalie'] or gk
+        e['sources'] = list(e.get('sources') or []) + [r.get('source_id', '')]
+        if jr and not e['jersey']: e['jersey'] = jr
+        elif jr and e['jersey'] != jr: ROSTER_ALT[c].append('%s %s: %s #%s, kept #%s' % (s, t, ADD_SRC.get(r.get('source_id'), {}).get('title') or r.get('source_id'), jr, e['jersey']))
+    else:
+        R[c] = {'jersey': jr, 'goalie': gk, 'status': 'added record', 'swing': '', 'evidence': {src}, 'grad': None, 'sources': [r.get('source_id', '')]}
 
 # site rosters for 2013-14 / 2014-15 win on jersey numbers and membership
 for (t, s), J in BASESEASON.items():
@@ -475,9 +481,9 @@ for r in V['integrated_season_history']:
     seas(t, s)['notes'].append(['%s — %s: %s' % (who, f.replace('_', ' '), val), note, r['source']])
 
 for r in ADD['honors']:
-    seas(r['team'].lower(), r['season'])['honors'][r['honor']].append([r['player'], r.get('note', ''), ADD_SRC.get(r.get('source_id'), {}).get('url') or r.get('source_id', '')])
+    seas(r['team'].lower(), r['season'])['honors'][r['honor']].append([r['player'], r.get('note', ''), ADD_SRC.get(r.get('source_id'), {}).get('url_or_location') or r.get('source_id', '')])
 for r in ADD['notes']:
-    seas(r['team'].lower(), r['season'])['notes'].append([r['note'], '', ADD_SRC.get(r.get('source_id'), {}).get('url') or r.get('source_id', '')])
+    seas(r['team'].lower(), r['season'])['notes'].append([r['note'], '', ADD_SRC.get(r.get('source_id'), {}).get('url_or_location') or r.get('source_id', '')])
 
 DIV = {}
 for r in V['divisional_history']:
@@ -492,11 +498,23 @@ for r in V['dated_newspaper_standings']:
     s = sk(int(r['season']))
     seas('varsity', s)['notes'].append(['Standings as of %s (interim, not final): %s %s-%s-%s, %s pts, GF %s GA %s' % (r['as_of'], r['team'], r['wins'], r['losses'], r['ties'], r['points'], r['goals_for'], r['goals_against']), r['note'] or '', r['source']])
 for r in ADD['standings']:
-    seas(r['team'].lower(), r['season'])['notes'].append(['Standings (%s): %s' % (r.get('as_of') or 'final', r['text']), r.get('note', ''), ADD_SRC.get(r.get('source_id'), {}).get('url', '')])
+    seas(r['team'].lower(), r['season'])['notes'].append(['Standings (%s): %s' % (r.get('as_of') or 'final', r['text']), r.get('note', ''), ADD_SRC.get(r.get('source_id'), {}).get('url_or_location', '')])
 
 COV = {(sk(int(r['season'])), TEAMS.get(r['level'], 'club')): r for r in V['integrated_coverage']}
 PHOTOS = V['photo_index']
 PREF = {p['photo_id'] for p in V['preferred_photo_index']}
+
+# coaches from added club documents (program books, Coach Hawkins' papers)
+ADD['coaches'] = read_add('coaches.csv')
+for r in ADD['coaches']:
+    co = seas(r['team'].lower(), r['season'])['coaches']; nm = r['name'].strip(); role = (r.get('role') or '').lower()
+    if role.startswith('head'):
+        if co['head'] and co['head'] != nm: co['notes'].append('%s: head coach per %s (also recorded: %s)' % (nm, r.get('source_id'), co['head']))
+        co['head'] = co['head'] or nm
+    elif nm != co['head'] and nm not in co['assistants']: co['assistants'].append(nm)
+    if nm in co.get('staff', []): co['staff'].remove(nm)
+    u = ADD_SRC.get(r.get('source_id'), {}).get('url_or_location') or ''
+    co.setdefault('src', set()).add(u or r.get('source_id', ''))
 
 # ---------------------------------------------------------------- write season files
 def season_file(t, s):

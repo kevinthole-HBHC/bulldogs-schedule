@@ -152,7 +152,21 @@ for r in V['photo_index']:
 for r in V.get('divisional_history', []):
     for u in urls(r.get('source')): add('varsity', skey(r['season']) if str(r.get('season', '')).isdigit() else None, 'record', u)
 
-PROGRAM = {'2000-01', '2001-02', '2025-26', '2026-27'}   # program books posted on /program-book (keep in step with history-tools.js)
+PROGRAM = {'2000-01', '2001-02', '2025-26', '2026-27'}
+# club documents added after V29 (history/additions): program books, Coach Hawkins' papers
+import csv
+def _add(name):
+    p = os.path.join('history', 'additions', name)
+    return list(csv.DictReader(open(p, encoding='utf-8-sig'))) if os.path.exists(p) else []
+ASRC = {r['source_id']: r for r in _add('sources.csv')}
+ADDED = defaultdict(set)
+for name, cat in (('rosters.csv', 'roster'), ('coaches.csv', 'coaches')):
+    for r in _add(name):
+        src = ASRC.get(r.get('source_id'), {})
+        ty = 'program' if (src.get('type') == 'program book') else 'club'
+        ADDED[(r['team'].lower(), r['season'], cat)].add(ty)
+        loc = src.get('url_or_location') or ''
+        if loc: D[(r['team'].lower(), r['season'])]['docs'][ty].setdefault(loc, src.get('title') or loc)   # program books posted on /program-book (keep in step with history-tools.js)
 OUT = {'types': TYPES, 'seasons': {'varsity': {}, 'jv': {}}}
 for f in sorted(glob.glob('seasons/*.json')):
     m = re.match(r'seasons/(varsity|jv)-(\d{4}-\d\d)\.json$', f)
@@ -180,12 +194,13 @@ for f in sorted(glob.glob('seasons/*.json')):
         club = 'TeamPages' in src or 'game day rosters' in src
         if club:
             for c in ('roster', 'coaches', 'schedule', 'record'): X[c].add('club')
-        if s in PROGRAM:
-            X['docs']['program'].setdefault('/program-book#' + s, 'HBHC %s program book (not yet transcribed into the stats)' % s.replace('-', '–'))
+        for c in ('roster', 'coaches'): X[c] |= ADDED[(t, s, c)]
+        if s in PROGRAM and not X['docs']['program']:
+            X['docs']['program'].setdefault('/program-book#' + s, 'HBHC %s program book' % s.replace('-', '–'))
         stats_how = 'published' if 'published' in X['stats_how'] else 'box' if X['box'] else 'partial' if X['stats_how'] else 'none'
         P['cats'] = OrderedDict(
-            roster={'how': 'club' if club else 'published' if X['roster_pub'] else 'assembled' if J.get('roster') else 'none', 'src': sorted(X['roster'], key=list(TYPES).index)},
-            coaches={'how': 'club' if club else 'documented' if (J.get('coaches') or {}).get('head') or (J.get('coaches') or {}).get('staff') or (J.get('coaches') or {}).get('assistants') else 'none',
+            roster={'how': 'club' if club else 'program' if 'program' in ADDED[(t, s, 'roster')] else 'published' if X['roster_pub'] else 'assembled' if J.get('roster') else 'none', 'src': sorted(X['roster'], key=list(TYPES).index)},
+            coaches={'how': 'club' if club or ADDED[(t, s, 'coaches')] else 'documented' if (J.get('coaches') or {}).get('head') or (J.get('coaches') or {}).get('staff') or (J.get('coaches') or {}).get('assistants') else 'none',
                      'src': sorted(X['coaches'], key=list(TYPES).index)},
             schedule={'how': 'club' if club else 'documented' if J.get('games') else 'none', 'src': sorted(X['schedule'], key=list(TYPES).index)},
             box={'how': 'documented' if X['box'] else 'none', 'src': sorted(X['box'], key=list(TYPES).index)},
