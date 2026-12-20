@@ -20,6 +20,7 @@ Nothing here needs to change for the current season or for 2015–16 onward.
 1. Add one line per document to `additions/sources.csv` with a short `source_id` (for example `hawkins-001`), a title, date and where the original is kept.
 2. Add what the document shows, one fact per row, citing that `source_id`:
    - `rosters.csv` — a player on a team in a season (number and position if shown)
+   - `coaches.csv` — a coach on a team in a season (`role` = head or assistant). The 2000–01 and 2001–02 program books are entered this way
    - `games.csv` — a game or a score (use the existing `game_key` from the season file to add detail to a known game)
    - `player_season_stats.csv` — season totals. They fill blanks by default. Put `yes` in `supersedes` only when the new document is the better source, and note why
    - `player_game_stats.csv`, `honors.csv`, `standings.csv`, `notes.csv` — as named
