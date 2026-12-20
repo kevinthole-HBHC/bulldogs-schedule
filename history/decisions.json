@@ -1,0 +1,80 @@
+{
+  "_about": "Approved reconciliation decisions for the HBHC historical database. The build script (scripts/build_history.py) applies these on top of the V29 import and the site baseline. Each entry records who approved it and why, so later evidence can be weighed against it. Approved by Kevin Thole, 2026-12-19, from the V29 discrepancy report.",
+
+  "merges": [
+    {"name": "Shayne Skelt", "ids": ["hbhc-36e7b7c7fa48bed3", "hbhc-b84101b0c89010be"], "alternates": ["Shane Skelt"], "spelling_status": "approved", "reason": "Consecutive seasons 2010-11 to 2013-14, same #88 in 2011-14; site 2013-14 game-day roster lists Shane Skelt #9. Approved merge."},
+    {"name": "Brock Troxell", "ids": ["hbhc-7a50a4f1667524e3", "provisional-e5c86505aef7a691"], "alternates": ["Broc Troxell"], "spelling_status": "approved", "reason": "#24 on the 2012-13 JV roster (Broc) and the site's 2013-14 and 2014-15 rosters (Brock). Separate from brother Brandon Troxell. Approved merge."},
+    {"name": "Devin Korte", "ids": ["hbhc-8287e19ba0063556", "provisional-0d1a33a786ceae6e"], "alternates": ["Devon Korte"], "spelling_status": "approved", "reason": "#78 on 2012-13 JV and site 2013-15 rosters; Devon is a 2014-15 yearbook caption spelling. Approved merge."},
+    {"name": "Zackery Korte", "ids": ["hbhc-9c38adb8b332a010", "provisional-a415c685a110363b"], "alternates": ["Zack Korte"], "spelling_status": "approved", "reason": "#7 on 2012-13 JV and site 2013-15 rosters. Approved merge."},
+    {"name": "Ryker Grove", "ids": ["provisional-91efc49a47bbc330"], "alternates": ["Riker grove"], "spelling_status": "approved", "reason": "2014-15 yearbook caption 'Riker grove' = site #60 Ryker Grove. Approved merge."},
+    {"name": "Jim Hoffmann", "ids": ["hbhc-27223e81418d6815", "provisional-04f6cfb11c3f8c1b"], "alternates": ["Jim Hoffman", "Jimmy Hoffmann", "James Hoffman"], "spelling_status": "approved", "reason": "#11 varsity 2007-10; named in the same 2006-07 JV recaps as both James Hoffman and Jimmy Hoffmann. Spelling Hoffmann chosen by Kevin (club announcement spelling)."},
+    {"name": "Shaun Morr", "ids": ["hbhc-be5ff24d414c6a1b", "hbhc-bac0e48cd81754ca"], "alternates": ["Shawn Morr"], "spelling_status": "approved", "reason": "1998-99 inaugural roster (Shaun) and 1999-00 #49 (Shawn). Spelling Shaun chosen by Kevin."},
+
+    {"name": "Nick Lange", "ids": ["hbhc-a539a4e1b548fe60", "provisional-75237653bcdb0b08"], "alternates": ["Vick Lange"], "spelling_status": "unconfirmed variant", "reason": "Investigated: 2011-12 yearbook club caption reads 'Vick Lange'; Nick Lange #13 is on the published 2011-12 varsity roster. Same season, same club; caption typo."},
+    {"name": "Lance Still", "ids": ["hbhc-5450e2d764f53d9a", "provisional-0502437eb1a98cd4"], "alternates": ["Lance Stille"], "spelling_status": "unconfirmed variant", "reason": "Investigated: 2001-02 JV newspaper recaps name both 'Lance Still' and 'Lance Stille'; Lance Still #1 G is on the 2002-03 published roster."},
+    {"name": "Cory Luitjohan", "ids": ["hbhc-a1696d9905e72145", "provisional-d00116f11e5857be", "provisional-e22971d33df14c6c"], "alternates": ["Corey Luitjohan", "Cory Luitjuhan"], "spelling_status": "unconfirmed variant", "reason": "Investigated: #35 F on the 2003-04 and 2004-05 published rosters; caption spellings in 2002-03 and 2003-04 yearbook club photos."},
+    {"name": "Tommy Kloss", "ids": ["hbhc-30b3acc43beeb508", "provisional-fc4bc3502fb0fe0d", "provisional-e4ce161185a673dd"], "alternates": ["Tom Kloss", "Thomas Kloss"], "spelling_status": "unconfirmed variant", "reason": "Investigated: #5 D on 2003-06 published rosters as Thomas/Tommy; 'Tom Kloss' in 2004-05 and 2005-06 club captions, same seasons."},
+    {"name": "Zack Zimmer", "ids": ["hbhc-b58f80c629305b57", "provisional-806668aa2e601499", "provisional-84dbb75bbd93533c", "provisional-f14b484b8d3011d8"], "alternates": ["Zach Zimmer", "Zachary Zimmer"], "spelling_status": "unconfirmed variant", "reason": "Investigated: #12 on 2004-05 and 2006-07 published rosters (Zachary/Zack); 'Zach Zimmer' in 2002-05 club captions including the same 2004-05 season."},
+    {"name": "Austen Zimmer", "ids": ["hbhc-d72d292a6898adc4", "provisional-fdd9ccae0b023850", "provisional-a11dc14bd3ec872c"], "alternates": ["Austin Zimmer"], "spelling_status": "unconfirmed variant", "reason": "Investigated: #10 D on 2004-05 and 2006-07 published rosters as Austen; 'Austin Zimmer' only in 2002-03 and 2003-04 club captions. Published-roster spelling kept."},
+    {"name": "Devin Riechmann", "ids": ["hbhc-3927c0d7127dcd77", "provisional-258575e3be7a6e5f"], "alternates": ["DilFyn Riechmann", "Devin Reichmann"], "spelling_status": "unconfirmed variant", "reason": "Investigated: #32 G on 2003-04, 2005-06 and 2006-07 published rosters; 'DilFyn' is an OCR reading of the 2004-05 club caption."},
+    {"name": "Dylan Stanek", "ids": ["provisional-689bc605e9924b27", "provisional-29f357876d52608a"], "alternates": [], "spelling_status": "provisional identity", "reason": "Investigated: same name in 2005-06 club caption and 2006-07 JV newspaper recaps, consecutive seasons. One provisional identity; no roster number found."},
+    {"name": "Daniel Horrell", "ids": ["provisional-6bebbb6c5a2a9f5a", "provisional-cdbf765dc2ac5754"], "alternates": [], "spelling_status": "provisional identity", "reason": "Investigated: same name in 2003-04 and 2004-05 club captions. One provisional identity; level unknown."}
+  ],
+
+  "not_merged": [
+    ["Derek Bardill", "Jeremy Bardill", "brothers"], ["Tyler Bricker", "Sawyer Bricker", "brothers"],
+    ["Tyler Klostermann", "Trevor Klostermann", "brothers"], ["Ben Gitersonke", "Joe Gitersonke", "brothers"],
+    ["Ben Eilermann", "Bret Eilermann", "brothers"], ["Brandon Troxell", "Brock Troxell", "brothers"],
+    ["Austin Goldsborough", "Zack Goldsborough", "different players: #60 and #29"],
+    ["Michael Sorge", "Josh Sorge", "unresolved; no evidence they are the same person"]
+  ],
+
+  "display_names": {
+    "_rule": "A player who already appears on the site keeps the site's spelling unless a merge above names another. Otherwise the V29 display name is used."
+  },
+
+  "jersey_policy": "Where the site and V29 disagree, the site's number is displayed and the V29 number is kept as an alternate in history/players.json.",
+
+  "game_levels": {
+    "_about": "Scored games V29 could not assign to a level. Confirmed by Kevin from the club's 2013-14 JV schedule (site jv-2013-14.json).",
+    "teampages:2013:*": "JV"
+  },
+
+  "career_corrections": {
+    "_about": "Approved 2026-12-19. Careers are summed from season lines; these record the approved differences from the workbook.",
+    "approved_from_season_lines": ["Jeff Weinacht", "Jeremy Bardill", "Justin Frank", "Garrett Hoyt", "Ned Kampwerth", "Lucas Sowell", "Tyler Verson", "Blake Abbe", "Austin Zurliene", "Trevor Klostermann"],
+    "workbook_overridden": {
+      "Justin Troxell": "Published season totals and box scores give 14 G, 15 A; the workbook's 15th goal has no source.",
+      "Austin Goldsborough": "The workbook combined Austin (#60, 1 G 3 A) with Zack Goldsborough (#29, 5 G 8 A)."
+    },
+    "add_goalie_season": [{"name": "Trevor Klostermann", "season": "2013-14", "team": "varsity", "reason": "STL published 2013-14 goalie record 2-1-0; the site roster listed him as a skater only."}]
+  },
+
+  "primary_records": {
+    "varsity|2007-08": {"primary": "5-13 (regular season 5-11, playoffs 0-2)", "conflict": "2008 Highland yearbook p. 8 prints a regular-season record of 11-5 and a first-round playoff exit.", "finding": "Same competition and period: STL lists exactly 16 regular-season league games (5-11) with box scores for every game, plus two first-round playoff losses to Alton Marquette. The yearbook's 11-5 is the same 16 games with wins and losses reversed. Not a different division, competition or time period."},
+    "varsity|2008-09": {"primary": "4-12-1", "conflict": "2009 yearbook reports 5-8, scope not stated.", "finding": "Yearbook figure has 13 decisions against 17 documented games; most likely a partial-season figure at the yearbook deadline. Kept as a reported figure."},
+    "varsity|1998-99": {"primary": null, "conflict": "Retrospective reports give 1-23 (24 games) and 1-21; only 21 scheduled entries and 1 final score are documented.", "finding": "No reliable full record; display shows the known game and the reported record."},
+    "varsity|2000-01": {"primary": "13-6-5 (all documented games incl. playoffs)", "conflict": "Newspaper: 7-5-5 regular season, 17 games, second place.", "finding": "Different scope; both shown."},
+    "varsity|2001-02": {"primary": "15-5-1 (documented games incl. playoffs)", "conflict": "Yearbook 12-3-1, scope unspecified.", "finding": "Different scope likely (regular season vs. all games); both shown."},
+    "jv|2007-08": {"primary": "11-8-2 published (incl. postseason)", "conflict": "Only 12 game scores are documented (9-1-2).", "finding": "Documented games are a partial list; the published record is shown as the season record."},
+    "jv|2008-09": {"primary": "16-5-2 published (coach, Highland News Leader, March 12, 2009)", "conflict": "Interim 15-4-2 before the final plus one documented loss would make 15-5-2; 16 documented scores give 13-2-1.", "finding": "Printed final record shown, with the conflict noted."}
+  },
+
+  "titles_added": {
+    "varsity": [["2001–02", "MVCHA Crossover Tournament Champions", "Won 3 of 4 games in the MVCHA postseason crossover tournament, beating Roxana 3–2 in the championship. A separate tournament; not part of the league record.", "tournament"]],
+    "jv": [
+      ["2010–11", "MVCHA JV North Tier 2 Champions", "The first JV playoff championship in club history, clinched against Jerseyville.", "playoff"],
+      ["2008–09", "JV Regular-Season Division Champions", "The first JV division title in club history, clinched Jan. 15, 2009 with a 5–2 win over Collinsville.", "regular season"],
+      ["2008–09", "MVCHA JV Class 1A Playoff Runner-Up", "Lost the final of the double-elimination playoff tournament to Bethalto, 6–5. Finished 16–5–2.", "runner-up"]
+    ]
+  },
+
+  "photos": {
+    "use_club_originals": {
+      "P060": {"team": "jv", "season": "2010-11", "use": "champ", "caption": "MVCHA JV North Tier 2 Champions (probably Feb. 27, 2011)"},
+      "P061": {"team": "varsity", "season": "2011-12", "use": "team photo", "caption": "2011–12 team portrait (Dec. 2, 2011)"},
+      "P062": {"team": "varsity", "season": "2015-16", "use": "replace team photo", "caption": "2015–16 varsity team portrait, high-resolution original"}
+    },
+    "archive_only": "All yearbook and newspaper reproductions (P001-P059, P063-P067) stay in the archive with captions and source references until republication permission is obtained. They are not committed to this public repository."
+  }
+}

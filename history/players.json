@@ -1,0 +1,2710 @@
+[
+{
+"id": "hbhc-54a51b5e0ca2793e",
+"name": "Blake Abbe",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"95"
+],
+"alternate_numbers": [],
+"seasons": [
+"2010-11 jv",
+"2010-11 varsity",
+"2011-12 varsity",
+"2012-13 varsity",
+"2013-14 varsity"
+],
+"graduation": "2014",
+"note": ""
+},
+{
+"id": "hbhc-dddedc04026bef60",
+"name": "Bryan Abbe",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"18"
+],
+"alternate_numbers": [],
+"seasons": [
+"2012-13 jv",
+"2013-14 jv",
+"2013-14 varsity",
+"2014-15 jv",
+"2014-15 varsity"
+],
+"graduation": "2017",
+"note": ""
+},
+{
+"id": "hbhc-8c8ac2205cfb05c2",
+"name": "Adam Allen",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"44"
+],
+"alternate_numbers": [],
+"seasons": [
+"2002-03 varsity",
+"2003-04 varsity",
+"2004-05 varsity",
+"2005-06 varsity",
+"2006-07 varsity"
+],
+"graduation": "2006;2007;2008",
+"note": ""
+},
+{
+"id": "hbhc-cb278ccd7982eb5e",
+"name": "Travis Anderson",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"19"
+],
+"alternate_numbers": [],
+"seasons": [
+"2004-05 club (level unknown)",
+"2005-06 varsity",
+"2006-07 jv",
+"2006-07 varsity",
+"2007-08 jv",
+"2007-08 varsity",
+"2008-09 varsity"
+],
+"graduation": "2008;2009",
+"note": ""
+},
+{
+"id": "provisional-151c46f567f3d3ed",
+"name": "R.J. Aren",
+"alternates": [],
+"identity_status": "provisional season-specific identity",
+"merged_from": [],
+"numbers": [],
+"alternate_numbers": [],
+"seasons": [
+"2008-09 jv"
+],
+"graduation": "",
+"note": ""
+},
+{
+"id": "hbhc-3ef049b5ebe7a990",
+"name": "RJ Arend",
+"alternates": [],
+"identity_status": "high",
+"merged_from": [],
+"numbers": [
+"14"
+],
+"alternate_numbers": [],
+"seasons": [
+"2009-10 jv",
+"2009-10 varsity",
+"2010-11 jv",
+"2010-11 varsity",
+"2011-12 varsity",
+"2012-13 varsity"
+],
+"graduation": "2013",
+"note": ""
+},
+{
+"id": "hbhc-bf8a0718817031a1",
+"name": "Derek Bardill",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"31",
+"32"
+],
+"alternate_numbers": [],
+"seasons": [
+"2000-01 varsity",
+"2001-02 jv",
+"2001-02 varsity",
+"2002-03 varsity"
+],
+"graduation": "2003",
+"note": ""
+},
+{
+"id": "hbhc-24c5a202d25fd26b",
+"name": "Jeremy Bardill",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"22"
+],
+"alternate_numbers": [],
+"seasons": [
+"2002-03 varsity",
+"2003-04 varsity",
+"2004-05 varsity",
+"2005-06 varsity"
+],
+"graduation": "2005;2006",
+"note": ""
+},
+{
+"id": "provisional-68710e86568c34d6",
+"name": "Adam Bay",
+"alternates": [],
+"identity_status": "provisional season-specific identity",
+"merged_from": [],
+"numbers": [],
+"alternate_numbers": [],
+"seasons": [
+"2004-05 club (level unknown)"
+],
+"graduation": "",
+"note": ""
+},
+{
+"id": "hbhc-7c504daad456829f",
+"name": "Blake Bircher",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"34"
+],
+"alternate_numbers": [],
+"seasons": [
+"2004-05 club (level unknown)",
+"2005-06 varsity",
+"2006-07 jv",
+"2006-07 varsity",
+"2007-08 varsity",
+"2008-09 varsity"
+],
+"graduation": "2008;2009",
+"note": ""
+},
+{
+"id": "provisional-c478b978b1ee85fe",
+"name": "Nick Blackwell",
+"alternates": [],
+"identity_status": "provisional season-specific identity",
+"merged_from": [],
+"numbers": [],
+"alternate_numbers": [],
+"seasons": [
+"2003-04 club (level unknown)"
+],
+"graduation": "",
+"note": ""
+},
+{
+"id": "hbhc-616d429a71e2192c",
+"name": "Ryan Boxell",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"55"
+],
+"alternate_numbers": [],
+"seasons": [
+"1998-99 varsity",
+"1999-00 varsity",
+"2000-01 varsity",
+"2001-02 varsity"
+],
+"graduation": "2002",
+"note": ""
+},
+{
+"id": "site-treybranson",
+"name": "Trey Branson",
+"alternates": [],
+"identity_status": "site only",
+"merged_from": [],
+"numbers": [],
+"alternate_numbers": [],
+"seasons": [],
+"graduation": "",
+"note": ""
+},
+{
+"id": "hbhc-3d794228bce54452",
+"name": "Adam Bray",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"27"
+],
+"alternate_numbers": [],
+"seasons": [
+"2002-03 club (level unknown)",
+"2004-05 varsity",
+"2005-06 varsity",
+"2006-07 varsity"
+],
+"graduation": "2006;2007",
+"note": ""
+},
+{
+"id": "hbhc-ba36d71a78c409a0",
+"name": "Austin Bray",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"82"
+],
+"alternate_numbers": [],
+"seasons": [
+"1999-00 varsity"
+],
+"graduation": "2003",
+"note": ""
+},
+{
+"id": "hbhc-319404a8b18e9579",
+"name": "Sawyer Bricker",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"13"
+],
+"alternate_numbers": [],
+"seasons": [
+"2007-08 jv",
+"2007-08 varsity",
+"2008-09 jv",
+"2008-09 varsity",
+"2009-10 jv",
+"2009-10 varsity",
+"2010-11 varsity"
+],
+"graduation": "2011",
+"note": ""
+},
+{
+"id": "hbhc-f1502a7bac4d637b",
+"name": "Tyler Bricker",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"39"
+],
+"alternate_numbers": [],
+"seasons": [
+"2000-01 varsity",
+"2001-02 jv",
+"2001-02 varsity",
+"2002-03 varsity",
+"2003-04 varsity"
+],
+"graduation": "2004",
+"note": ""
+},
+{
+"id": "hbhc-8d61b54426dbade1",
+"name": "Andy Casper",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"17"
+],
+"alternate_numbers": [],
+"seasons": [
+"1998-99 varsity",
+"1999-00 varsity",
+"2000-01 varsity",
+"2001-02 varsity"
+],
+"graduation": "2002",
+"note": ""
+},
+{
+"id": "hbhc-816acde391a4b95b",
+"name": "Kyle Craig",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"16"
+],
+"alternate_numbers": [
+"2013-14 varsity: site #16, V29 #41"
+],
+"seasons": [
+"2013-14 jv",
+"2013-14 varsity",
+"2014-15 varsity"
+],
+"graduation": "2016",
+"note": ""
+},
+{
+"id": "site-isaaccruthis",
+"name": "Isaac Cruthis",
+"alternates": [],
+"identity_status": "site only",
+"merged_from": [],
+"numbers": [
+"23"
+],
+"alternate_numbers": [],
+"seasons": [
+"2014-15 jv"
+],
+"graduation": "",
+"note": ""
+},
+{
+"id": "hbhc-5278294e91d10a59",
+"name": "Andy Darr",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [],
+"alternate_numbers": [],
+"seasons": [
+"1998-99 varsity"
+],
+"graduation": "",
+"note": ""
+},
+{
+"id": "hbhc-13bde18f1c1511b1",
+"name": "Daniel Deibert",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"8"
+],
+"alternate_numbers": [],
+"seasons": [
+"2011-12 varsity",
+"2012-13 jv",
+"2012-13 varsity",
+"2013-14 jv",
+"2013-14 varsity",
+"2014-15 varsity"
+],
+"graduation": "2015",
+"note": ""
+},
+{
+"id": "hbhc-5baea8e14552f245",
+"name": "Jason Drda",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"5"
+],
+"alternate_numbers": [],
+"seasons": [
+"1998-99 varsity",
+"1999-00 varsity",
+"2000-01 varsity",
+"2001-02 varsity"
+],
+"graduation": "2002",
+"note": ""
+},
+{
+"id": "hbhc-3f549e6cb9eff4d1",
+"name": "Keith Duffin",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"93"
+],
+"alternate_numbers": [],
+"seasons": [
+"2002-03 varsity"
+],
+"graduation": "2003",
+"note": ""
+},
+{
+"id": "hbhc-793337493c7486fa",
+"name": "Tim Duffin",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"93"
+],
+"alternate_numbers": [],
+"seasons": [
+"2000-01 varsity",
+"2001-02 jv",
+"2001-02 varsity"
+],
+"graduation": "2002",
+"note": ""
+},
+{
+"id": "provisional-3fadd05b8c236b7a",
+"name": "Keith Duffy",
+"alternates": [],
+"identity_status": "provisional season-specific identity",
+"merged_from": [],
+"numbers": [],
+"alternate_numbers": [],
+"seasons": [
+"2002-03 club (level unknown)"
+],
+"graduation": "",
+"note": ""
+},
+{
+"id": "provisional-7704f3fb40c28ae6",
+"name": "Mitchell Duncan",
+"alternates": [],
+"identity_status": "provisional season-specific identity",
+"merged_from": [],
+"numbers": [
+"95"
+],
+"alternate_numbers": [],
+"seasons": [
+"2014-15 club (level unknown)",
+"2014-15 varsity"
+],
+"graduation": "",
+"note": ""
+},
+{
+"id": "hbhc-d0010ce51e797c79",
+"name": "Ben Eilermann",
+"alternates": [],
+"identity_status": "probable",
+"merged_from": [],
+"numbers": [
+"4"
+],
+"alternate_numbers": [],
+"seasons": [
+"2003-04 club (level unknown)",
+"2004-05 jv",
+"2005-06 varsity",
+"2006-07 jv",
+"2006-07 varsity",
+"2007-08 jv",
+"2007-08 varsity"
+],
+"graduation": "2007;2008",
+"note": ""
+},
+{
+"id": "hbhc-d68986fc65376639",
+"name": "Bret Eilermann",
+"alternates": [],
+"identity_status": "probable",
+"merged_from": [],
+"numbers": [
+"61",
+"63"
+],
+"alternate_numbers": [],
+"seasons": [
+"2008-09 jv",
+"2008-09 varsity",
+"2009-10 varsity",
+"2010-11 jv",
+"2010-11 varsity"
+],
+"graduation": "2013",
+"note": ""
+},
+{
+"id": "hbhc-2d63fe7c7285e95e",
+"name": "Justin Frank",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"85"
+],
+"alternate_numbers": [],
+"seasons": [
+"2000-01 varsity",
+"2001-02 varsity",
+"2002-03 varsity",
+"2003-04 varsity"
+],
+"graduation": "2004",
+"note": ""
+},
+{
+"id": "hbhc-2474eb222c2453b4",
+"name": "Kale Frank",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"71"
+],
+"alternate_numbers": [],
+"seasons": [
+"2003-04 club (level unknown)",
+"2004-05 varsity",
+"2005-06 varsity",
+"2006-07 varsity"
+],
+"graduation": "2006;2007",
+"note": ""
+},
+{
+"id": "hbhc-e9bb797b03345d9f",
+"name": "Kyle Gehrig",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"9"
+],
+"alternate_numbers": [],
+"seasons": [
+"2002-03 varsity"
+],
+"graduation": "2003",
+"note": ""
+},
+{
+"id": "hbhc-6031e7a619dac0e6",
+"name": "Cory Gibbons",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"0"
+],
+"alternate_numbers": [],
+"seasons": [
+"2007-08 jv",
+"2007-08 varsity",
+"2008-09 jv",
+"2008-09 varsity",
+"2009-10 jv",
+"2009-10 varsity",
+"2010-11 varsity"
+],
+"graduation": "2010;2011",
+"note": ""
+},
+{
+"id": "hbhc-6dd490fe622d775d",
+"name": "Wes Gibbs",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"22"
+],
+"alternate_numbers": [],
+"seasons": [
+"2008-09 jv",
+"2008-09 varsity",
+"2009-10 jv",
+"2009-10 varsity",
+"2010-11 varsity",
+"2011-12 varsity"
+],
+"graduation": "2012",
+"note": ""
+},
+{
+"id": "site-brandongieseking",
+"name": "Brandon Gieseking",
+"alternates": [],
+"identity_status": "site only",
+"merged_from": [],
+"numbers": [
+"4"
+],
+"alternate_numbers": [],
+"seasons": [
+"2014-15 jv",
+"2014-15 varsity"
+],
+"graduation": "",
+"note": ""
+},
+{
+"id": "hbhc-50e9136d07411365",
+"name": "Ben Gitersonke",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"4"
+],
+"alternate_numbers": [],
+"seasons": [
+"1998-99 varsity",
+"1999-00 varsity",
+"2000-01 varsity"
+],
+"graduation": "2001",
+"note": ""
+},
+{
+"id": "hbhc-72a66b3c8f14ed94",
+"name": "Joe Gitersonke",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"11"
+],
+"alternate_numbers": [],
+"seasons": [
+"1999-00 varsity",
+"2000-01 varsity",
+"2001-02 varsity",
+"2002-03 varsity"
+],
+"graduation": "2003",
+"note": ""
+},
+{
+"id": "provisional-f0cee4221fb30eda",
+"name": "Joe Gittersonke",
+"alternates": [],
+"identity_status": "provisional season-specific identity",
+"merged_from": [],
+"numbers": [],
+"alternate_numbers": [],
+"seasons": [
+"2001-02 jv"
+],
+"graduation": "",
+"note": ""
+},
+{
+"id": "hbhc-b0165669fc8b9c6b",
+"name": "Austin Goldsborough",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"60"
+],
+"alternate_numbers": [],
+"seasons": [
+"2009-10 varsity",
+"2010-11 jv",
+"2010-11 varsity",
+"2012-13 jv",
+"2012-13 varsity"
+],
+"graduation": "2014",
+"note": ""
+},
+{
+"id": "hbhc-5fde3256ac21820f",
+"name": "Zack Goldsborough",
+"alternates": [],
+"identity_status": "high",
+"merged_from": [],
+"numbers": [
+"29"
+],
+"alternate_numbers": [],
+"seasons": [
+"2007-08 jv",
+"2008-09 jv",
+"2008-09 varsity",
+"2009-10 jv",
+"2009-10 varsity",
+"2010-11 varsity"
+],
+"graduation": "2012",
+"note": ""
+},
+{
+"id": "provisional-b62800ef8b810a1b",
+"name": "Adam Gray",
+"alternates": [],
+"identity_status": "provisional season-specific identity",
+"merged_from": [],
+"numbers": [],
+"alternate_numbers": [],
+"seasons": [
+"2003-04 club (level unknown)"
+],
+"graduation": "",
+"note": ""
+},
+{
+"id": "provisional-91efc49a47bbc330",
+"name": "Ryker Grove",
+"alternates": [
+"Riker grove"
+],
+"identity_status": "approved",
+"merged_from": [],
+"numbers": [
+"60"
+],
+"alternate_numbers": [],
+"seasons": [
+"2013-14 jv",
+"2014-15 club (level unknown)",
+"2014-15 jv",
+"2014-15 varsity"
+],
+"graduation": "",
+"note": "2014-15 yearbook caption 'Riker grove' = site #60 Ryker Grove. Approved merge."
+},
+{
+"id": "hbhc-2d45e16842fd8592",
+"name": "Ben Hall",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"22"
+],
+"alternate_numbers": [],
+"seasons": [
+"1998-99 varsity",
+"1999-00 varsity"
+],
+"graduation": "2001",
+"note": ""
+},
+{
+"id": "hbhc-4b1b4760b533c64a",
+"name": "Taylor Heinold",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"35"
+],
+"alternate_numbers": [],
+"seasons": [
+"2006-07 jv",
+"2006-07 varsity",
+"2007-08 jv",
+"2007-08 varsity",
+"2008-09 jv",
+"2008-09 varsity",
+"2009-10 jv",
+"2009-10 varsity",
+"2010-11 varsity"
+],
+"graduation": "2011",
+"note": ""
+},
+{
+"id": "hbhc-6a91070e228eb76d",
+"name": "Brad Held",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"24"
+],
+"alternate_numbers": [],
+"seasons": [
+"2002-03 varsity",
+"2003-04 varsity",
+"2004-05 varsity"
+],
+"graduation": "2005",
+"note": ""
+},
+{
+"id": "hbhc-27223e81418d6815",
+"name": "Jim Hoffmann",
+"alternates": [
+"James Hoffman",
+"Jim Hoffman",
+"Jimmy Hoffmann"
+],
+"identity_status": "approved",
+"merged_from": [
+"provisional-04f6cfb11c3f8c1b"
+],
+"numbers": [
+"11"
+],
+"alternate_numbers": [],
+"seasons": [
+"2005-06 club (level unknown)",
+"2006-07 jv",
+"2007-08 jv",
+"2007-08 varsity",
+"2008-09 jv",
+"2008-09 varsity",
+"2009-10 varsity"
+],
+"graduation": "2010",
+"note": "#11 varsity 2007-10; named in the same 2006-07 JV recaps as both James Hoffman and Jimmy Hoffmann. Spelling Hoffmann chosen by Kevin (club announcement spelling)."
+},
+{
+"id": "hbhc-b7eac23d41d36ba9",
+"name": "Daniel Holloway",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [],
+"alternate_numbers": [],
+"seasons": [
+"2000-01 varsity"
+],
+"graduation": "2004",
+"note": ""
+},
+{
+"id": "hbhc-537a2eb8f549854d",
+"name": "James Holloway",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"66"
+],
+"alternate_numbers": [],
+"seasons": [
+"1999-00 varsity",
+"2000-01 varsity"
+],
+"graduation": "2001",
+"note": ""
+},
+{
+"id": "site-calebhooton",
+"name": "Caleb Hooton",
+"alternates": [],
+"identity_status": "site only",
+"merged_from": [],
+"numbers": [
+"9"
+],
+"alternate_numbers": [],
+"seasons": [
+"2014-15 jv"
+],
+"graduation": "",
+"note": ""
+},
+{
+"id": "provisional-6bebbb6c5a2a9f5a",
+"name": "Daniel Horrell",
+"alternates": [],
+"identity_status": "provisional identity",
+"merged_from": [
+"provisional-cdbf765dc2ac5754"
+],
+"numbers": [],
+"alternate_numbers": [],
+"seasons": [
+"2003-04 club (level unknown)",
+"2004-05 club (level unknown)"
+],
+"graduation": "",
+"note": "Investigated: same name in 2003-04 and 2004-05 club captions. One provisional identity; level unknown."
+},
+{
+"id": "hbhc-e515927bb9814f04",
+"name": "Garrett Hoyt",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"18"
+],
+"alternate_numbers": [],
+"seasons": [
+"2002-03 club (level unknown)",
+"2003-04 varsity",
+"2004-05 varsity",
+"2005-06 varsity"
+],
+"graduation": "2005;2006",
+"note": ""
+},
+{
+"id": "hbhc-ad310064310bfd39",
+"name": "Dakota Huey",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"13"
+],
+"alternate_numbers": [],
+"seasons": [
+"2002-03 club (level unknown)",
+"2003-04 varsity",
+"2004-05 varsity",
+"2005-06 varsity"
+],
+"graduation": "2005;2006",
+"note": ""
+},
+{
+"id": "hbhc-2be7cdd0fcfd056d",
+"name": "Kyle Ilges",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"15"
+],
+"alternate_numbers": [],
+"seasons": [
+"1999-00 varsity",
+"2000-01 varsity",
+"2001-02 jv",
+"2001-02 varsity",
+"2002-03 varsity",
+"2003-04 varsity"
+],
+"graduation": "2004",
+"note": ""
+},
+{
+"id": "hbhc-6958d96ff9768296",
+"name": "Isaac Imming",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"41"
+],
+"alternate_numbers": [
+"2013-14 varsity: site #41, V29 #16"
+],
+"seasons": [
+"2013-14 jv",
+"2013-14 varsity",
+"2014-15 jv",
+"2014-15 varsity"
+],
+"graduation": "2017",
+"note": ""
+},
+{
+"id": "provisional-447bfd41f76dd3f9",
+"name": "Nick Ingram",
+"alternates": [],
+"identity_status": "provisional season-specific identity",
+"merged_from": [],
+"numbers": [],
+"alternate_numbers": [],
+"seasons": [
+"2007-08 jv"
+],
+"graduation": "",
+"note": ""
+},
+{
+"id": "hbhc-a16d36da021413a3",
+"name": "Trevor Isaak",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"9"
+],
+"alternate_numbers": [],
+"seasons": [
+"2004-05 club (level unknown)",
+"2005-06 varsity",
+"2006-07 jv",
+"2006-07 varsity",
+"2007-08 varsity"
+],
+"graduation": "2008",
+"note": ""
+},
+{
+"id": "provisional-982b1645f5ffc875",
+"name": "Trevor Issac",
+"alternates": [],
+"identity_status": "provisional season-specific identity",
+"merged_from": [],
+"numbers": [],
+"alternate_numbers": [],
+"seasons": [
+"2004-05 jv"
+],
+"graduation": "",
+"note": ""
+},
+{
+"id": "hbhc-de853545c96ef01b",
+"name": "Chad Jakel",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [],
+"alternate_numbers": [],
+"seasons": [
+"2000-01 varsity"
+],
+"graduation": "2001",
+"note": ""
+},
+{
+"id": "hbhc-e44267b7cb683b9b",
+"name": "Kaleb Kampwerth",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"61"
+],
+"alternate_numbers": [],
+"seasons": [
+"2008-09 jv",
+"2009-10 varsity",
+"2010-11 jv",
+"2010-11 varsity",
+"2011-12 varsity",
+"2012-13 varsity"
+],
+"graduation": "2013",
+"note": ""
+},
+{
+"id": "hbhc-afd5801b9b31e1a9",
+"name": "Ned Kampwerth",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"23"
+],
+"alternate_numbers": [],
+"seasons": [
+"2000-01 varsity",
+"2001-02 jv",
+"2001-02 varsity",
+"2002-03 varsity",
+"2003-04 varsity"
+],
+"graduation": "2003;2004",
+"note": ""
+},
+{
+"id": "hbhc-a062f5412d65d1bd",
+"name": "Jeremy Kirsch",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"8"
+],
+"alternate_numbers": [],
+"seasons": [
+"1998-99 varsity",
+"1999-00 varsity",
+"2000-01 varsity"
+],
+"graduation": "2001",
+"note": ""
+},
+{
+"id": "hbhc-30b3acc43beeb508",
+"name": "Tommy Kloss",
+"alternates": [
+"Thomas Kloss",
+"Tom Kloss"
+],
+"identity_status": "unconfirmed variant",
+"merged_from": [
+"provisional-fc4bc3502fb0fe0d",
+"provisional-e4ce161185a673dd"
+],
+"numbers": [
+"5"
+],
+"alternate_numbers": [],
+"seasons": [
+"2002-03 club (level unknown)",
+"2003-04 varsity",
+"2004-05 club (level unknown)",
+"2004-05 varsity",
+"2005-06 club (level unknown)",
+"2005-06 varsity"
+],
+"graduation": "2005;2006",
+"note": "Investigated: #5 D on 2003-06 published rosters as Thomas/Tommy; 'Tom Kloss' in 2004-05 and 2005-06 club captions, same seasons."
+},
+{
+"id": "hbhc-da82490c18311fb9",
+"name": "Trevor Klostermann",
+"alternates": [],
+"identity_status": "high",
+"merged_from": [],
+"numbers": [
+"34"
+],
+"alternate_numbers": [],
+"seasons": [
+"2009-10 jv",
+"2009-10 varsity",
+"2010-11 jv",
+"2010-11 varsity",
+"2011-12 varsity",
+"2012-13 varsity",
+"2013-14 varsity"
+],
+"graduation": "2014",
+"note": ""
+},
+{
+"id": "hbhc-a307d626e54af041",
+"name": "Tyler Klostermann",
+"alternates": [],
+"identity_status": "high",
+"merged_from": [],
+"numbers": [
+"38"
+],
+"alternate_numbers": [],
+"seasons": [
+"2006-07 jv",
+"2007-08 jv",
+"2007-08 varsity",
+"2008-09 jv",
+"2008-09 varsity",
+"2009-10 jv",
+"2009-10 varsity",
+"2010-11 varsity"
+],
+"graduation": "2011",
+"note": ""
+},
+{
+"id": "hbhc-8287e19ba0063556",
+"name": "Devin Korte",
+"alternates": [
+"Devon Korte"
+],
+"identity_status": "approved",
+"merged_from": [
+"provisional-0d1a33a786ceae6e"
+],
+"numbers": [
+"78"
+],
+"alternate_numbers": [],
+"seasons": [
+"2012-13 jv",
+"2013-14 jv",
+"2014-15 club (level unknown)",
+"2014-15 jv",
+"2014-15 varsity"
+],
+"graduation": "",
+"note": "#78 on 2012-13 JV and site 2013-15 rosters; Devon is a 2014-15 yearbook caption spelling. Approved merge."
+},
+{
+"id": "hbhc-cb250e63b1dd35e3",
+"name": "Shayne Korte",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"47"
+],
+"alternate_numbers": [],
+"seasons": [
+"2010-11 jv",
+"2011-12 varsity",
+"2012-13 jv",
+"2012-13 varsity",
+"2013-14 jv",
+"2013-14 varsity",
+"2014-15 varsity"
+],
+"graduation": "2015;2016",
+"note": ""
+},
+{
+"id": "hbhc-9c38adb8b332a010",
+"name": "Zackery Korte",
+"alternates": [
+"Zack Korte"
+],
+"identity_status": "approved",
+"merged_from": [
+"provisional-a415c685a110363b"
+],
+"numbers": [
+"7"
+],
+"alternate_numbers": [],
+"seasons": [
+"2012-13 jv",
+"2013-14 jv",
+"2014-15 club (level unknown)",
+"2014-15 jv",
+"2014-15 varsity"
+],
+"graduation": "",
+"note": "#7 on 2012-13 JV and site 2013-15 rosters. Approved merge."
+},
+{
+"id": "hbhc-a539a4e1b548fe60",
+"name": "Nick Lange",
+"alternates": [
+"Vick Lange"
+],
+"identity_status": "unconfirmed variant",
+"merged_from": [
+"provisional-75237653bcdb0b08"
+],
+"numbers": [
+"13"
+],
+"alternate_numbers": [],
+"seasons": [
+"2011-12 club (level unknown)",
+"2011-12 varsity",
+"2012-13 jv",
+"2012-13 varsity",
+"2013-14 jv",
+"2013-14 varsity",
+"2014-15 varsity"
+],
+"graduation": "2015",
+"note": "Investigated: 2011-12 yearbook club caption reads 'Vick Lange'; Nick Lange #13 is on the published 2011-12 varsity roster. Same season, same club; caption typo."
+},
+{
+"id": "hbhc-c223bf57e9616907",
+"name": "Tyler Lange",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"31"
+],
+"alternate_numbers": [],
+"seasons": [
+"2012-13 jv",
+"2013-14 jv",
+"2013-14 varsity",
+"2014-15 jv",
+"2014-15 varsity"
+],
+"graduation": "2017",
+"note": ""
+},
+{
+"id": "hbhc-660ed20f248ec6b0",
+"name": "Justin Lowe",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"7"
+],
+"alternate_numbers": [],
+"seasons": [
+"2003-04 club (level unknown)",
+"2004-05 club (level unknown)",
+"2005-06 varsity",
+"2006-07 varsity"
+],
+"graduation": "2006;2007",
+"note": ""
+},
+{
+"id": "hbhc-a1696d9905e72145",
+"name": "Cory Luitjohan",
+"alternates": [
+"Corey Luitjohan",
+"Cory Luitjuhan"
+],
+"identity_status": "unconfirmed variant",
+"merged_from": [
+"provisional-d00116f11e5857be",
+"provisional-e22971d33df14c6c"
+],
+"numbers": [
+"35"
+],
+"alternate_numbers": [],
+"seasons": [
+"2002-03 club (level unknown)",
+"2003-04 club (level unknown)",
+"2003-04 varsity",
+"2004-05 varsity"
+],
+"graduation": "2005",
+"note": "Investigated: #35 F on the 2003-04 and 2004-05 published rosters; caption spellings in 2002-03 and 2003-04 yearbook club photos."
+},
+{
+"id": "hbhc-4d3cf83e58573907",
+"name": "Nathan Luther",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"28"
+],
+"alternate_numbers": [],
+"seasons": [
+"1999-00 varsity",
+"2000-01 varsity",
+"2003-04 varsity"
+],
+"graduation": "2004",
+"note": ""
+},
+{
+"id": "hbhc-9df05fa2102c0552",
+"name": "Blake Manville",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"33"
+],
+"alternate_numbers": [],
+"seasons": [
+"2004-05 jv",
+"2005-06 varsity",
+"2006-07 jv",
+"2006-07 varsity",
+"2007-08 jv",
+"2007-08 varsity",
+"2008-09 varsity"
+],
+"graduation": "2008;2009",
+"note": ""
+},
+{
+"id": "hbhc-c491f374b5eee9d5",
+"name": "Craig Manville",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [],
+"alternate_numbers": [],
+"seasons": [
+"1998-99 varsity"
+],
+"graduation": "",
+"note": ""
+},
+{
+"id": "hbhc-f60778c5346e52b1",
+"name": "Tim Manville",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"33"
+],
+"alternate_numbers": [],
+"seasons": [
+"2001-02 jv",
+"2002-03 varsity",
+"2003-04 varsity"
+],
+"graduation": "2004",
+"note": ""
+},
+{
+"id": "hbhc-f6d37f3412a34f26",
+"name": "Sam McAley",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"15"
+],
+"alternate_numbers": [],
+"seasons": [
+"2010-11 jv",
+"2011-12 varsity"
+],
+"graduation": "2015",
+"note": ""
+},
+{
+"id": "hbhc-be2cad4b2313eff5",
+"name": "Jordan Medina",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"39",
+"88"
+],
+"alternate_numbers": [],
+"seasons": [
+"2010-11 jv",
+"2012-13 jv",
+"2012-13 varsity",
+"2014-15 club (level unknown)",
+"2014-15 varsity"
+],
+"graduation": "2015",
+"note": ""
+},
+{
+"id": "hbhc-406e8a64f513a19c",
+"name": "Kelsey Medina",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"39"
+],
+"alternate_numbers": [],
+"seasons": [
+"2004-05 jv",
+"2004-05 varsity",
+"2005-06 varsity",
+"2006-07 jv",
+"2006-07 varsity"
+],
+"graduation": "2007;2008",
+"note": ""
+},
+{
+"id": "hbhc-a6411b0f438ffe42",
+"name": "Ryan Melosi",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"14"
+],
+"alternate_numbers": [],
+"seasons": [
+"2003-04 club (level unknown)",
+"2004-05 jv",
+"2005-06 varsity",
+"2006-07 varsity"
+],
+"graduation": "2006;2007",
+"note": ""
+},
+{
+"id": "hbhc-2213f58095aa13df",
+"name": "Ken Mesle",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [],
+"alternate_numbers": [],
+"seasons": [
+"1998-99 varsity"
+],
+"graduation": "",
+"note": ""
+},
+{
+"id": "hbhc-458e5a4139731f4d",
+"name": "John Messerli",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"84"
+],
+"alternate_numbers": [],
+"seasons": [
+"1999-00 varsity",
+"2000-01 varsity",
+"2001-02 varsity"
+],
+"graduation": "2001;2002",
+"note": ""
+},
+{
+"id": "hbhc-4ee86504fd3050e3",
+"name": "Hunter Micheletto",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"39"
+],
+"alternate_numbers": [],
+"seasons": [
+"2013-14 jv",
+"2013-14 varsity",
+"2014-15 jv",
+"2014-15 varsity"
+],
+"graduation": "2017",
+"note": ""
+},
+{
+"id": "site-dalemiller",
+"name": "Dale Miller",
+"alternates": [],
+"identity_status": "site only",
+"merged_from": [],
+"numbers": [
+"11"
+],
+"alternate_numbers": [],
+"seasons": [
+"2014-15 jv"
+],
+"graduation": "",
+"note": ""
+},
+{
+"id": "provisional-e56e0b90a17b3485",
+"name": "Chandler Monk",
+"alternates": [],
+"identity_status": "provisional season-specific identity",
+"merged_from": [],
+"numbers": [],
+"alternate_numbers": [],
+"seasons": [
+"2005-06 club (level unknown)"
+],
+"graduation": "",
+"note": ""
+},
+{
+"id": "hbhc-be5ff24d414c6a1b",
+"name": "Shaun Morr",
+"alternates": [
+"Shawn Morr"
+],
+"identity_status": "approved",
+"merged_from": [
+"hbhc-bac0e48cd81754ca"
+],
+"numbers": [
+"49"
+],
+"alternate_numbers": [],
+"seasons": [
+"1998-99 varsity",
+"1999-00 varsity"
+],
+"graduation": "",
+"note": "1998-99 inaugural roster (Shaun) and 1999-00 #49 (Shawn). Spelling Shaun chosen by Kevin."
+},
+{
+"id": "hbhc-1f45a4e7d74b4284",
+"name": "Dan Myer",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"18"
+],
+"alternate_numbers": [],
+"seasons": [
+"1999-00 varsity"
+],
+"graduation": "2002",
+"note": ""
+},
+{
+"id": "hbhc-3f6c712dc90c1b91",
+"name": "Tim Nagel",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"30"
+],
+"alternate_numbers": [],
+"seasons": [
+"1999-00 varsity",
+"2000-01 varsity"
+],
+"graduation": "2001",
+"note": ""
+},
+{
+"id": "hbhc-82cb6a464dd012df",
+"name": "Travis Navickas",
+"alternates": [],
+"identity_status": "high",
+"merged_from": [],
+"numbers": [
+"9"
+],
+"alternate_numbers": [],
+"seasons": [
+"1998-99 varsity",
+"1999-00 varsity",
+"2000-01 varsity",
+"2001-02 varsity"
+],
+"graduation": "2002",
+"note": ""
+},
+{
+"id": "hbhc-e84ed98f09ff3df5",
+"name": "Aaron Netemeyer",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [],
+"alternate_numbers": [],
+"seasons": [
+"1998-99 varsity"
+],
+"graduation": "",
+"note": ""
+},
+{
+"id": "hbhc-92f58d509c118465",
+"name": "Ryan Newton",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"45"
+],
+"alternate_numbers": [],
+"seasons": [
+"2004-05 club (level unknown)",
+"2005-06 varsity",
+"2006-07 jv",
+"2006-07 varsity",
+"2007-08 varsity",
+"2008-09 varsity"
+],
+"graduation": "2008;2009",
+"note": ""
+},
+{
+"id": "hbhc-b13757dfbfbfd7fe",
+"name": "Josh Perigen",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"2"
+],
+"alternate_numbers": [],
+"seasons": [
+"2004-05 jv",
+"2005-06 varsity",
+"2006-07 jv",
+"2006-07 varsity",
+"2007-08 varsity"
+],
+"graduation": "2008;2009",
+"note": ""
+},
+{
+"id": "hbhc-3c226b81555aba71",
+"name": "Kyle Piurek",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"11"
+],
+"alternate_numbers": [],
+"seasons": [
+"2003-04 club (level unknown)",
+"2004-05 jv",
+"2004-05 varsity"
+],
+"graduation": "2006",
+"note": ""
+},
+{
+"id": "hbhc-734fc360ee8ec332",
+"name": "Ty Renko",
+"alternates": [],
+"identity_status": "high",
+"merged_from": [],
+"numbers": [
+"77"
+],
+"alternate_numbers": [],
+"seasons": [
+"1998-99 varsity",
+"1999-00 varsity",
+"2000-01 varsity",
+"2001-02 varsity"
+],
+"graduation": "2002",
+"note": ""
+},
+{
+"id": "hbhc-3df2f04d186751a8",
+"name": "Zach Resmann",
+"alternates": [],
+"identity_status": "probable",
+"merged_from": [],
+"numbers": [
+"3"
+],
+"alternate_numbers": [],
+"seasons": [
+"2003-04 club (level unknown)",
+"2004-05 varsity",
+"2005-06 varsity"
+],
+"graduation": "2006;2007",
+"note": ""
+},
+{
+"id": "provisional-dc987fc1fc9ce266",
+"name": "Zach Ressmann",
+"alternates": [],
+"identity_status": "provisional season-specific identity",
+"merged_from": [],
+"numbers": [],
+"alternate_numbers": [],
+"seasons": [
+"2002-03 club (level unknown)"
+],
+"graduation": "",
+"note": ""
+},
+{
+"id": "hbhc-743ec5796eb42f4a",
+"name": "Brady Riechmann",
+"alternates": [],
+"identity_status": "probable",
+"merged_from": [],
+"numbers": [
+"66"
+],
+"alternate_numbers": [],
+"seasons": [
+"2002-03 club (level unknown)",
+"2003-04 club (level unknown)",
+"2004-05 jv",
+"2004-05 varsity",
+"2005-06 varsity",
+"2006-07 varsity"
+],
+"graduation": "2006;2007",
+"note": ""
+},
+{
+"id": "hbhc-3927c0d7127dcd77",
+"name": "Devin Riechmann",
+"alternates": [
+"Devin Reichmann",
+"DilFyn Riechmann"
+],
+"identity_status": "unconfirmed variant",
+"merged_from": [
+"provisional-258575e3be7a6e5f"
+],
+"numbers": [
+"32"
+],
+"alternate_numbers": [],
+"seasons": [
+"2003-04 varsity",
+"2004-05 club (level unknown)",
+"2005-06 varsity",
+"2006-07 varsity"
+],
+"graduation": "2006;2007",
+"note": "Investigated: #32 G on 2003-04, 2005-06 and 2006-07 published rosters; 'DilFyn' is an OCR reading of the 2004-05 club caption."
+},
+{
+"id": "provisional-2e66d419bbb0c293",
+"name": "Dexter Riechmann",
+"alternates": [],
+"identity_status": "provisional season-specific identity",
+"merged_from": [],
+"numbers": [],
+"alternate_numbers": [],
+"seasons": [
+"2002-03 club (level unknown)"
+],
+"graduation": "",
+"note": ""
+},
+{
+"id": "hbhc-0fda529c0644633e",
+"name": "Sean Riggins",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"48"
+],
+"alternate_numbers": [],
+"seasons": [
+"2002-03 varsity"
+],
+"graduation": "2003",
+"note": ""
+},
+{
+"id": "hbhc-e09adaaba9b57c06",
+"name": "Adam Rose",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"74"
+],
+"alternate_numbers": [],
+"seasons": [
+"2005-06 club (level unknown)",
+"2007-08 jv",
+"2007-08 varsity",
+"2008-09 jv",
+"2008-09 varsity",
+"2009-10 varsity"
+],
+"graduation": "2010",
+"note": ""
+},
+{
+"id": "hbhc-7d7d23977aba8265",
+"name": "Thomas Rose",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"37"
+],
+"alternate_numbers": [],
+"seasons": [
+"2002-03 varsity",
+"2003-04 varsity",
+"2004-05 varsity"
+],
+"graduation": "2005",
+"note": ""
+},
+{
+"id": "provisional-e9806e932a949604",
+"name": "Alex Ruppel",
+"alternates": [],
+"identity_status": "provisional season-specific identity",
+"merged_from": [],
+"numbers": [],
+"alternate_numbers": [],
+"seasons": [
+"2007-08 club (level unknown)"
+],
+"graduation": "",
+"note": ""
+},
+{
+"id": "provisional-58f37371f6d57f93",
+"name": "Alex Rupple",
+"alternates": [],
+"identity_status": "provisional season-specific identity",
+"merged_from": [],
+"numbers": [],
+"alternate_numbers": [],
+"seasons": [
+"2007-08 jv"
+],
+"graduation": "",
+"note": ""
+},
+{
+"id": "hbhc-177ede2b2030b9f8",
+"name": "Derek Sallee",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"6"
+],
+"alternate_numbers": [],
+"seasons": [
+"2004-05 varsity",
+"2005-06 club (level unknown)",
+"2006-07 jv",
+"2007-08 jv",
+"2007-08 varsity",
+"2008-09 varsity"
+],
+"graduation": "2009",
+"note": ""
+},
+{
+"id": "hbhc-1a6fd5e796833468",
+"name": "Garrett Schmidt",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"41"
+],
+"alternate_numbers": [],
+"seasons": [
+"2004-05 jv",
+"2004-05 varsity"
+],
+"graduation": "2005",
+"note": ""
+},
+{
+"id": "hbhc-a453eb74f2968f48",
+"name": "Andy Schreiber",
+"alternates": [],
+"identity_status": "high",
+"merged_from": [],
+"numbers": [
+"21"
+],
+"alternate_numbers": [],
+"seasons": [
+"2002-03 varsity",
+"2003-04 varsity"
+],
+"graduation": "2004",
+"note": ""
+},
+{
+"id": "provisional-9ebb733d80be3f42",
+"name": "Josh Seyler",
+"alternates": [],
+"identity_status": "provisional season-specific identity",
+"merged_from": [],
+"numbers": [],
+"alternate_numbers": [],
+"seasons": [
+"2002-03 club (level unknown)"
+],
+"graduation": "",
+"note": ""
+},
+{
+"id": "hbhc-08972f0969f296d2",
+"name": "Jordan Shaw",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"93"
+],
+"alternate_numbers": [],
+"seasons": [
+"1999-00 varsity"
+],
+"graduation": "2003",
+"note": ""
+},
+{
+"id": "hbhc-3a0bf97c0d0cec28",
+"name": "Colten Shimer",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"28"
+],
+"alternate_numbers": [],
+"seasons": [
+"2004-05 jv",
+"2005-06 varsity",
+"2006-07 jv",
+"2006-07 varsity",
+"2007-08 varsity"
+],
+"graduation": "2008",
+"note": ""
+},
+{
+"id": "hbhc-36e7b7c7fa48bed3",
+"name": "Shayne Skelt",
+"alternates": [
+"Shane Skelt"
+],
+"identity_status": "approved",
+"merged_from": [
+"hbhc-b84101b0c89010be"
+],
+"numbers": [
+"47",
+"88",
+"9"
+],
+"alternate_numbers": [
+"2013-14 varsity: site #9, V29 #88"
+],
+"seasons": [
+"2010-11 jv",
+"2010-11 varsity",
+"2011-12 club (level unknown)",
+"2011-12 varsity",
+"2012-13 varsity",
+"2013-14 varsity"
+],
+"graduation": "2014",
+"note": "Consecutive seasons 2010-11 to 2013-14, same #88 in 2011-14; site 2013-14 game-day roster lists Shane Skelt #9. Approved merge."
+},
+{
+"id": "hbhc-6acb56702abc7f97",
+"name": "Ty Small",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"34"
+],
+"alternate_numbers": [],
+"seasons": [
+"1998-99 varsity",
+"1999-00 varsity",
+"2000-01 varsity",
+"2001-02 jv",
+"2001-02 varsity"
+],
+"graduation": "2002",
+"note": ""
+},
+{
+"id": "provisional-47c9c21cc87e65e4",
+"name": "Trey Sobiech",
+"alternates": [],
+"identity_status": "provisional season-specific identity",
+"merged_from": [],
+"numbers": [],
+"alternate_numbers": [],
+"seasons": [
+"2004-05 jv"
+],
+"graduation": "",
+"note": ""
+},
+{
+"id": "hbhc-9db1ed99fbf55a23",
+"name": "Josh Sorge",
+"alternates": [],
+"identity_status": "provisional",
+"merged_from": [],
+"numbers": [],
+"alternate_numbers": [],
+"seasons": [
+"1998-99 varsity"
+],
+"graduation": "",
+"note": ""
+},
+{
+"id": "hbhc-a0270ba7afd87823",
+"name": "Michael Sorge",
+"alternates": [],
+"identity_status": "probable",
+"merged_from": [],
+"numbers": [
+"16"
+],
+"alternate_numbers": [],
+"seasons": [
+"2002-03 varsity"
+],
+"graduation": "2003",
+"note": ""
+},
+{
+"id": "hbhc-97ed400fa8373cd6",
+"name": "Lucas Sowell",
+"alternates": [],
+"identity_status": "high",
+"merged_from": [],
+"numbers": [
+"3"
+],
+"alternate_numbers": [],
+"seasons": [
+"2011-12 varsity",
+"2012-13 jv",
+"2012-13 varsity",
+"2013-14 jv",
+"2013-14 varsity",
+"2014-15 varsity"
+],
+"graduation": "2015",
+"note": ""
+},
+{
+"id": "hbhc-5b1a50549b652b46",
+"name": "Austin Stanek",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"16"
+],
+"alternate_numbers": [],
+"seasons": [
+"2009-10 club (level unknown)",
+"2010-11 jv",
+"2010-11 varsity",
+"2012-13 varsity"
+],
+"graduation": "2014",
+"note": ""
+},
+{
+"id": "provisional-689bc605e9924b27",
+"name": "Dylan Stanek",
+"alternates": [],
+"identity_status": "provisional identity",
+"merged_from": [
+"provisional-29f357876d52608a"
+],
+"numbers": [],
+"alternate_numbers": [],
+"seasons": [
+"2005-06 club (level unknown)",
+"2006-07 jv"
+],
+"graduation": "",
+"note": "Investigated: same name in 2005-06 club caption and 2006-07 JV newspaper recaps, consecutive seasons. One provisional identity; no roster number found."
+},
+{
+"id": "hbhc-5450e2d764f53d9a",
+"name": "Lance Still",
+"alternates": [
+"Lance Stille"
+],
+"identity_status": "unconfirmed variant",
+"merged_from": [
+"provisional-0502437eb1a98cd4"
+],
+"numbers": [
+"1"
+],
+"alternate_numbers": [],
+"seasons": [
+"2001-02 jv",
+"2002-03 varsity"
+],
+"graduation": "2004",
+"note": "Investigated: 2001-02 JV newspaper recaps name both 'Lance Still' and 'Lance Stille'; Lance Still #1 G is on the 2002-03 published roster."
+},
+{
+"id": "hbhc-039af956ad175104",
+"name": "Joey Switzer",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [],
+"alternate_numbers": [],
+"seasons": [
+"1998-99 varsity"
+],
+"graduation": "",
+"note": ""
+},
+{
+"id": "hbhc-998d714090445e41",
+"name": "Danny Thomas",
+"alternates": [],
+"identity_status": "high",
+"merged_from": [],
+"numbers": [
+"24"
+],
+"alternate_numbers": [],
+"seasons": [
+"1998-99 varsity",
+"1999-00 varsity"
+],
+"graduation": "2000",
+"note": ""
+},
+{
+"id": "hbhc-f99c7c710da53394",
+"name": "Brandon Troxell",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"41"
+],
+"alternate_numbers": [],
+"seasons": [
+"2008-09 jv",
+"2009-10 varsity",
+"2010-11 jv",
+"2010-11 varsity",
+"2011-12 varsity",
+"2012-13 varsity"
+],
+"graduation": "2013",
+"note": ""
+},
+{
+"id": "hbhc-7a50a4f1667524e3",
+"name": "Brock Troxell",
+"alternates": [
+"Broc Troxell"
+],
+"identity_status": "approved",
+"merged_from": [
+"provisional-e5c86505aef7a691"
+],
+"numbers": [
+"24"
+],
+"alternate_numbers": [],
+"seasons": [
+"2012-13 jv",
+"2013-14 jv",
+"2014-15 club (level unknown)",
+"2014-15 jv",
+"2014-15 varsity"
+],
+"graduation": "",
+"note": "#24 on the 2012-13 JV roster (Broc) and the site's 2013-14 and 2014-15 rosters (Brock). Separate from brother Brandon Troxell. Approved merge."
+},
+{
+"id": "hbhc-510f4879565ab00d",
+"name": "Jacob Troxell",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"72"
+],
+"alternate_numbers": [],
+"seasons": [
+"2009-10 varsity",
+"2010-11 jv",
+"2010-11 varsity",
+"2011-12 varsity",
+"2012-13 jv",
+"2012-13 varsity",
+"2013-14 varsity"
+],
+"graduation": "2014",
+"note": ""
+},
+{
+"id": "hbhc-9143b83146dfb497",
+"name": "Justin Troxell",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"40"
+],
+"alternate_numbers": [],
+"seasons": [
+"2005-06 club (level unknown)",
+"2006-07 varsity",
+"2007-08 jv",
+"2007-08 varsity",
+"2008-09 jv",
+"2008-09 varsity",
+"2009-10 varsity"
+],
+"graduation": "2010",
+"note": ""
+},
+{
+"id": "hbhc-90b672571c2442e2",
+"name": "Eric Urban",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"36"
+],
+"alternate_numbers": [],
+"seasons": [
+"1998-99 varsity",
+"1999-00 varsity",
+"2000-01 varsity",
+"2001-02 jv",
+"2001-02 varsity"
+],
+"graduation": "2002",
+"note": ""
+},
+{
+"id": "hbhc-792eb02eb232626f",
+"name": "Kyle VanDeVoorde",
+"alternates": [],
+"identity_status": "probable",
+"merged_from": [],
+"numbers": [],
+"alternate_numbers": [],
+"seasons": [
+"2003-04 varsity"
+],
+"graduation": "2004",
+"note": ""
+},
+{
+"id": "site-cameronverson",
+"name": "Cameron Verson",
+"alternates": [],
+"identity_status": "site only",
+"merged_from": [],
+"numbers": [
+"77"
+],
+"alternate_numbers": [],
+"seasons": [
+"2014-15 jv"
+],
+"graduation": "",
+"note": ""
+},
+{
+"id": "hbhc-887290b4d2020bf7",
+"name": "Tyler Verson",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"33"
+],
+"alternate_numbers": [],
+"seasons": [
+"2011-12 club (level unknown)",
+"2012-13 jv",
+"2012-13 varsity",
+"2013-14 jv",
+"2013-14 varsity",
+"2014-15 jv",
+"2014-15 varsity"
+],
+"graduation": "2016",
+"note": ""
+},
+{
+"id": "hbhc-836e0a894f85ddd3",
+"name": "Eric Vice",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"21"
+],
+"alternate_numbers": [],
+"seasons": [
+"2012-13 jv",
+"2013-14 jv",
+"2013-14 varsity",
+"2014-15 jv",
+"2014-15 varsity"
+],
+"graduation": "2017",
+"note": ""
+},
+{
+"id": "hbhc-627840a316eabac2",
+"name": "Matt Vohlken",
+"alternates": [],
+"identity_status": "high",
+"merged_from": [],
+"numbers": [
+"10"
+],
+"alternate_numbers": [],
+"seasons": [
+"2009-10 varsity",
+"2010-11 jv",
+"2010-11 varsity",
+"2011-12 varsity",
+"2012-13 jv",
+"2012-13 varsity",
+"2013-14 varsity"
+],
+"graduation": "2014",
+"note": ""
+},
+{
+"id": "hbhc-169f00b555a1165b",
+"name": "Jeff Weinacht",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"88"
+],
+"alternate_numbers": [],
+"seasons": [
+"1998-99 varsity",
+"1999-00 varsity",
+"2000-01 varsity",
+"2001-02 varsity"
+],
+"graduation": "2002",
+"note": ""
+},
+{
+"id": "hbhc-6798042d11632d45",
+"name": "CJ Weis",
+"alternates": [],
+"identity_status": "high",
+"merged_from": [],
+"numbers": [
+"7"
+],
+"alternate_numbers": [],
+"seasons": [
+"1998-99 varsity",
+"1999-00 varsity",
+"2000-01 varsity",
+"2001-02 varsity"
+],
+"graduation": "2002",
+"note": ""
+},
+{
+"id": "hbhc-1deb65d083031489",
+"name": "Anderson Wiegman",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"4"
+],
+"alternate_numbers": [],
+"seasons": [
+"2012-13 jv"
+],
+"graduation": "",
+"note": ""
+},
+{
+"id": "hbhc-745fa68034691bc7",
+"name": "Aaron Wilcox",
+"alternates": [],
+"identity_status": "high",
+"merged_from": [],
+"numbers": [
+"1"
+],
+"alternate_numbers": [],
+"seasons": [
+"2006-07 jv",
+"2007-08 jv",
+"2007-08 varsity",
+"2008-09 jv",
+"2008-09 varsity",
+"2009-10 varsity"
+],
+"graduation": "2010",
+"note": ""
+},
+{
+"id": "provisional-f0283f40f2259622",
+"name": "Anthony Zappa",
+"alternates": [],
+"identity_status": "provisional season-specific identity",
+"merged_from": [],
+"numbers": [],
+"alternate_numbers": [],
+"seasons": [
+"2003-04 club (level unknown)"
+],
+"graduation": "",
+"note": ""
+},
+{
+"id": "hbhc-6c4f8d1677ff67a9",
+"name": "Anthony Zappia",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"29"
+],
+"alternate_numbers": [],
+"seasons": [
+"2004-05 varsity"
+],
+"graduation": "2005",
+"note": ""
+},
+{
+"id": "hbhc-d72d292a6898adc4",
+"name": "Austen Zimmer",
+"alternates": [
+"Austin Zimmer"
+],
+"identity_status": "unconfirmed variant",
+"merged_from": [
+"provisional-fdd9ccae0b023850",
+"provisional-a11dc14bd3ec872c"
+],
+"numbers": [
+"10"
+],
+"alternate_numbers": [],
+"seasons": [
+"2002-03 club (level unknown)",
+"2003-04 club (level unknown)",
+"2004-05 varsity",
+"2006-07 varsity"
+],
+"graduation": "2007",
+"note": "Investigated: #10 D on 2004-05 and 2006-07 published rosters as Austen; 'Austin Zimmer' only in 2002-03 and 2003-04 club captions. Published-roster spelling kept."
+},
+{
+"id": "hbhc-b58f80c629305b57",
+"name": "Zack Zimmer",
+"alternates": [
+"Zach Zimmer",
+"Zachary Zimmer"
+],
+"identity_status": "unconfirmed variant",
+"merged_from": [
+"provisional-806668aa2e601499",
+"provisional-84dbb75bbd93533c",
+"provisional-f14b484b8d3011d8"
+],
+"numbers": [
+"12"
+],
+"alternate_numbers": [],
+"seasons": [
+"2002-03 club (level unknown)",
+"2003-04 club (level unknown)",
+"2004-05 club (level unknown)",
+"2004-05 varsity",
+"2006-07 varsity"
+],
+"graduation": "2007",
+"note": "Investigated: #12 on 2004-05 and 2006-07 published rosters (Zachary/Zack); 'Zach Zimmer' in 2002-05 club captions including the same 2004-05 season."
+},
+{
+"id": "provisional-878f07e456b77fdd",
+"name": "Trey Zobiech",
+"alternates": [],
+"identity_status": "provisional season-specific identity",
+"merged_from": [],
+"numbers": [],
+"alternate_numbers": [],
+"seasons": [
+"2003-04 club (level unknown)"
+],
+"graduation": "",
+"note": ""
+},
+{
+"id": "hbhc-a4b97f59fc30012a",
+"name": "Eric Zobrist",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"27"
+],
+"alternate_numbers": [],
+"seasons": [
+"1998-99 varsity",
+"1999-00 varsity",
+"2000-01 varsity",
+"2001-02 varsity"
+],
+"graduation": "2002",
+"note": ""
+},
+{
+"id": "hbhc-3fd0071dd4b6c9ac",
+"name": "Austin Zurliene",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"12"
+],
+"alternate_numbers": [],
+"seasons": [
+"2010-11 jv",
+"2011-12 varsity",
+"2012-13 jv",
+"2012-13 varsity",
+"2013-14 jv",
+"2013-14 varsity",
+"2014-15 varsity"
+],
+"graduation": "2015",
+"note": ""
+},
+{
+"id": "hbhc-5df51910cecff4b9",
+"name": "Chad Zurliene",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"2"
+],
+"alternate_numbers": [],
+"seasons": [
+"2000-01 varsity",
+"2001-02 varsity",
+"2003-04 varsity"
+],
+"graduation": "2004",
+"note": ""
+},
+{
+"id": "hbhc-fcd2640886e9d5a6",
+"name": "Jeremy Zurliene",
+"alternates": [],
+"identity_status": "exact_name_candidate",
+"merged_from": [],
+"numbers": [
+"99"
+],
+"alternate_numbers": [],
+"seasons": [
+"1998-99 varsity",
+"1999-00 varsity"
+],
+"graduation": "2001",
+"note": ""
+},
+{
+"id": "provisional-07d14b29367bee0d",
+"name": "Gitersonke (surname only)",
+"alternates": [],
+"identity_status": "provisional season-specific identity",
+"merged_from": [],
+"numbers": [],
+"alternate_numbers": [],
+"seasons": [
+"2001-02 jv"
+],
+"graduation": "",
+"note": ""
+},
+{
+"id": "provisional-1e6439c030b58afb",
+"name": "Kampwerth (surname only)",
+"alternates": [],
+"identity_status": "provisional season-specific identity",
+"merged_from": [],
+"numbers": [],
+"alternate_numbers": [],
+"seasons": [
+"2001-02 jv"
+],
+"graduation": "",
+"note": ""
+}
+]
