@@ -1,1 +1,61 @@
-season,team,player,stat_type,games,goals,assists,pim,wins,losses,ties,minutes,goals_against,saves,shutouts,shots_against,supersedes,source_id,notes
+season,team,player,stat_type,games,goals,assists,pim,gwg,wins,losses,ties,minutes,goals_against,saves,shutouts,shots_against,supersedes,source_id,notes
+2000-01,varsity,Ryan Boxell,skater,,2,4,,0,,,,,,,,,yes,pb-2000-01,program book p. 10 covers all 24 games; STL totals were partial
+2000-01,varsity,Tyler Bricker,skater,,0,0,,0,,,,,,,,,yes,pb-2000-01,program book p. 10 covers all 24 games; STL totals were partial
+2000-01,varsity,Andy Casper,skater,,8,9,,3,,,,,,,,,yes,pb-2000-01,program book p. 10 covers all 24 games; STL totals were partial
+2000-01,varsity,Jason Drda,skater,,1,6,,0,,,,,,,,,yes,pb-2000-01,program book p. 10 covers all 24 games; STL totals were partial
+2000-01,varsity,Tim Duffin,skater,,0,0,,0,,,,,,,,,yes,pb-2000-01,program book p. 10 covers all 24 games; STL totals were partial
+2000-01,varsity,Justin Frank,skater,,0,0,,0,,,,,,,,,yes,pb-2000-01,program book p. 10 covers all 24 games; STL totals were partial
+2000-01,varsity,Ben Gitersonke,skater,,0,1,,0,,,,,,,,,yes,pb-2000-01,program book p. 10 covers all 24 games; STL totals were partial
+2000-01,varsity,Joe Gitersonke,skater,,0,1,,0,,,,,,,,,yes,pb-2000-01,program book p. 10 covers all 24 games; STL totals were partial
+2000-01,varsity,James Holloway,skater,,1,0,,0,,,,,,,,,yes,pb-2000-01,program book p. 10 covers all 24 games; STL totals were partial
+2000-01,varsity,Daniel Holloway,skater,,0,0,,0,,,,,,,,,yes,pb-2000-01,program book p. 10 covers all 24 games; STL totals were partial
+2000-01,varsity,Kyle Ilges,skater,,3,6,,0,,,,,,,,,yes,pb-2000-01,program book p. 10 covers all 24 games; STL totals were partial
+2000-01,varsity,Chad Jakel,skater,,0,0,,0,,,,,,,,,yes,pb-2000-01,program book p. 10 covers all 24 games; STL totals were partial
+2000-01,varsity,Ned Kampwerth,skater,,0,0,,0,,,,,,,,,yes,pb-2000-01,program book p. 10 covers all 24 games; STL totals were partial
+2000-01,varsity,Jeremy Kirsch,skater,,11,12,,3,,,,,,,,,yes,pb-2000-01,program book p. 10 covers all 24 games; STL totals were partial
+2000-01,varsity,Nathan Luther,skater,,0,0,,0,,,,,,,,,yes,pb-2000-01,program book p. 10 covers all 24 games; STL totals were partial
+2000-01,varsity,John Messerli,skater,,5,5,,0,,,,,,,,,yes,pb-2000-01,program book p. 10 covers all 24 games; STL totals were partial
+2000-01,varsity,Travis Navickas,skater,,8,7,,1,,,,,,,,,yes,pb-2000-01,program book p. 10 covers all 24 games; STL totals were partial
+2000-01,varsity,Ty Renko,skater,,4,5,,2,,,,,,,,,yes,pb-2000-01,program book p. 10 covers all 24 games; STL totals were partial
+2000-01,varsity,Ty Small,skater,,0,0,,0,,,,,,,,,yes,pb-2000-01,program book p. 10 covers all 24 games; STL totals were partial
+2000-01,varsity,Eric Urban,skater,,3,4,,1,,,,,,,,,yes,pb-2000-01,program book p. 10 covers all 24 games; STL totals were partial
+2000-01,varsity,Jeff Weinacht,skater,,1,8,,1,,,,,,,,,yes,pb-2000-01,program book p. 10 covers all 24 games; STL totals were partial
+2000-01,varsity,CJ Weis,skater,,11,8,,2,,,,,,,,,yes,pb-2000-01,program book p. 10 covers all 24 games; STL totals were partial
+2000-01,varsity,Eric Zobrist,skater,,3,2,,0,,,,,,,,,yes,pb-2000-01,program book p. 10 covers all 24 games; STL totals were partial
+2000-01,varsity,Chad Zurliene,skater,,0,,,0,,,,,,,,,yes,pb-2000-01,program book p. 10 lists 0 assists; 1 assist kept from a box score
+2000-01,varsity,Tim Nagel,goalie,,,,,,13,6,5,882,36,350,7,,yes,pb-2000-01,program book p. 10 covers all 24 games; STL totals were partial
+2001-02,varsity,Ryan Boxell,skater,,2,9,18,0,,,,,,,,,yes,pb-2001-02,"program book p. 11, regular season only"
+2001-02,varsity,Tyler Bricker,skater,,0,3,2,0,,,,,,,,,yes,pb-2001-02,"program book p. 11, regular season only"
+2001-02,varsity,Andy Casper,skater,,13,7,28,0,,,,,,,,,yes,pb-2001-02,"program book p. 11, regular season only"
+2001-02,varsity,Jason Drda,skater,,2,6,6,0,,,,,,,,,yes,pb-2001-02,"program book p. 11, regular season only"
+2001-02,varsity,Tim Duffin,skater,,9,9,4,2,,,,,,,,,yes,pb-2001-02,"program book p. 11, regular season only"
+2001-02,varsity,Joe Gitersonke,skater,,0,2,0,0,,,,,,,,,yes,pb-2001-02,"program book p. 11, regular season only"
+2001-02,varsity,Kyle Ilges,skater,,13,8,10,1,,,,,,,,,yes,pb-2001-02,"program book p. 11, regular season only"
+2001-02,varsity,John Messerli,skater,,3,14,0,0,,,,,,,,,yes,pb-2001-02,"program book p. 11, regular season only"
+2001-02,varsity,Travis Navickas,skater,,8,13,6,4,,,,,,,,,yes,pb-2001-02,"program book p. 11, regular season only"
+2001-02,varsity,Ty Renko,skater,,1,7,16,0,,,,,,,,,yes,pb-2001-02,"program book p. 11, regular season only"
+2001-02,varsity,Ty Small,skater,,3,2,0,0,,,,,,,,,yes,pb-2001-02,"program book p. 11, regular season only"
+2001-02,varsity,Eric Urban,skater,,2,2,0,0,,,,,,,,,yes,pb-2001-02,"program book p. 11, regular season only"
+2001-02,varsity,Jeff Weinacht,skater,,12,13,2,3,,,,,,,,,yes,pb-2001-02,"program book p. 11, regular season only"
+2001-02,varsity,CJ Weis,skater,,13,12,12,2,,,,,,,,,yes,pb-2001-02,"program book p. 11, regular season only"
+2001-02,varsity,Eric Zobrist,skater,,3,8,4,1,,,,,,,,,yes,pb-2001-02,"program book p. 11, regular season only"
+2001-02,varsity,Derek Bardill,goalie,,,,,,12,3,1,537,24,,3,,yes,pb-2001-02,"program book p. 11, regular season only; its 168 shots and 139 saves do not add up with 24 goals against, so the STL saves and shots are kept"
+2001-02,varsity,Ty Renko,goalie,,,,,,1,0,0,35,0,9,0,9,yes,pb-2001-02,"program book p. 11, regular season only"
+2001-02,jv,Jeremy Bardill,skater,,1,1,8,0,,,,,,,,,yes,pb-2001-02,program book p. 12 season totals; earlier figures came from a few newspaper box scores
+2001-02,jv,Tyler Bricker,skater,,0,2,26,0,,,,,,,,,yes,pb-2001-02,program book p. 12 season totals; earlier figures came from a few newspaper box scores
+2001-02,jv,Tim Duffin,skater,,3,5,4,0,,,,,,,,,yes,pb-2001-02,program book p. 12 season totals; earlier figures came from a few newspaper box scores
+2001-02,jv,Justin Frank,skater,,3,5,2,0,,,,,,,,,yes,pb-2001-02,program book p. 12 season totals; earlier figures came from a few newspaper box scores
+2001-02,jv,Joe Gitersonke,skater,,0,0,2,0,,,,,,,,,yes,pb-2001-02,program book p. 12 season totals; earlier figures came from a few newspaper box scores
+2001-02,jv,Kyle Ilges,skater,,7,4,0,2,,,,,,,,,yes,pb-2001-02,program book p. 12 season totals; earlier figures came from a few newspaper box scores
+2001-02,jv,Brad Held,skater,,2,1,6,0,,,,,,,,,yes,pb-2001-02,program book p. 12 season totals; earlier figures came from a few newspaper box scores
+2001-02,jv,Ned Kampwerth,skater,,1,1,14,0,,,,,,,,,yes,pb-2001-02,program book p. 12 season totals; earlier figures came from a few newspaper box scores
+2001-02,jv,Cory Luitjohan,skater,,0,0,2,0,,,,,,,,,yes,pb-2001-02,program book p. 12 season totals; earlier figures came from a few newspaper box scores
+2001-02,jv,Tim Manville,skater,,1,2,8,0,,,,,,,,,yes,pb-2001-02,program book p. 12 season totals; earlier figures came from a few newspaper box scores
+2001-02,jv,Tom Rose,skater,,1,3,4,0,,,,,,,,,yes,pb-2001-02,program book p. 12 season totals; earlier figures came from a few newspaper box scores
+2001-02,jv,Andrew Schreiber,skater,,1,1,6,0,,,,,,,,,yes,pb-2001-02,program book p. 12 season totals; earlier figures came from a few newspaper box scores
+2001-02,jv,Ty Small,skater,,9,4,6,3,,,,,,,,,yes,pb-2001-02,program book p. 12 season totals; earlier figures came from a few newspaper box scores
+2001-02,jv,Michael Sorge,skater,,1,2,4,0,,,,,,,,,yes,pb-2001-02,program book p. 12 season totals; earlier figures came from a few newspaper box scores
+2001-02,jv,Eric Urban,skater,,4,4,0,1,,,,,,,,,yes,pb-2001-02,program book p. 12 season totals; earlier figures came from a few newspaper box scores
+2001-02,jv,Chad Zurliene,skater,,0,3,6,0,,,,,,,,,yes,pb-2001-02,program book p. 12 season totals; earlier figures came from a few newspaper box scores
+2001-02,jv,Derek Bardill,goalie,,,,,,3,5,1,335,26,191,0,217,yes,pb-2001-02,program book p. 12 season totals
+2001-02,jv,Lance Still,goalie,,,,,,3,6,1,281,30,131,0,161,yes,pb-2001-02,program book p. 12 season totals

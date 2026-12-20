@@ -1,1 +1,72 @@
-game_key,season,team,date,time,opponent,rink,type,highland_score,opponent_score,source_id,notes
+game_key,season,team,date,time,opponent,rink,type,highland_score,opponent_score,source_id,notes,home
+stl:2000:97620,2000-01,varsity,2000-11-12,6:45 pm,Roxana,,R,4,0,pb-2000-01,,Y
+stl:2000:97628,2000-01,varsity,2000-11-15,8:45 pm,Wood River,,R,2,0,pb-2000-01,,Y
+stl:2000:97642,2000-01,varsity,2000-11-22,8:45 pm,Piasa Southwestern,,R,2,2,pb-2000-01,,N
+stl:2000:97648,2000-01,varsity,2000-11-26,8:15 pm,Jerseyville,,R,1,0,pb-2000-01,,N
+stl:2000:97659,2000-01,varsity,2000-12-02,6:45 pm,Freeburg,,R,1,2,pb-2000-01,,Y
+stl:2000:97664,2000-01,varsity,2000-12-03,8:30 pm,Columbia,,R,2,2,pb-2000-01,,N
+stl:2000:97674,2000-01,varsity,2000-12-09,6:45 pm,Triad,,R,2,4,pb-2000-01,,Y
+stl:2000:97684,2000-01,varsity,2000-12-13,8:45 pm,Piasa Southwestern,,R,3,2,pb-2000-01,,N
+stl:2000:97693,2000-01,varsity,2000-12-17,8:15 pm,Roxana,,R,3,3,pb-2000-01,,Y
+stl:2000:97702,2000-01,varsity,2000-12-23,5:15 pm,Mascoutah,,R,5,2,pb-2000-01,,N
+stl:2000:97708,2000-01,varsity,2000-12-27,8:45 pm,Wood River,,R,1,1,pb-2000-01,,Y
+stl:2000:97729,2000-01,varsity,2001-01-07,8:15 pm,Jerseyville,,R,5,1,pb-2000-01,,N
+stl:2000:97747,2000-01,varsity,2001-01-16,8:00 pm,Waterloo,,R,2,3,pb-2000-01,,N
+stl:2000:97750,2000-01,varsity,2001-01-17,8:45 pm,Piasa Southwestern,,R,6,0,pb-2000-01,,Y
+stl:2000:97751,2000-01,varsity,2001-01-18,7:15 pm,Wood River,,R,2,2,pb-2000-01,,N
+stl:2000:97755,2000-01,varsity,2001-01-21,6:45 pm,Roxana,,R,3,4,pb-2000-01,,N
+stl:2000:97772,2000-01,varsity,2001-01-31,8:30 pm,Jerseyville,,R,0,1,pb-2000-01,,Y
+stl:2000:104593,2000-01,varsity,2001-02-10,,Roxana,,P,3,0,pb-2000-01,,
+stl:2000:106484,2000-01,varsity,2001-02-17,,Roxana,,P,3,1,pb-2000-01,,
+stl:2000:106857,2000-01,varsity,2001-02-22,,Wood River,,P,1,0,pb-2000-01,,
+varnews:2000:VARNEWS-2000-001,2000-01,varsity,2001-02-25,,Wood River,,P,3,2,pb-2000-01,,
+stl:2000:107966,2000-01,varsity,2001-03-01,,Waterloo,,P,2,3,pb-2000-01,Lost in double overtime (program book season record).,
+stl:2000:108391,2000-01,varsity,2001-03-04,,Waterloo,,P,4,1,pb-2000-01,,
+stl:2000:108394,2000-01,varsity,2001-03-06,,Waterloo,,P,1,0,pb-2000-01,,
+,2000-01,jv,2000-11-09,7:45 pm,O'Fallon,Cahokia,R,3,4,pb-2000-01,,Y
+,2000-01,jv,2000-11-16,8:30 pm,Waterloo,Fairview Heights,R,0,8,pb-2000-01,,N
+,2000-01,jv,2000-11-19,4:30 pm,Belleville East,Fairview Heights,R,1,3,pb-2000-01,,N
+,2000-01,jv,2000-12-03,5:45 pm,Cahokia,Fairview Heights,R,2,2,pb-2000-01,,Y
+,2000-01,jv,2000-12-07,8:45 pm,Collinsville,Granite City,R,2,1,pb-2000-01,,N
+,2000-01,jv,2000-12-19,6:45 pm,Belleville West,Fairview Heights,R,1,4,pb-2000-01,,N
+,2000-01,jv,2000-12-21,7:45 pm,Waterloo,Cahokia,R,1,3,pb-2000-01,,Y
+,2000-01,jv,2000-12-23,9:00 pm,Triad,Granite City,R,4,0,pb-2000-01,,N
+,2000-01,jv,2000-12-31,3:15 pm,Belleville East,Fairview Heights,R,0,2,pb-2000-01,,Y
+,2000-01,jv,2001-01-06,9:00 pm,Collinsville,Granite City,R,2,1,pb-2000-01,,Y
+,2000-01,jv,2001-01-09,6:45 pm,O'Fallon,Fairview Heights,R,3,3,pb-2000-01,,N
+,2000-01,jv,2001-01-14,5:45 pm,Triad,Fairview Heights,R,0,2,pb-2000-01,,Y
+,2000-01,jv,2001-01-25,8:30 pm,Cahokia,Fairview Heights,R,4,8,pb-2000-01,,N
+,2000-01,jv,2001-01-27,9:00 pm,Belleville West,Granite City,R,2,2,pb-2000-01,,Y
+stl:2001:126258,2001-02,varsity,2001-11-11,8:15 pm,Wood River,,R,5,2,pb-2001-02,,
+stl:2001:126259,2001-02,varsity,2001-11-12,8:45 pm,Roxana,,R,2,2,pb-2001-02,,
+stl:2001:126257,2001-02,varsity,2001-11-21,8:30 pm,Piasa Southwestern,,R,13,1,pb-2001-02,,
+stl:2001:126261,2001-02,varsity,2001-11-26,8:45 pm,Jerseyville,,R,5,1,pb-2001-02,,
+stl:2001:126262,2001-02,varsity,2001-12-01,6:30 pm,Freeburg,,R,3,2,pb-2001-02,,
+stl:2001:126263,2001-02,varsity,2001-12-05,8:45 pm,Columbia,,R,6,1,pb-2001-02,,
+stl:2001:126181,2001-02,varsity,2001-12-08,5:00 pm,Triad,,R,1,5,pb-2001-02,,
+stl:2001:126264,2001-02,varsity,2001-12-15,5:30 pm,Piasa Southwestern,,R,12,0,pb-2001-02,,
+stl:2001:126265,2001-02,varsity,2001-12-19,7:15 pm,Roxana,,R,4,1,pb-2001-02,,
+stl:2001:126266,2001-02,varsity,2001-12-23,6:15 pm,Mascoutah,,R,4,0,pb-2001-02,,
+stl:2001:126267,2001-02,varsity,2001-12-26,7:15 pm,Wood River,,R,5,0,pb-2001-02,,
+stl:2001:126268,2001-02,varsity,2002-01-06,8:15 pm,Jerseyville,,R,6,1,pb-2001-02,,
+stl:2001:126269,2001-02,varsity,2002-01-13,8:15 pm,Waterloo,,R,2,3,pb-2001-02,,
+stl:2001:126270,2001-02,varsity,2002-01-16,8:30 pm,Piasa Southwestern,,R,9,0,pb-2001-02,,
+stl:2001:126271,2001-02,varsity,2002-01-17,7:30 pm,Wood River,,R,4,2,pb-2001-02,,
+stl:2001:126272,2001-02,varsity,2002-01-20,6:15 pm,Roxana,,R,0,3,pb-2001-02,,
+stl:2001:126273,2001-02,varsity,2002-01-28,7:30 pm,Jerseyville,,R,3,0,pb-2001-02,,
+jvnews:2001:JVNEWS-2001-002,2001-02,jv,2001-11-04,4:30 pm,O'Fallon,Fairview Heights,R,2,2,pb-2001-02,,
+,2001-02,jv,2001-11-15,8:45 pm,Waterloo,Fairview Heights,R,5,1,pb-2001-02,,
+,2001-02,jv,2001-11-17,9:00 pm,Belleville East,Granite City,R,1,2,pb-2001-02,,
+,2001-02,jv,2001-11-18,5:45 pm,Belleville West,Fairview Heights,R,0,2,pb-2001-02,,
+jvnews:2001:JVNEWS-2001-003,2001-02,jv,2001-11-24,9:00 pm,Columbia,Granite City,R,2,1,pb-2001-02,,
+,2001-02,jv,2001-12-02,4:30 pm,Cahokia,Fairview Heights,R,5,1,pb-2001-02,,
+,2001-02,jv,2001-12-13,7:45 pm,Cahokia,Cahokia,R,3,5,pb-2001-02,,
+,2001-02,jv,2001-12-27,9:00 pm,Collinsville,Granite City,R,3,8,pb-2001-02,,
+,2001-02,jv,2001-12-30,5:45 pm,Waterloo,Fairview Heights,R,3,5,pb-2001-02,,
+,2001-02,jv,2002-01-01,3:00 pm,Collinsville,East Alton Ice Arena,R,1,1,pb-2001-02,,
+jvnews:2001:JVNEWS-2001-004,2001-02,jv,2002-01-03,9:00 pm,Triad,Granite City,R,2,1,pb-2001-02,,
+jvnews:2001:JVNEWS-2001-COLUMBIA-PARTIAL,2001-02,jv,2002-01-10,8:45 pm,Columbia,Fairview Heights,R,4,2,pb-2001-02,,
+,2001-02,jv,2002-01-19,9:00 pm,Triad,Granite City,R,1,0,pb-2001-02,,
+,2001-02,jv,2002-01-26,10:15 pm,Belleville West,East Alton Ice Arena,R,1,6,pb-2001-02,,
+,2001-02,jv,2002-01-29,8:15 pm,O'Fallon,East Alton Ice Arena,R,0,7,pb-2001-02,,
+,2001-02,jv,2002-01-31,8:45 pm,Belleville East,Fairview Heights,R,1,2,pb-2001-02,,
