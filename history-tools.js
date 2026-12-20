@@ -13,8 +13,8 @@
   window.__hbhcTools = 1;
 
   var RED = '#9b270c';
-  var TN = { varsity: 'Varsity', jv: 'JV' };
-  var TNL = { varsity: 'Varsity', jv: 'Junior Varsity' };
+  var TN = { varsity: 'Varsity', jv: 'JV', all: 'Combined' };
+  var TNL = { varsity: 'Varsity', jv: 'Junior Varsity', all: 'Combined (Varsity + JV)' };
   var XLSX_URL = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -23,6 +23,7 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function sl(s) { return String(s) === '2020-21' ? '2021' : String(s).replace('-', '–'); }
   function n(v) { return v || 0; }
+  function d(v) { return v == null ? '—' : v; }
   function num(v) { return v == null || v === '' ? '' : v; }
   function pct(sv, sa) { return sa ? Math.round(sv / sa * 1000) / 1000 : ''; }
   function gaa(ga, min) { return min ? Math.round(ga * 42 / min * 100) / 100 : ''; }
@@ -139,14 +140,19 @@
     return { n: nm, sk: sk, gl: gl, ro: ro, psk: (b.ADJ.sk || {})[nm], pgl: (b.ADJ.gl || {})[nm] };
   }
   function careers(P) {
-    return ['varsity', 'jv'].map(function (k) {
+    var C = ['varsity', 'jv'].map(function (k) {
       var t = { gp: 0, g: 0, a: 0, p: 0, pim: 0, gwg: 0, ns: 0 }, q = { gp: 0, min: 0, w: 0, l: 0, t: 0, so: 0, sa: 0, ga: 0, sv: 0, ng: 0 };
-      P.sk.forEach(function (x) { if (x[0] !== k) return; var r = x[2]; t.ns++; t.gp += n(r[3]); t.g += n(r[4]); t.a += n(r[5]); t.p += n(r[6]); t.pim += n(r[7]); t.gwg += n(r[8]); });
-      P.gl.forEach(function (x) { if (x[0] !== k) return; var r = x[2]; q.ng++; q.gp += n(r[2]); q.min += n(r[3]); q.w += n(r[4]); q.l += n(r[5]); q.t += n(r[6]); q.so += n(r[7]); q.sa += n(r[8]); q.ga += n(r[9]); q.sv += n(r[10]); });
-      if (k === 'varsity' && P.psk) { t.ns++; t.pre = 1; t.g += P.psk[0]; t.a += P.psk[1]; t.p += P.psk[0] + P.psk[1]; }
-      if (k === 'varsity' && P.pgl) { q.ng++; q.pre = 1; q.w += P.pgl[0]; q.l += P.pgl[1]; q.t += P.pgl[2]; }
+      P.sk.forEach(function (x) { if (x[0] !== k) return; var r = x[2]; t.ns++; if (r[3] == null) t.ugp = 1; if (r[7] == null) t.upim = 1; t.gp += n(r[3]); t.g += n(r[4]); t.a += n(r[5]); t.p += n(r[6]); t.pim += n(r[7]); t.gwg += n(r[8]); });
+      P.gl.forEach(function (x) { if (x[0] !== k) return; var r = x[2]; q.ng++; if (r[2] == null) q.ugp = 1; if (r[7] == null) q.uso = 1; if (r[3] == null || r[9] == null) q.umin = 1; q.gp += n(r[2]); q.min += n(r[3]); q.w += n(r[4]); q.l += n(r[5]); q.t += n(r[6]); q.so += n(r[7]); q.sa += n(r[8]); q.ga += n(r[9]); q.sv += n(r[10]); });
+      if (k === 'varsity' && P.psk) { t.ns++; t.pre = 1; t.ugp = t.upim = 1; t.g += P.psk[0]; t.a += P.psk[1]; t.p += P.psk[0] + P.psk[1]; }
+      if (k === 'varsity' && P.pgl) { q.ng++; q.pre = 1; q.ugp = q.uso = q.umin = 1; q.w += P.pgl[0]; q.l += P.pgl[1]; q.t += P.pgl[2]; }
       return { k: k, sk: t.ns ? t : null, gl: q.ng ? q : null };
     });
+    // Combined (Varsity + JV): only when the player has lines at both levels
+    function add(a, b) { var o = {}; Object.keys(a).forEach(function (x) { o[x] = typeof a[x] === 'number' ? a[x] + (b[x] || 0) : (a[x] || b[x]); }); Object.keys(b).forEach(function (x) { if (!(x in o)) o[x] = b[x]; }); return o; }
+    var cs = C[0].sk && C[1].sk ? add(C[0].sk, C[1].sk) : null, cg = C[0].gl && C[1].gl ? add(C[0].gl, C[1].gl) : null;
+    if (cs || cg) C.push({ k: 'all', sk: cs, gl: cg });
+    return C;
   }
   function playerGames(P, only) {
     var want = {};
@@ -178,12 +184,12 @@
     return playerGames(P).then(function (R) {
       var nums = {}; P.sk.concat(P.gl).concat(P.ro).forEach(function (x) { var no = Array.isArray(x[2]) ? x[2][1] : x[2]; if (no != null && no !== '') nums[no] = 1; });
       var prof = [['Player', nm], ['Numbers', Object.keys(nums).map(function (x) { return '#' + x; }).join(', ')], ['Exported', today()], [], ['Career', 'GP', 'G', 'A', 'PTS', 'PIM']];
-      C.forEach(function (c) { if (c.sk) prof.push([TNL[c.k] + ' (skater)' + (c.sk.pre ? ' †' : ''), c.sk.pre ? '' : c.sk.gp, c.sk.g, c.sk.a, c.sk.p, c.sk.pre ? '' : c.sk.pim]); });
+      C.forEach(function (c) { if (c.sk) prof.push([TNL[c.k] + ' (skater)' + (c.sk.pre ? ' †' : ''), c.sk.ugp ? '' : c.sk.gp, c.sk.g, c.sk.a, c.sk.p, c.sk.upim ? '' : c.sk.pim]); });
       if (C.some(function (c) { return c.gl; })) {
         prof.push([], ['Career', 'GP', 'MIN', 'W', 'L', 'T', 'SO', 'SA', 'GA', 'SV', 'SV%', 'GAA']);
-        C.forEach(function (c) { var q = c.gl; if (q) prof.push([TNL[c.k] + ' (goalie)' + (q.pre ? ' †' : ''), q.pre ? '' : q.gp, q.min, q.w, q.l, q.t, q.so, q.sa, q.ga, q.sv, pct(q.sv, q.sa), gaa(q.ga, q.min)]); });
+        C.forEach(function (c) { var q = c.gl; if (q) prof.push([TNL[c.k] + ' (goalie)' + (q.pre ? ' †' : ''), q.ugp ? '' : q.gp, q.umin ? '' : q.min, q.w, q.l, q.t, q.uso && !q.so ? '' : q.so, q.sa, q.ga, q.sv, pct(q.sv, q.sa), q.umin ? '' : gaa(q.ga, q.min)]); });
       }
-      if (P.psk || P.pgl) prof.push([], ['† Includes Varsity seasons before 2015–16 from the club\'s all-time stat sheet (games played and PIM not available).']);
+      if (P.psk || P.pgl) prof.push([], ['† Includes Varsity seasons before 2015–16 from the club\'s all-time stat sheet (games played and PIM not available). Blank = not on file.']);
       if (P.ro.length) prof.push([], ['Also on the roster (no player stats on file): ' + P.ro.map(function (x) { return sl(x[1]) + ' ' + TN[x[0]]; }).join(', ')]);
       var sheets = [{ name: 'Profile', rows: prof }];
       if (P.sk.length || P.psk) {
@@ -256,37 +262,39 @@
     });
   }
   function allTime(k, type) {
-    var b = B(), M = {};
-    seasonsOf(k).forEach(function (s) {
-      var X = S(k, s); if (X.nostats) return;
+    var b = B(), M = {}, ks = k === 'all' ? ['varsity', 'jv'] : [k];
+    ks.forEach(function (kk) { seasonsOf(kk).forEach(function (s) {
+      var X = S(kk, s); if (X.nostats) return;
       (type === 'sk' ? X.sk : X.gl || []).forEach(function (r) {
         if (type === 'sk') {
           var c = M[r[0]] = M[r[0]] || { n: r[0], ss: [], gp: 0, g: 0, a: 0, p: 0, pim: 0, gwg: 0 };
+          if (r[3] == null) c.ugp = 1; if (r[7] == null) c.upim = 1;
           c.gp += n(r[3]); c.g += n(r[4]); c.a += n(r[5]); c.p += n(r[6]); c.pim += n(r[7]); c.gwg += n(r[8]); c.ss.push(s);
         } else {
           var q = M[r[0]] = M[r[0]] || { n: r[0], ss: [], gp: 0, min: 0, w: 0, l: 0, t: 0, so: 0, sa: 0, ga: 0, sv: 0 };
+          if (r[2] == null) q.ugp = 1; if (r[7] == null) q.uso = 1; if (r[3] == null || r[9] == null) q.umin = 1;
           q.gp += n(r[2]); q.min += n(r[3]); q.w += n(r[4]); q.l += n(r[5]); q.t += n(r[6]); q.so += n(r[7]); q.sa += n(r[8]); q.ga += n(r[9]); q.sv += n(r[10]); q.ss.push(s);
         }
       });
-    });
-    if (k === 'varsity') {
+    }); });
+    if (k !== 'jv') {
       var A = type === 'sk' ? b.ADJ.sk : b.ADJ.gl;
       Object.keys(A || {}).forEach(function (nm) {
         var v = A[nm], c = M[nm] || (M[nm] = type === 'sk' ? { n: nm, ss: [], gp: 0, g: 0, a: 0, p: 0, pim: 0, gwg: 0 } : { n: nm, ss: [], gp: 0, min: 0, w: 0, l: 0, t: 0, so: 0, sa: 0, ga: 0, sv: 0 });
-        c.pre = 1; if (type === 'sk') { c.g += v[0]; c.a += v[1]; c.p += v[0] + v[1]; } else { c.w += v[0]; c.l += v[1]; c.t += v[2]; }
+        c.pre = 1; c.ugp = c.upim = c.uso = c.umin = 1; if (type === 'sk') { c.g += v[0]; c.a += v[1]; c.p += v[0] + v[1]; } else { c.w += v[0]; c.l += v[1]; c.t += v[2]; }
       });
     }
     var L = Object.keys(M).map(function (x) { return M[x]; });
-    if (type === 'sk') L = L.filter(function (c) { return c.gp || c.p || c.pim || c.pre; });
+    if (type === 'sk') L = L.filter(function (c) { return (c.gp && !c.ugp) || c.p || c.pim || c.pre; });
     L.sort(type === 'sk' ? function (a, c) { return c.p - a.p || c.g - a.g || a.n.localeCompare(c.n); } : function (a, c) { return c.w - a.w || a.n.localeCompare(c.n); });
     function yrs(c) { var ss = c.ss.slice().sort(); if (!ss.length) return 'before 2015–16'; var f = ss[0], l = ss[ss.length - 1]; return (f === l ? sl(f) : f.slice(0, 4) + '–' + (+l.slice(0, 4) + 1).toString().slice(2)) + (c.pre ? ' †' : ''); }
     var rows = type === 'sk' ? [['Player', 'Years', 'GP', 'G', 'A', 'PTS', 'PIM']] : [['Goalie', 'Years', 'GP', 'MIN', 'W', 'L', 'T', 'SO', 'SA', 'GA', 'SV', 'SV%', 'GAA']];
     L.forEach(function (c) {
       var only = !c.ss.length;
-      rows.push(type === 'sk' ? [c.n, yrs(c), only ? '' : c.gp, c.g, c.a, c.p, only ? '' : c.pim]
-        : [c.n, yrs(c), only ? '' : c.gp, only ? '' : c.min, c.w, c.l, c.t, only ? '' : c.so, only ? '' : c.sa, only ? '' : c.ga, only ? '' : c.sv, only ? '' : pct(c.sv, c.sa), only ? '' : gaa(c.ga, c.min)]);
+      rows.push(type === 'sk' ? [c.n, yrs(c), c.ugp ? '' : c.gp, c.g, c.a, c.p, c.upim ? '' : c.pim]
+        : [c.n, yrs(c), c.ugp ? '' : c.gp, c.umin ? '' : c.min, c.w, c.l, c.t, only || (c.uso && !c.so) ? '' : c.so, only ? '' : c.sa, only ? '' : c.ga, only ? '' : c.sv, only ? '' : pct(c.sv, c.sa), only || c.umin ? '' : gaa(c.ga, c.min)]);
     });
-    if (k === 'varsity') rows.push([], ['† Includes Varsity seasons before 2015–16 from the club\'s all-time stat sheet; games played and PIM are not available for those seasons.']);
+    rows.push([], [(k !== 'jv' ? '† Includes totals from the club\'s all-time stat sheet. ' : '') + (k === 'all' ? 'Combined = Varsity + JV for the same player. ' : '') + 'Blank = not on file: most seasons before 2015–16 have no games played or penalty minutes.']);
     return rows;
   }
   function earlyRows(ks) {
@@ -298,7 +306,7 @@
     var pairs = []; ks.forEach(function (k) { seasonsOf(k).slice().reverse().forEach(function (s) { pairs.push([k, s]); }); });
     return collect(pairs).then(function (o) {
       var sheets = [{ name: 'Seasons', rows: o.teams }];
-      ks.forEach(function (k) {
+      ks.concat(ks.length > 1 ? ['all'] : []).forEach(function (k) {
         sheets.push({ name: TN[k] + ' All-Time Skaters', rows: allTime(k, 'sk') });
         sheets.push({ name: TN[k] + ' All-Time Goalies', rows: allTime(k, 'gl') });
       });
@@ -347,22 +355,22 @@
     var both = (P.sk.length || P.psk) && (P.gl.length || P.pgl);
     var big = C.map(function (c) {
       var h = '';
-      if (c.gl) { var q = c.gl; h += '<div class="grp"><div class="gl">' + TN[c.k] + ' career' + (both ? ' · goalie' : '') + '</div><div class="sts">' + statBox('Games', q.pre ? '—' : q.gp || '—') + statBox('Record', q.w + '-' + q.l + '-' + q.t) + statBox('Save %', pctTxt(q.sv, q.sa)) + statBox('Shutouts', q.so) + '</div></div>'; }
-      if (c.sk) { var t = c.sk; h += '<div class="grp"><div class="gl">' + TN[c.k] + ' career' + (both ? ' · skater' : '') + '</div><div class="sts">' + statBox('Games', t.pre ? '—' : t.gp || '—') + statBox('Goals', t.g) + statBox('Assists', t.a) + statBox('Points', t.p) + statBox('PIM', t.pim) + '</div></div>'; }
+      if (c.gl) { var q = c.gl; h += '<div class="grp"><div class="gl">' + TN[c.k] + ' career' + (both ? ' · goalie' : '') + '</div><div class="sts">' + statBox('Games', q.ugp ? '—' : q.gp || '—') + statBox('Record', q.w + '-' + q.l + '-' + q.t) + statBox('Save %', pctTxt(q.sv, q.sa)) + statBox('Shutouts', q.uso && !q.so ? '—' : q.so) + '</div></div>'; }
+      if (c.sk) { var t = c.sk; h += '<div class="grp"><div class="gl">' + TN[c.k] + ' career' + (both ? ' · skater' : '') + '</div><div class="sts">' + statBox('Games', t.ugp ? '—' : t.gp || '—') + statBox('Goals', t.g) + statBox('Assists', t.a) + statBox('Points', t.p) + statBox('PIM', t.upim ? '—' : t.pim) + '</div></div>'; }
       return h;
     }).join('');
     var h = '<div class="top"><div class="pic">' + (img ? '<img src="' + esc(img.currentSrc || img.src) + '" alt="">' : '<span>' + esc(Object.keys(nums)[0] || '') + '</span>') + '</div><div><div class="kick">' + esc(kick) + '</div><div class="name">' + esc(nm) + '</div><div class="sub">' + esc(sub) + '</div>' + big + '</div></div>';
     if (P.sk.length || P.psk) {
       h += '<h2>Skater Stats</h2><table><thead><tr><th class="l">Season</th><th class="l">Team</th><th>#</th><th>GP</th><th>G</th><th>A</th><th>PTS</th><th>PIM</th></tr></thead><tbody>' +
-        P.sk.map(function (x) { var r = x[2]; return '<tr><td class="l"><b>' + sl(x[1]) + '</b></td><td class="l">' + TN[x[0]] + '</td><td>' + esc(r[1]) + '</td><td>' + n(r[3]) + '</td><td>' + n(r[4]) + '</td><td>' + n(r[5]) + '</td><td><b>' + n(r[6]) + '</b></td><td>' + n(r[7]) + '</td></tr>'; }).join('') +
+        P.sk.map(function (x) { var r = x[2]; return '<tr><td class="l"><b>' + sl(x[1]) + '</b></td><td class="l">' + TN[x[0]] + '</td><td>' + esc(r[1]) + '</td><td>' + d(r[3]) + '</td><td>' + d(r[4]) + '</td><td>' + d(r[5]) + '</td><td><b>' + d(r[6]) + '</b></td><td>' + d(r[7]) + '</td></tr>'; }).join('') +
         (P.psk ? '<tr><td class="l"><b>Before 2015–16</b></td><td class="l">Varsity</td><td></td><td>—</td><td>' + P.psk[0] + '</td><td>' + P.psk[1] + '</td><td><b>' + (P.psk[0] + P.psk[1]) + '</b></td><td>—</td></tr>' : '') +
-        C.map(function (c) { var t = c.sk; return t ? '<tr class="tot"><td class="l" colspan="3">' + TN[c.k] + ' career</td><td>' + (t.gp || '—') + '</td><td>' + t.g + '</td><td>' + t.a + '</td><td>' + t.p + '</td><td>' + t.pim + '</td></tr>' : ''; }).join('') + '</tbody></table>';
+        C.map(function (c) { var t = c.sk; return t ? '<tr class="tot"><td class="l" colspan="3">' + TN[c.k] + ' career</td><td>' + (t.ugp ? '—' : t.gp || '—') + '</td><td>' + t.g + '</td><td>' + t.a + '</td><td>' + t.p + '</td><td>' + (t.upim ? '—' : t.pim) + '</td></tr>' : ''; }).join('') + '</tbody></table>';
     }
     if (P.gl.length || P.pgl) {
       h += '<h2>Goalie Stats</h2><table><thead><tr><th class="l">Season</th><th class="l">Team</th><th>#</th><th>GP</th><th>W-L-T</th><th>SO</th><th>SA</th><th>GA</th><th>SV%</th><th>GAA</th></tr></thead><tbody>' +
         P.gl.map(function (x) { var r = x[2]; return '<tr><td class="l"><b>' + sl(x[1]) + '</b></td><td class="l">' + TN[x[0]] + '</td><td>' + esc(r[1]) + '</td><td>' + n(r[2]) + '</td><td>' + n(r[4]) + '-' + n(r[5]) + '-' + n(r[6]) + '</td><td>' + n(r[7]) + '</td><td>' + n(r[8]) + '</td><td>' + n(r[9]) + '</td><td><b>' + pctTxt(n(r[10]), n(r[8])) + '</b></td><td>' + gaaTxt(n(r[9]), n(r[3])) + '</td></tr>'; }).join('') +
         (P.pgl ? '<tr><td class="l"><b>Before 2015–16</b></td><td class="l">Varsity</td><td></td><td>—</td><td>' + P.pgl.join('-') + '</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>' : '') +
-        C.map(function (c) { var q = c.gl; return q ? '<tr class="tot"><td class="l" colspan="3">' + TN[c.k] + ' career</td><td>' + (q.gp || '—') + '</td><td>' + q.w + '-' + q.l + '-' + q.t + '</td><td>' + q.so + '</td><td>' + q.sa + '</td><td>' + q.ga + '</td><td>' + pctTxt(q.sv, q.sa) + '</td><td>' + gaaTxt(q.ga, q.min) + '</td></tr>' : ''; }).join('') + '</tbody></table>';
+        C.map(function (c) { var q = c.gl; return q ? '<tr class="tot"><td class="l" colspan="3">' + TN[c.k] + ' career</td><td>' + (q.ugp ? '—' : q.gp || '—') + '</td><td>' + q.w + '-' + q.l + '-' + q.t + '</td><td>' + (q.uso && !q.so ? '—' : q.so) + '</td><td>' + q.sa + '</td><td>' + q.ga + '</td><td>' + pctTxt(q.sv, q.sa) + '</td><td>' + gaaTxt(q.ga, q.min) + '</td></tr>' : ''; }).join('') + '</tbody></table>';
     }
     if (P.ro.length) h += '<p class="note">Also on the roster: ' + P.ro.map(function (x) { return sl(x[1]) + ' ' + TN[x[0]]; }).join(', ') + ' (player stats from those seasons aren\'t available).</p>';
     h += '<p class="note">Stats from MVCHA (2015–16 to 2025–26) and GameSheet (2026–27), regular season and playoffs.' + (P.psk || P.pgl ? ' Varsity totals before 2015–16 are from the club\'s all-time stat sheet.' : '') + '</p>';
@@ -451,7 +459,7 @@
     var box = document.createElement('span'); box.className = 'hbt-tools';
     box.appendChild(btn('Export to Excel', function (b) {
       var on = atv.querySelector('.at-k button.on'), k = on ? on.getAttribute('data-k') : 'varsity';
-      busy(b, exportTeams([k], 'HBHC ' + TNL[k] + ' all-time stats.xlsx'));
+      busy(b, k === 'all' ? exportTeams(['varsity', 'jv'], 'HBHC combined all-time stats.xlsx') : exportTeams([k], 'HBHC ' + TNL[k] + ' all-time stats.xlsx'));
     }));
     var share = nav.querySelector('.at-share'), host = share ? share.parentNode : nav;
     host.insertBefore(box, share || null);
