@@ -361,8 +361,14 @@ def box_complete(t, s):
     G = [g for g in seas(t, s)['games'] if g['r']]
     return bool(G) and all(g['hsk'] or g['hg'] for g in G)
 
+def full_lineups(t, s):
+    # Most old box scores list only players who scored; GP from them would be 'games with a point'.
+    rows = [x for g in seas(t, s)['games'] for x in (g['hsk'] or [])]
+    zero = [x for x in rows if not (x[2] or 0) and not (x[3] or 0)]
+    return bool(rows) and len(zero) >= 0.1 * len(rows)
+
 def summary(t, s):
-    X = seas(t, s); R = X['roster']; comp = box_complete(t, s)
+    X = seas(t, s); R = X['roster']; comp = box_complete(t, s); gp_ok = comp and full_lineups(t, s)
     app = defaultdict(int); gapp = defaultdict(int); gwg = defaultdict(int)
     for g in X['games']:
         for p in GP.get(g['key'], []):
@@ -395,7 +401,7 @@ def summary(t, s):
             gl_flag = 1 if (st_g or e.get('goalie')) else 0
             G_, A_ = v.get('goals'), v.get('assists')
             P_ = (G_ or 0) + (A_ or 0) if (G_ is not None or A_ is not None) else None
-            sk_rows.append([nm, e.get('jersey', ''), gl_flag, app[c] if comp and st_s else None, G_, A_, P_, None, gwg[c] if comp and st_s else None])
+            sk_rows.append([nm, e.get('jersey', ''), gl_flag, app[c] if gp_ok and st_s else None, G_, A_, P_, None, gwg[c] if comp and st_s else None])
     for row in sk_rows + gl_rows:
         if row[1] is None: row[1] = ''
     W = sum(1 for g in X['games'] if g['r'] == 'W'); L = sum(1 for g in X['games'] if g['r'] == 'L'); T = sum(1 for g in X['games'] if g['r'] == 'T')
@@ -501,6 +507,12 @@ def season_file(t, s):
         J['nobox'] = True
         J['nbtxt'] = 'Scores from %s. Box scores and player stats aren\'t available for this season.' % ('the club\'s old TeamPages site' if base else 'the sources listed below')
     J['sum'] = summary(t, s)
+    # a player with a goalie line and no skater points is listed as a goalie on the roster
+    glrows = {r[0] for r in J['sum']['gl']}
+    skpts = {r[0] for r in J['sum']['sk'] if (r[4] or 0) + (r[5] or 0) > 0}
+    for r in J['roster']:
+        if r[1] in glrows and r[1] not in skpts and r[2] != 'G' and not base:
+            r[2] = 'G'
     cov = COV.get((s, t))
     ex = OrderedDict()
     notes = []
@@ -509,6 +521,15 @@ def season_file(t, s):
     if pr:
         notes.append('Record: ' + (pr['primary'] or 'no reliable full-season record') + '. ' + pr['conflict'] + ' ' + pr['finding'])
         J['sum']['recnote'] = (pr['primary'] or 'Record incomplete') + ' · ' + pr['conflict']
+    # Partial records: never present a few documented games as a full-season record
+    ng = len([g for g in J['games'] if g.get('r') != 'PPD']); nsc = len([g for g in J['games'] if g.get('r')])
+    if nsc and (nsc < ng or ng < 12) and not (pr and pr.get('primary')):
+        J['sum']['partial'] = 1
+        why = ('%d of %d scheduled entries have a final score' % (nsc, ng)) if nsc < ng else ('only %d game%s documented' % (nsc, '' if nsc == 1 else 's'))
+        rn = 'Documented games only (%s); the full-season record isn\'t on file.' % why
+        J['sum']['recnote'] = rn + (' ' + J['sum']['recnote'] if J['sum'].get('recnote') else '')
+    elif pr and not pr.get('primary') and nsc:
+        J['sum']['partial'] = 1
     if not box_complete(t, s) and J['sum'].get('nostats') is None:
         notes.append('Player stats are documented minimums: box scores or published totals are missing for part of the season, so games played are left blank.')
     ex['notes'] = [n for n in notes if n]
@@ -575,10 +596,12 @@ for r in csv.DictReader(open(os.path.join(H, 'sources/workbook_all_time_2025-02.
 over = DEC['career_corrections']['workbook_overridden']
 def pre_sum(name, st):
     tot = [0, 0] if st == 'skater' else [0, 0, 0]
+    pre_sum.found = False
     for s, Sm in INDEX['hist']['varsity'].items():
         rows = Sm['sk'] if st == 'skater' else Sm['gl']
         for r in rows:
             if r[0] != name: continue
+            pre_sum.found = True
             if st == 'skater': tot[0] += r[4] or 0; tot[1] += r[5] or 0
             else: tot[0] += r[4] or 0; tot[1] += r[5] or 0; tot[2] += r[6] or 0
     return tot
@@ -592,7 +615,9 @@ for st, old in (('skater', BASE['adj']['sk']), ('goalie', BASE['adj']['gl'])):
         else:
             keep = [max(0, int(a) - int(b)) for a, b in zip(v, have)]
             status = 'fully accounted for in season lines' if not any(keep) else ('partly carried forward: seasons on file are incomplete' if any(have) else 'carried forward: no season lines on file')
-        if any(keep): ADJ_NEW['sk' if st == 'skater' else 'gl'][disp] = keep
+        if not pre_sum.found and nm not in over:
+            status = 'carried forward: no season lines on file'  # keep the player on the site even with an all-zero line
+        if any(keep) or (not pre_sum.found and nm not in over): ADJ_NEW['sk' if st == 'skater' else 'gl'][disp] = keep
         acct.append([st, nm, disp, '-'.join(map(str, v)), '-'.join(map(str, have)), '-'.join(map(str, keep)), status])
 INDEX['adj'] = ADJ_NEW
 
