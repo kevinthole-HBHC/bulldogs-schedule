@@ -66,12 +66,13 @@ for f in sorted(glob.glob('seasons/*.json')):
         hs, os_, res = g.get('hs'), g.get('os'), g.get('r')
         if hs is not None and os_ is not None and res in ('W', 'L', 'T'):
             exp = 'W' if hs > os_ else 'L' if hs < os_ else 'T'
-            if exp != res and not g.get('so'):
+            if exp != res and not g.get('so') and 'SO' not in (g.get('per') or []):
                 add('review', 'game result', t, s, tag, 'result %s but score %s-%s' % (res, hs, os_))
         if hs is not None and g.get('hsk'):
             gs = sum((x[2] or 0) for x in g['hsk'])
             if gs > hs:
-                add('error' if hist else 'pre-existing', 'box score', t, s, tag, 'player goals %d exceed team score %d' % (gs, hs))
+                noted = any('MVCHA' in x for x in (g.get('notes') or []))
+                add('error' if hist else 'info' if noted else 'pre-existing', 'box score', t, s, tag, 'player goals %d exceed team score %d%s' % (gs, hs, ' (as MVCHA recorded it; explained in the game note)' if noted else ''))
         for x in (g.get('hsk') or []) + (g.get('hg') or []):
             if hist and x[1] not in rn:
                 add('review', 'box score', t, s, tag, '%s appears in a box score but not on the roster' % x[1])

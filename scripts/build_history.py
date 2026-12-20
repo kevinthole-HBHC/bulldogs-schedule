@@ -438,6 +438,22 @@ for r in V['integrated_season_history']:
             if who not in X['coaches']['assistants'] and who != X['coaches']['head']: X['coaches']['assistants'].append(who)
         elif who not in X['coaches']['assistants'] and who != X['coaches']['head']: X['coaches']['assistants'].append(who)
         X['coaches']['notes'].append('%s: %s%s' % (who, val, (' (' + note + ')') if note else ''))
+        X['coaches'].setdefault('src', set()).add(r['source'] or '')
+        continue
+    # yearbook / newspaper staff lines stored as field 'role' (e.g. 'head coach', 'coach', 'JV coach'); All-Star coaching is an honor, not team staff
+    if f == 'role' and 'coach' in val.lower() and 'all-star' not in val.lower():
+        lv = val.lower(); team = 'jv' if lv.startswith('jv') else 'varsity'
+        X = seas(team, s); nm = re.sub(r'^Coach\s+', '', who)
+        # yearbook spellings / surname-only captions -> the coach's full name used elsewhere (unconfirmed spelling kept in coach notes)
+        nm = {'Jeff Deortch': 'Jeff Dortch', 'Kirsch': 'Jeremy Kirsch', 'Duffin': 'Tim Duffin'}.get(nm, nm)
+        if 'head' in lv and 'assistant' not in lv:
+            if not X['coaches']['head']: X['coaches']['head'] = nm
+        elif 'assistant' in lv:
+            if nm not in X['coaches']['assistants'] and nm != X['coaches']['head']: X['coaches']['assistants'].append(nm)
+        else:
+            st = X['coaches'].setdefault('staff', [])
+            if nm not in st: st.append(nm)
+        X['coaches'].setdefault('src', set()).add(r['source'] or '')
         continue
     if f in HONOR_LABEL:
         team = 'varsity'
@@ -490,7 +506,11 @@ def season_file(t, s):
     J['photo'] = base.get('photo') if base else None
     co = X['coaches']
     if base and base.get('coaches'): J['coaches'] = base['coaches']
-    elif co['head'] or co['assistants']: J['coaches'] = {'head': co['head'] or 'Not on file', 'assistants': co['assistants']}
+    elif co['head'] or co['assistants'] or co.get('staff'):
+        st = [x for x in co.get('staff', []) if x != co['head'] and x not in co['assistants']]
+        J['coaches'] = {'head': co['head'], 'assistants': co['assistants']}
+        if st: J['coaches']['staff'] = st
+        J['coaches']['src'] = sorted(x for x in co.get('src', []) if x)
     J['roster'] = [[e['jersey'], DISPLAY.get(c, c), 'G' if e['goalie'] else ''] for c, e in X['roster'].items()]
     if base:
         for f in ('pp', 'unk', 'champ'):
@@ -710,3 +730,7 @@ w = csv.writer(open(os.path.join(H, 'audit/scope_conflicts.csv'), 'w', newline='
 w.writerow(['season', 'team', 'player', 'field', 'other_value', 'value_shown', 'note']); w.writerows(SCOPE)
 print('wrote %d season files; index %d+%d seasons; %d players; carried-forward workbook totals: %d skaters, %d goalies' % (
     len(written), len(INDEX['hist']['varsity']), len(INDEX['hist']['jv']), len(reg), len(ADJ_NEW['sk']), len(ADJ_NEW['gl'])))
+
+# sources & coverage for every season (all years), used by the season pages
+import subprocess, sys
+subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', 'build_provenance.py')], check=True)
