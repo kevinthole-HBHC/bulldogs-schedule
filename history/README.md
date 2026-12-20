@@ -25,7 +25,7 @@ Nothing here needs to change for the current season or for 2015–16 onward.
    - `player_game_stats.csv`, `honors.csv`, `standings.csv`, `notes.csv` — as named
    - `players.csv` — only for a brand-new player, or extra spellings of a known one
 3. Run `python3 scripts/build_history.py` from the repo root and commit the changed files.
-4. Check `audit/career_accounting.csv` and `audit/coverage.csv` for anything that moved unexpectedly.
+4. Run `python3 scripts/audit_history.py` and check `audit/post_import_audit.csv` (every finding, by severity), `audit/career_accounting.csv` and `audit/coverage.csv` for anything that moved unexpectedly. Pass the folder of an old-site export (HIST.json, ADJ.json) as an argument to also check that no player's career went down.
 
 Player names are matched through the spellings in `players.json` (`alternates`), so an old spelling still lands on the right player.
 If a record conflicts with an existing value, don't overwrite it. Add it, note the conflict, and record the decision in `decisions.json`.
@@ -36,3 +36,5 @@ If a record conflicts with an existing value, don't overwrite it. Add it, note t
 - A player can be on the varsity and JV rosters in the same season under one identity. Stats stay separate.
 - Players whose old site totals aren't covered by season lines keep those totals as "Other pre-2015 (all-time sheet)" (see `audit/career_accounting.csv`).
 - Yearbook and newspaper photos stay out of this public repository until republication permission is obtained; their captions and source links are listed on each season page.
+- Games played is shown only for seasons whose box scores list full lineups; most old box scores and recaps list only scorers, so GP would really be "games with a point".
+- A season whose full record isn't known shows "Documented games" instead of "Record", with an asterisk in the season table. Where an approved published record exists (`decisions.json` > `primary_records`), it is the season record and the documented games are given in the note.
