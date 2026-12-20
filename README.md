@@ -27,6 +27,38 @@ and reads its data from `window.HBHC`, which the main site script sets at the to
 It uses the same `seasons/*.json` files as the History page, so new games show up in every
 printout and spreadsheet automatically. Spreadsheets are built in the visitor's browser with SheetJS.
 
+## Team pages and HBHC History (`team-pages.js`, `seasons/`, `history/`)
+
+`team-pages.js` is the main site script for /varsity, /jv, /hbhc-history and /hbhc-photos
+(rosters, season pages, box scores, player profiles, leaderboards, all-time stats). It used to sit
+inline in the header Custom HTML block in the TeamSnap site editor; that block now has one short
+loader line that pulls the newest `team-pages.js` from this repo (refreshed every minute), the same
+way `history-tools.js` is loaded. Edit `team-pages.js` here, not in TeamSnap.
+
+On the History page it first reads `history/index.json` (season records and stat lines for
+1998-99 to 2014-15, titles, division finishes, remaining all-time-sheet totals) and then the
+`seasons/<team>-<season>.json` file for any season that is opened.
+
+The 1998-99 to 2014-15 seasons are built from the V29 historical reconstruction by
+`scripts/build_history.py`. Do not hand-edit those season files or `history/index.json`:
+change the inputs and rerun the build (it takes about a second):
+
+    python3 scripts/build_history.py
+    python3 scripts/audit_history.py    # writes history/audit/post_import_audit.csv
+
+Inputs: `history/sources/v29/` (the reconstruction), `history/baseline/` (what the site showed
+before the import), `history/decisions.json` (approved identity merges, record choices, titles,
+photo decisions) and `history/additions/*.csv` (new records, such as Coach Hawkins' MVCHA
+secretary documents). `history/README.md` explains each file and how to add new records.
+Seasons from 2015-16 on are not touched by the build.
+
+A dash on the site means "not on file". Most pre-2015 sources list only players who scored, so
+games played and penalty minutes are left blank instead of being undercounted, and a season whose
+full record isn't known is labeled "Documented games" with an asterisk in the season table.
+
+Newspaper and yearbook photos are kept out of this public repo until republication permission is
+confirmed; their captions and source links are in the season files (`extra.archive`).
+
 ## Game recap score header and box score (`history-tools.js` + `recaps.csv`)
 
 Recap posts get a score header under the date line and a box score (line score, goalies, Highland skaters)
