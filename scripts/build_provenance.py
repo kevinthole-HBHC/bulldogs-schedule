@@ -160,7 +160,7 @@ def _add(name):
     return list(csv.DictReader(open(p, encoding='utf-8-sig'))) if os.path.exists(p) else []
 ASRC = {r['source_id']: r for r in _add('sources.csv')}
 ADDED = defaultdict(set)
-for name, cat in (('rosters.csv', 'roster'), ('coaches.csv', 'coaches')):
+for name, cat in (('rosters.csv', 'roster'), ('coaches.csv', 'coaches'), ('games.csv', 'schedule'), ('games.csv', 'record'), ('player_season_stats.csv', 'stats')):
     for r in _add(name):
         src = ASRC.get(r.get('source_id'), {})
         ty = 'program' if (src.get('type') == 'program book') else 'club'
@@ -194,17 +194,17 @@ for f in sorted(glob.glob('seasons/*.json')):
         club = 'TeamPages' in src or 'game day rosters' in src
         if club:
             for c in ('roster', 'coaches', 'schedule', 'record'): X[c].add('club')
-        for c in ('roster', 'coaches'): X[c] |= ADDED[(t, s, c)]
+        for c in ('roster', 'coaches', 'schedule', 'record', 'stats'): X[c] |= ADDED[(t, s, c)]
         if s in PROGRAM and not X['docs']['program']:
             X['docs']['program'].setdefault('/program-book#' + s, 'HBHC %s program book' % s.replace('-', '–'))
-        stats_how = 'published' if 'published' in X['stats_how'] else 'box' if X['box'] else 'partial' if X['stats_how'] else 'none'
+        stats_how = 'program' if 'program' in ADDED[(t, s, 'stats')] else 'published' if 'published' in X['stats_how'] else 'box' if X['box'] else 'partial' if X['stats_how'] else 'none'
         P['cats'] = OrderedDict(
             roster={'how': 'club' if club else 'program' if 'program' in ADDED[(t, s, 'roster')] else 'published' if X['roster_pub'] else 'assembled' if J.get('roster') else 'none', 'src': sorted(X['roster'], key=list(TYPES).index)},
             coaches={'how': 'club' if club or ADDED[(t, s, 'coaches')] else 'documented' if (J.get('coaches') or {}).get('head') or (J.get('coaches') or {}).get('staff') or (J.get('coaches') or {}).get('assistants') else 'none',
                      'src': sorted(X['coaches'], key=list(TYPES).index)},
-            schedule={'how': 'club' if club else 'documented' if J.get('games') else 'none', 'src': sorted(X['schedule'], key=list(TYPES).index)},
+            schedule={'how': 'club' if club else 'program' if 'program' in ADDED[(t, s, 'schedule')] else 'documented' if J.get('games') else 'none', 'src': sorted(X['schedule'], key=list(TYPES).index)},
             box={'how': 'documented' if X['box'] else 'none', 'src': sorted(X['box'], key=list(TYPES).index)},
-            stats={'how': stats_how, 'src': sorted(X['stats'], key=list(TYPES).index)},
+            stats=OrderedDict([('how', stats_how), ('src', sorted(X['stats'], key=list(TYPES).index))] + ([('scope', 'regular season')] if any('regular season only' in (r.get('notes') or '') and r['team'].lower() == t and r['season'] == s for r in _add('player_season_stats.csv')) else [])),
             record={'how': 'documented', 'src': sorted(X['record'] | X['schedule'], key=list(TYPES).index)})
         P['docs'] = OrderedDict((k, sorted([[u, l] for u, l in X['docs'][k].items()], key=lambda x: (x[1], x[0]))) for k in TYPES if X['docs'].get(k))
     OUT['seasons'][t][s] = P

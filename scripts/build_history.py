@@ -35,6 +35,7 @@ DEC = json.load(open(os.path.join(H, 'decisions.json'), encoding='utf-8'))
 BASE = json.load(open(os.path.join(H, 'baseline/site_inline.json'), encoding='utf-8'))
 FIRST, LAST = 1998, 2014
 TEAMS = {'Varsity': 'varsity', 'JV': 'jv'}
+PAGES = 'https://kevinthole-hbhc.github.io/bulldogs-schedule/'
 IMG = 'https://irp.cdn-website.com/5f49ebc6/dms3rep/multi/'
 
 def sk(y): return '%d-%02d' % (y, (y + 1) % 100)
@@ -55,7 +56,7 @@ def read_add(name):
     if not os.path.exists(p): return []
     rows = [r for r in csv.DictReader(open(p, encoding='utf-8-sig')) if any((v or '').strip() for v in r.values())]
     return [r for r in rows if not (r.get(next(iter(r)), '') or '').startswith('#')]
-ADD = {n: read_add(n + '.csv') for n in ('sources', 'players', 'rosters', 'games', 'player_game_stats', 'player_season_stats', 'honors', 'standings', 'notes')}
+ADD = {n: read_add(n + '.csv') for n in ('sources', 'players', 'rosters', 'games', 'player_game_stats', 'player_season_stats', 'honors', 'standings', 'notes', 'photos')}
 ADD_SRC = {r['source_id']: r for r in ADD['sources']}
 
 # ---------------------------------------------------------------- identities
@@ -295,7 +296,26 @@ for r in ADD['games']:   # added games: a new game_key, or extra detail for a kn
                         home=None, opp=r['opponent'], hs=num(r.get('highland_score')), os=num(r.get('opponent_score')), r=None, per=[], hsk=[], hg=[], osk=[], og=[], pim=[None, None])
         if g['hs'] is not None and g['os'] is not None: g['r'] = 'W' if g['hs'] > g['os'] else 'L' if g['hs'] < g['os'] else 'T'
         L.append(g)
-    g.setdefault('notes', []).append('Added from %s.' % (ADD_SRC.get(r.get('source_id'), {}).get('title') or r.get('source_id') or 'later evidence'))
+        g.setdefault('notes', []).append('Added from %s.' % (ADD_SRC.get(r.get('source_id'), {}).get('title') or r.get('source_id') or 'later evidence'))
+    else:   # known game: fill what is missing, never overwrite a score; differences are noted on the game
+        sn = ADD_SRC.get(r.get('source_id'), {}).get('title') or r.get('source_id') or 'later evidence'; fill = []
+        hs, os_ = num(r.get('highland_score')), num(r.get('opponent_score'))
+        if hs is not None and os_ is not None and g['hs'] is not None and g['os'] is not None and (hs, os_) != (g['hs'], g['os']):
+            g.setdefault('notes', []).append('%s lists the score as %s-%s.' % (sn, hs, os_))
+        if g.get('hs') is None and hs is not None: g['hs'] = hs; fill.append('score')
+        if g.get('os') is None and os_ is not None: g['os'] = os_; 'score' in fill or fill.append('score')
+        if g['hs'] is not None and g['os'] is not None and not g.get('r'): g['r'] = 'W' if g['hs'] > g['os'] else 'L' if g['hs'] < g['os'] else 'T'
+        if r.get('time') and not g.get('tm'): g['tm'] = r['time']; fill.append('time')
+        elif r.get('time') and g.get('tm') and g['tm'].replace(' ', '').lower() != r['time'].replace(' ', '').lower():
+            g.setdefault('notes', []).append('%s lists the start time as %s.' % (sn, r['time']))
+        if r.get('rink') and not g.get('rk'): g['rk'] = r['rink']; fill.append('rink')
+        if r.get('date') and not g.get('d'): g['d'] = r['date']; fill.append('date')
+        ty = r.get('type', '').upper()[:1]
+        if ty in ('P', 'R') and g.get('ty') != ty: g['ty'] = ty; fill.append('post-season' if ty == 'P' else 'regular season')
+        if fill: g.setdefault('notes', []).append('%s from %s.' % (' and '.join(fill).capitalize(), sn))
+    hm = (r.get('home') or '').strip().upper()[:1]
+    if hm in ('Y', 'N') and g.get('home') is None: g['home'] = hm == 'Y'
+    if r.get('notes'): g.setdefault('notes', []).append(r['notes'])
 
 for r in ADD['player_game_stats']:   # added box-score lines for a known or added game (never doubled: replaces the same player's line)
     t = r['team'].lower(); s = r['season']; g = next((x for x in seas(t, s)['games'] if x['key'] == r['game_key']), None)
@@ -327,7 +347,7 @@ SST = defaultdict(list)
 for r in V['integrated_player_season_stats']:
     if r['level'] not in TEAMS: continue
     SST[(sk(r['season']), TEAMS[r['level']], cid(r['hbhc_player_id']), r['stat_type'])].append(r)
-FIELDS = {'skater': ['goals', 'assists', 'shots'], 'goalie': ['wins', 'losses', 'ties', 'minutes', 'goals_against', 'saves', 'shutouts', 'shots_against']}
+FIELDS = {'skater': ['goals', 'assists', 'shots', 'pim', 'gwg'], 'goalie': ['wins', 'losses', 'ties', 'minutes', 'goals_against', 'saves', 'shutouts', 'shots_against']}
 def game_evidence(t, s, c, st, field):
     vals = {}
     for g in seas(t, s)['games']:
@@ -348,16 +368,22 @@ for (s, t, c, st), rows in SST.items():
     out['coverage'] = '; '.join(sorted({r['coverage'] or '' for r in rows} - {''}))
     out['sources'] = sorted({x for r in rows for x in (r['sources'] or [])})
     STAT[(s, t, c, st)] = out
+SUPER = []
 for r in ADD['player_season_stats']:
     c = site_id(r['player']) or ('add-' + norm(r['player'])); st = r.get('stat_type', 'skater') or 'skater'
     key = (r['season'], r['team'].lower(), c, st); cur = STAT.get(key, {'coverage': '', 'sources': []})
     for f in FIELDS[st]:
         v = num(r.get(f))
-        if v is not None and (cur.get(f) is None or (r.get('supersedes', '').lower() == 'yes')): cur[f] = v
+        if v is not None and (cur.get(f) is None or (r.get('supersedes', '').lower() == 'yes')):
+            if cur.get(f) is not None and cur[f] != v:
+                SUPER.append([r['season'], r['team'].lower(), DISPLAY.get(c, r['player']), f.replace('_', ' '), cur[f], v, 'replaced by %s: %s' % (ADD_SRC.get(r.get('source_id'), {}).get('title') or r.get('source_id'), r.get('notes') or 'more complete season total')])
+            cur[f] = v
+        elif v is not None and cur.get(f) != v:
+            SUPER.append([r['season'], r['team'].lower(), DISPLAY.get(c, r['player']), f.replace('_', ' '), v, cur[f], 'kept; %s lists %s' % (ADD_SRC.get(r.get('source_id'), {}).get('title') or r.get('source_id'), v)])
     cur['coverage'] = (cur['coverage'] + '; added: ' + r.get('source_id', '')).strip('; ')
     STAT[key] = cur
 
-SCOPE = []
+SCOPE = list(SUPER)
 for r in V['integrated_player_season_stats']:
     for k, v in r.items():
         if k.endswith('_comparison') and v and 'exceeds' in str(v):
@@ -407,7 +433,7 @@ def summary(t, s):
             gl_flag = 1 if (st_g or e.get('goalie')) else 0
             G_, A_ = v.get('goals'), v.get('assists')
             P_ = (G_ or 0) + (A_ or 0) if (G_ is not None or A_ is not None) else None
-            sk_rows.append([nm, e.get('jersey', ''), gl_flag, app[c] if gp_ok and st_s else None, G_, A_, P_, None, gwg[c] if comp and st_s else None])
+            sk_rows.append([nm, e.get('jersey', ''), gl_flag, app[c] if gp_ok and st_s else None, G_, A_, P_, v.get('pim'), v['gwg'] if v.get('gwg') is not None else gwg[c] if comp and st_s else None])
     for row in sk_rows + gl_rows:
         if row[1] is None: row[1] = ''
     W = sum(1 for g in X['games'] if g['r'] == 'W'); L = sum(1 for g in X['games'] if g['r'] == 'L'); T = sum(1 for g in X['games'] if g['r'] == 'T')
@@ -613,6 +639,16 @@ def apply_photos(J):
             url = IMG + 'hbhc-hist-%s.jpg' % pid.lower()
             if u['use'] == 'champ': J['champ'] = {'img': url, 't': 'MVCHA JV North Tier 2 Champions', 'cap': u['caption']}
             elif u['use'] == 'team photo': J['photo'] = url
+    # club-owned program book photos (history/additions/photos.csv), hosted in this repo under programs/<season>/photos/
+    for r in ADD['photos']:
+        if r['team'].lower() != J['team'] or r['season'] != J['season']: continue
+        url = PAGES + 'programs/%s/photos/%s' % (r['season'], r['file'])
+        if r['use'] == 'team': J['photo'] = url; J['photocap'] = r.get('caption', '')
+        elif r['use'] == 'champ': J['champ'] = {'img': url, 't': r.get('title') or 'MVCHA Champions', 'cap': r.get('caption', '')}
+        elif r['use'] == 'player':
+            nm = DISPLAY.get(site_id(r['player']), r['player'])
+            if any(x[1] == nm for x in J.get('roster', [])): J.setdefault('pp', OrderedDict())[nm] = url
+            else: print('photo: %s not on the %s %s roster' % (nm, r['season'], r['team']))
     return J
 
 os.makedirs(os.path.join(ROOT, 'seasons'), exist_ok=True)
