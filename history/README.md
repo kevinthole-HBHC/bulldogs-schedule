@@ -21,8 +21,9 @@ Nothing here needs to change for the current season or for 2015–16 onward.
 2. Add what the document shows, one fact per row, citing that `source_id`:
    - `rosters.csv` — a player on a team in a season (number and position if shown)
    - `coaches.csv` — a coach on a team in a season (`role` = head or assistant). The 2000–01 and 2001–02 program books are entered this way
-   - `games.csv` — a game or a score (use the existing `game_key` from the season file to add detail to a known game)
-   - `player_season_stats.csv` — season totals. They fill blanks by default. Put `yes` in `supersedes` only when the new document is the better source, and note why
+   - `games.csv` — a game or a score (use the existing `game_key` from the season file to add detail to a known game). For a known game it fills a missing score, time, rink or date, sets `type` (R or P) and `home` (Y or N), and notes any score or time that differs instead of changing it
+   - `photos.csv` — club-owned photos hosted in this repo under `programs/<season>/photos/`: `use` = team (team photo, with caption), champ, or player (`player` must be on that season's roster). The program book team photos and 2001–02 player photos are entered this way
+   - `player_season_stats.csv` — season totals. They fill blanks by default. Put `yes` in `supersedes` only when the new document is the better source, and note why. Every replaced or kept value is listed in `audit/scope_conflicts.csv`. `pim` and `gwg` are shown when given. The 2000–01 and 2001–02 program book totals replace the partial STL totals this way
    - `player_game_stats.csv`, `honors.csv`, `standings.csv`, `notes.csv` — as named
    - `players.csv` — only for a brand-new player, or extra spellings of a known one
 3. Run `python3 scripts/build_history.py` from the repo root and commit the changed files.
