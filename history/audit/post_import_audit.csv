@@ -1,0 +1,149 @@
+severity,area,team,season,item,detail
+info,record,jv,2000-01,,Documented games only (only 1 game documented); the full-season record isn't on file.
+info,record,jv,2001-02,,Documented games only (3 of 4 scheduled entries have a final score); the full-season record isn't on file.
+info,record,jv,2004-05,,Documented games only (only 4 games documented); the full-season record isn't on file.
+info,record,jv,2006-07,,Documented games only (only 6 games documented); the full-season record isn't on file.
+info,record,jv,2009-10,,Documented games only (only 2 games documented); the full-season record isn't on file.
+info,record,jv,2011-12,,Documented games only (3 of 10 scheduled entries have a final score); the full-season record isn't on file.
+pre-existing,box score,jv,2017-18,2017-12-02 Freeburg/Waterloo JV,player goals 2 exceed team score 1
+pre-existing,box score,jv,2024-25,2024-11-30 Vianney JV,player goals 2 exceed team score 1
+info,record,varsity,1998-99,,Documented games only (1 of 21 scheduled entries have a final score); the full-season record isn't on file. Record incomplete · Retrospective reports give 1-23 
+info,record,varsity,2004-05,,Documented games only (15 of 16 scheduled entries have a final score); the full-season record isn't on file.
+info,record,varsity,2012-13,,Documented games only (22 of 23 scheduled entries have a final score); the full-season record isn't on file.
+pre-existing,box score,varsity,2015-16,2015-12-29 Freeburg/Waterloo Varsity,player goals 2 exceed team score 0
+review,game result,varsity,2019-20,2020-02-10 Edwardsville Varsity,result W but score 2-2
+pre-existing,box score,varsity,2019-20,2020-02-10 Edwardsville Varsity,player goals 3 exceed team score 2
+review,game result,varsity,2021-22,2022-02-24 Alton Varsity,result L but score 1-1
+review,game result,varsity,2023-24,2024-02-08 EAWR Varsity,result L but score 5-5
+review,game result,varsity,2023-24,2024-02-12 EAWR Varsity,result L but score 4-4
+info,identity,,,R.J. Aren,flagged for review: provisional season-specific identity 
+info,identity,,,Adam Bay,flagged for review: provisional season-specific identity 
+info,identity,,,Nick Blackwell,flagged for review: provisional season-specific identity 
+review,identity,,,Trey Branson,identity with no seasons
+info,identity,,,Keith Duffy,flagged for review: provisional season-specific identity 
+info,identity,,,Mitchell Duncan,flagged for review: provisional season-specific identity 
+info,identity,,,Joe Gitersonke,"flagged for review: unconfirmed variant Gitersonke (surname only),Joe Gittersonke"
+info,identity,,,Adam Gray,flagged for review: provisional season-specific identity 
+info,identity,,,Daniel Horrell,flagged for review: provisional identity 
+info,identity,,,Nick Ingram,flagged for review: provisional season-specific identity 
+info,identity,,,Trevor Isaak,flagged for review: unconfirmed variant Trevor Issac
+info,identity,,,Ned Kampwerth,flagged for review: unconfirmed variant Kampwerth (surname only)
+info,identity,,,Tommy Kloss,"flagged for review: unconfirmed variant Thomas Kloss,Tom Kloss"
+info,identity,,,Nick Lange,flagged for review: unconfirmed variant Vick Lange
+info,identity,,,Cory Luitjohan,"flagged for review: unconfirmed variant Corey Luitjohan,Cory Luitjuhan"
+info,identity,,,Chandler Monk,flagged for review: provisional season-specific identity 
+info,identity,,,Zach Ressmann,flagged for review: provisional season-specific identity 
+info,identity,,,Devin Riechmann,"flagged for review: unconfirmed variant Devin Reichmann,DilFyn Riechmann"
+info,identity,,,Dexter Riechmann,flagged for review: provisional season-specific identity 
+info,identity,,,Alex Ruppel,flagged for review: provisional season-specific identity 
+info,identity,,,Alex Rupple,flagged for review: provisional season-specific identity 
+info,identity,,,Josh Seyler,flagged for review: provisional season-specific identity 
+info,identity,,,Trey Sobiech,flagged for review: provisional season-specific identity 
+info,identity,,,Josh Sorge,flagged for review: provisional 
+info,identity,,,Dylan Stanek,flagged for review: provisional identity 
+info,identity,,,Lance Still,flagged for review: unconfirmed variant Lance Stille
+info,identity,,,Anthony Zappa,flagged for review: provisional season-specific identity 
+info,identity,,,Austen Zimmer,flagged for review: unconfirmed variant Austin Zimmer
+info,identity,,,Zack Zimmer,"flagged for review: unconfirmed variant Zach Zimmer,Zachary Zimmer"
+info,identity,,,Trey Zobiech,flagged for review: provisional season-specific identity 
+info,identity,,,64 players,appear on both varsity and JV rosters under one identity
+info,career,varsity,,Tyler Verson,"career 12-8, was 10-7"
+info,career,varsity,,Lucas Sowell,"career 10-1, was 8-1"
+info,career,varsity,,Shayne Skelt,"career 6-11, was 0-0"
+info,career,varsity,,Austin Zurliene,"career 2-3, was 2-1"
+info,career,varsity,,Trevor Klostermann,"career 0-1, was 0-0"
+info,career,varsity,,Blake Abbe,"career 2-2, was 2-1"
+info,career,varsity,,Shayne Skelt,"career 6-11, was 6-10"
+info,career,varsity,,Justin Troxell,"career 14-15, was 15-15 (approved correction)"
+info,career,varsity,,Jeremy Bardill,"career 4-10, was 3-10"
+info,career,varsity,,Garrett Hoyt,"career 6-5, was 5-3"
+info,career,varsity,,Justin Frank,"career 3-7, was 2-7"
+info,career,varsity,,Ned Kampwerth,"career 0-3, was 0-1"
+info,career,varsity,,Jeff Weinacht,"career 20-23, was 15-22"
+info,career,varsity,,Austin Goldsborough,"career 1-3, was 6-11 (approved correction)"
+info,career,varsity,,Aaron Netemeyer,new career on the site: 4-4
+info,career,varsity,,Craig Manville,new career on the site: 0-0
+info,career,varsity,,Jeremy Zurliene,new career on the site: 0-0
+info,career,varsity,,Joey Switzer,new career on the site: 0-0
+info,career,varsity,,Josh Sorge,new career on the site: 2-3
+info,career,varsity,,Ken Mesle,new career on the site: 0-0
+info,career,varsity,,Shaun Morr,new career on the site: 0-0
+info,career,varsity,,Austin Bray,new career on the site: 0-0
+info,career,varsity,,Dan Myer,new career on the site: 0-0
+info,career,varsity,,Jordan Shaw,new career on the site: 0-0
+info,career,varsity,,Chad Jakel,new career on the site: 0-0
+info,career,varsity,,Daniel Holloway,new career on the site: 0-0
+info,career,varsity,,Cory Luitjohan,new career on the site: 0-0
+info,career,varsity,,Tommy Kloss,new career on the site: 6-6
+info,career,varsity,,Garrett Schmidt,new career on the site: 0-0
+info,career,varsity,,Wes Gibbs,new career on the site: 3-10
+info,career,varsity,,Zack Goldsborough,new career on the site: 5-8
+info,career,varsity,,Aaron Wilcox,new career on the site: 0-0
+info,career,varsity,,Sam McAley,new career on the site: 0-0
+info,leaderboard,varsity,,Points top 10,Lucas Korte 224; Devin Korte 138; Brock Troxell 123; Dylan Kreke 111; Jacob Noll 88; Luke Gunter 88; Wyatt Rinderer 71; Taylor Heinold 67; Zackery Korte 63; Blaise Hawkins 62
+info,career,jv,,Bryan Abbe,"career 3-2, was 3-1"
+info,career,jv,,Devin Korte,"career 42-21, was 35-17"
+info,career,jv,,Tyler Lange,"career 6-5, was 5-5"
+info,career,jv,,Brock Troxell,"career 26-27, was 25-24"
+info,career,jv,,Lucas Sowell,"career 5-1, was 0-0"
+info,career,jv,,Daniel Deibert,"career 0-5, was 0-0"
+info,career,jv,,Austin Zurliene,"career 3-6, was 0-0"
+info,career,jv,,Nick Lange,"career 4-2, was 0-0"
+info,career,jv,,Eric Vice,"career 1-1, was 0-0"
+info,career,jv,,Tyler Verson,"career 5-7, was 0-0"
+info,career,jv,,Shayne Korte,"career 14-11, was 0-0"
+info,career,jv,,Eric Urban,new career on the site: 2-0
+info,career,jv,,Joe Gitersonke,new career on the site: 0-0
+info,career,jv,,Ned Kampwerth,new career on the site: 0-0
+info,career,jv,,Kyle Ilges,new career on the site: 2-0
+info,career,jv,,Lance Still,new career on the site: 0-0
+info,career,jv,,Tim Duffin,new career on the site: 0-1
+info,career,jv,,Tim Manville,new career on the site: 1-0
+info,career,jv,,Ty Small,new career on the site: 3-1
+info,career,jv,,Tyler Bricker,new career on the site: 0-0
+info,career,jv,,Ben Eilermann,new career on the site: 5-3
+info,career,jv,,Brady Riechmann,new career on the site: 0-0
+info,career,jv,,Colten Shimer,new career on the site: 1-1
+info,career,jv,,Garrett Schmidt,new career on the site: 0-0
+info,career,jv,,Josh Perigen,new career on the site: 3-3
+info,career,jv,,Kelsey Medina,new career on the site: 0-0
+info,career,jv,,Kyle Piurek,new career on the site: 0-0
+info,career,jv,,Ryan Melosi,new career on the site: 0-0
+info,career,jv,,Trevor Isaak,new career on the site: 2-1
+info,career,jv,,Trey Sobiech,new career on the site: 0-0
+info,career,jv,,Blake Bircher,new career on the site: 2-1
+info,career,jv,,Derek Sallee,new career on the site: 3-4
+info,career,jv,,Dylan Stanek,new career on the site: 0-1
+info,career,jv,,Jim Hoffmann,new career on the site: 4-6
+info,career,jv,,Ryan Newton,new career on the site: 2-0
+info,career,jv,,Taylor Heinold,new career on the site: 20-9
+info,career,jv,,Travis Anderson,new career on the site: 5-2
+info,career,jv,,Tyler Klostermann,new career on the site: 10-8
+info,career,jv,,Adam Rose,new career on the site: 4-6
+info,career,jv,,Alex Rupple,new career on the site: 1-1
+info,career,jv,,Cory Gibbons,new career on the site: 14-9
+info,career,jv,,Justin Troxell,new career on the site: 9-6
+info,career,jv,,Nick Ingram,new career on the site: 4-1
+info,career,jv,,Sawyer Bricker,new career on the site: 14-7
+info,career,jv,,Zack Goldsborough,new career on the site: 7-6
+info,career,jv,,Brandon Troxell,new career on the site: 0-1
+info,career,jv,,Bret Eilermann,new career on the site: 4-2
+info,career,jv,,Kaleb Kampwerth,new career on the site: 1-2
+info,career,jv,,R.J. Aren,new career on the site: 1-1
+info,career,jv,,Wes Gibbs,new career on the site: 3-2
+info,career,jv,,Austin Goldsborough,new career on the site: 0-4
+info,career,jv,,Austin Stanek,new career on the site: 0-0
+info,career,jv,,Blake Abbe,new career on the site: 0-0
+info,career,jv,,Jacob Troxell,new career on the site: 23-6
+info,career,jv,,Jordan Medina,new career on the site: 0-0
+info,career,jv,,Matt Vohlken,new career on the site: 5-7
+info,career,jv,,RJ Arend,new career on the site: 0-0
+info,career,jv,,Sam McAley,new career on the site: 0-0
+info,career,jv,,Shayne Skelt,new career on the site: 0-0
+info,career,jv,,Trevor Klostermann,new career on the site: 0-0
+info,career,jv,,Anderson Wiegman,new career on the site: 0-0
+info,leaderboard,jv,,Points top 10,Lucas Korte 160; Luke Gunter 106; Dominick Emig 87; Landon Hicks 78; Wyatt Rinderer 63; Devin Korte 63; Joshua Resmann Jr. 59; Brock Troxell 53; Dylan Kreke 51; Jacob Noll 48
+info,titles,varsity,2001–02,MVCHA Crossover Tournament Champions,shown in Championships (tournament)
+info,titles,jv,2010–11,MVCHA JV North Tier 2 Champions,shown in Championships (playoff)
+info,titles,jv,2008–09,JV Regular-Season Division Champions,shown in Championships (regular season)
+info,titles,jv,2008–09,MVCHA JV Class 1A Playoff Runner-Up,shown in Championships (runner-up)
