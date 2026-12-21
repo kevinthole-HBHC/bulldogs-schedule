@@ -36,7 +36,7 @@ on:
         required: false
         type: string
       news:
-        description: "Only for postponed/canceled: link to the news post about it (optional)"
+        description: "News post link (optional): the post about a postponed/canceled game, or the recap for a game with no video"
         required: false
         type: string
 
