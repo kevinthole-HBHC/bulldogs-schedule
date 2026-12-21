@@ -9,7 +9,7 @@ Inputs come from environment variables so the form fields are never pasted into 
   OPPONENT  opponent's score
   ENDING    regulation, OT, SO, postponed or canceled
   VIDEO     YouTube link (leave blank to keep the one already there)
-  NEWS      news post link for a postponed or canceled game
+  NEWS      news post link: for a postponed or canceled game, or the recap post for a game with no video
 """
 import os, re, sys, datetime
 
@@ -78,15 +78,17 @@ def main():
             for x in rest[2:]:
                 if x.upper() in ("OT", "SO"):
                     o_note = x.upper()
-                elif x.startswith("http"):
+                elif re.match(r"^https?://(www\.|m\.)?(youtu\.be|youtube\.com)/", x):
                     o_video = x
+                elif x.startswith("http"):
+                    o_news = x
 
     if ending in ("postponed", "canceled", "cancelled"):
         status = "canceled" if ending.startswith("cancel") else "postponed"
         new = [date, team, status] + ([news or o_news] if (news or o_news) else [])
     else:
         hs, os_ = (hs, os_) if hs else (o_hs, o_os)
-        if not hs and not (video or o_video):
+        if not hs and not (video or o_video or news or o_news):
             fail("Nothing to save: add the scores, a video link, or both.")
         if ending in ("ot", "so"):
             note = ending.upper()
@@ -100,6 +102,8 @@ def main():
             new.append(note)
         if video or o_video:
             new.append(video or o_video)
+        elif news or o_news:
+            new.append(news or o_news)  # no video: the schedule bar links the game to its recap post
 
     out = ",".join(new)
     if idx is None:
