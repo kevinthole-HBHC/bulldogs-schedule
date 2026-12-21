@@ -153,7 +153,7 @@ Use the All / Varsity / JV buttons above to pick a team. Games only &mdash; play
 <footer>Updated hourly from TeamSnap. Times are Central.</footer>
 <dialog id="dlg"></dialog>
 
-<script src="games.js?v=20261214c"></script>
+<script src="games.js?v=20261220a"></script>
 <script>
 (function(){
 var esc = HB.esc, C = HB.CONFIG;
@@ -259,7 +259,9 @@ return sp.link ? '<a href="' + esc(sp.link) + '" target="_blank" rel="noopener">
 + '<div><div class="k">Rink</div>' + esc(g.rink) + (g.address ? '<br>' + esc(g.address) : '') + '</div>'
 + (g.arrive ? '<div><div class="k">Arrival</div>' + esc(g.arrive.charAt(0).toUpperCase() + g.arrive.slice(1)) + '</div>' : '')
 + '<div class="dlg-actions">'
-+ (g.video ? '<a class="btn primary" href="' + esc(g.video) + '" target="_blank" rel="noopener">&#9654;&nbsp;Watch</a>'
++ (g.recap && !g.video ? '<a class="btn primary" href="' + esc(g.news) + '" target="_top">Read recap</a>'
++ '<a class="btn" href="' + g.map + '" target="_blank" rel="noopener">Directions</a>'
+: g.video ? '<a class="btn primary" href="' + esc(g.video) + '" target="_blank" rel="noopener">&#9654;&nbsp;Watch</a>'
 + '<a class="btn" href="' + g.map + '" target="_blank" rel="noopener">Directions</a>'
 : '<a class="btn primary" href="' + g.map + '" target="_blank" rel="noopener">Directions</a>')
 + '<button class="btn" value="close">Close</button></div></div>';

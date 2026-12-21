@@ -92,6 +92,7 @@ map: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(loc
 // e.g. 2026-10-24,JV,3,2,https://youtu.be/abc123
 // 2026-11-02,Varsity,4,3,OT,https://youtu.be/def456
 // The note (OT or SO) and the video link are optional, in either order.
+// A link that isn't YouTube is the game's recap post: the strip links to it when there is no video.
 // Club-wide events (Alumni game): leave the team blank; the two numbers are the first side, then the second
 // e.g. 2027-01-03,,7,5  -> Alumni Dark Jersey 7, Alumni Light Jersey 5
 function readScores(text){
@@ -102,9 +103,9 @@ if (!line || line.charAt(0) === "#" || /^date\s*,/i.test(line)) return;
 var c = line.split(",").map(function(x){ return x.trim(); });
 c[0] = normDate(c[0]);
 if (c.length < 2 || !c[0]) return;
-var rec = { note: "", video: "" };
+var rec = { note: "", video: "", news: "" };
 c.slice(4).forEach(function(x){
-if (/^https?:\/\/[^\s"'<>]+$/i.test(x)) rec.video = x;
+if (/^https?:\/\/[^\s"'<>]+$/i.test(x)){ if (/^https?:\/\/(www\.|m\.)?(youtu\.be|youtube\.com)\//i.test(x)) rec.video = x; else rec.news = x; }
 else if (x) rec.note = x.toUpperCase();
 });
 // a canceled or postponed game: date,team,canceled  or  date,team,postponed  (optional link to a news post after it)
@@ -112,7 +113,7 @@ if (/^(cancel+ed|canceled|cancelled|postponed|ppd)$/i.test(c[2] || "")){ var nl 
 out[c[0] + "|" + c[1].toLowerCase()] = { cancelled: true, postponed: /^(postponed|ppd)$/i.test(c[2]), news: nl, note: "", video: "" }; return; }
 var hasScore = c[2] !== undefined && c[3] !== undefined && c[2] !== "" && c[3] !== "" && !isNaN(+c[2]) && !isNaN(+c[3]);
 if (hasScore){ rec.us = +c[2]; rec.them = +c[3]; }
-if (!hasScore && !rec.video) return;
+if (!hasScore && !rec.video && !rec.news) return;
 out[c[0] + "|" + c[1].toLowerCase()] = rec;
 });
 return out;
@@ -217,6 +218,7 @@ g.us = sc.us; g.them = sc.them; g.note = sc.note;
 g.result = g.club ? "F" : sc.us > sc.them ? "W" : sc.us < sc.them ? "L" : "T";
 }
 if (sc.video) g.video = sc.video;
+else if (sc.news){ g.news = sc.news; g.recap = true; } // no video: the game links to its recap post
 }
 promos.forEach(function(p){
 if (p.key === g.key && (!p.team || p.team === g.team.toLowerCase())){ g.promo = p.text; g.promoLink = p.link;

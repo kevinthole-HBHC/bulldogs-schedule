@@ -797,7 +797,7 @@
   }
   function videos(t) {
     var v = {};
-    t.split(/\r?\n/).forEach(function (l) { if (!l.trim() || l.charAt(0) === '#') return; var p = l.split(','), u = ''; p.forEach(function (x) { if (/^https?:/.test(x.trim())) u = x.trim(); }); if (u && p[1]) v[p[0].trim() + '|' + p[1].trim().toLowerCase()] = u; });
+    t.split(/\r?\n/).forEach(function (l) { if (!l.trim() || l.charAt(0) === '#') return; var p = l.split(','), u = ''; p.forEach(function (x) { if (/^https?:\/\/(www\.|m\.)?(youtu\.be|youtube\.com)\//i.test(x.trim())) u = x.trim(); }); if (u && p[1]) v[p[0].trim() + '|' + p[1].trim().toLowerCase()] = u; });
     return v;
   }
   function auto(B) {

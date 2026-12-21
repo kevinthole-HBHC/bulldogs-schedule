@@ -99,7 +99,7 @@ background:radial-gradient(120% 90% at 0% 100%, rgba(155,39,12,.35), transparent
 <span>Calendar</span>
 </a>
 </div>
-<script src="games.js?v=20261214c"></script>
+<script src="games.js?v=20261220a"></script>
 <script>
 (function(){
 /* Optional: ?team=varsity or ?team=jv shows one team only.
@@ -235,14 +235,14 @@ var rows = g.club && g.club.a ? clubRow(short(g.club.a), g.us, g.them, g) + club
 return '<div class="' + cls + '" data-g="' + gi + '">'
 + '<div class="hb-date"><span class="wd">' + g.weekday + '</span><span class="mo">' + g.month + '</span><span class="dy">' + g.day + '</span></div>'
 + (g.news && !live
-? '<a class="hb-game" href="' + esc(g.news) + '" target="_top" title="Read the news post">'
+? '<a class="hb-game" href="' + esc(g.news) + '" target="_top" title="' + (g.recap ? 'Read the game recap' : 'Read the news post') + '">'
 : '<a class="hb-game" href="' + esc(live ? FB_LIVE : (g.video || g.map)) + '" target="_blank" rel="noopener" title="' + (live ? 'Watch live on Facebook' : g.video ? 'Watch the game video' : esc(g.rink + (g.address ? ", " + g.address : ""))) + '">')
 + '<div class="hb-top"><span class="hb-pill">' + (isNext && !g.cancelled ? 'Next · ' : '') + status + '</span><span class="hb-team">' + esc(label) + '</span></div>'
 + rows
 + (live
 ? '<div class="hb-rink hb-watch"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z"/></svg>Watch live on Facebook</div>'
 : g.news
-? '<div class="hb-rink hb-watch">Read the update ›</div>'
+? '<div class="hb-rink hb-watch">' + (g.recap ? 'Read the recap ›' : 'Read the update ›') + '</div>'
 : g.video
 ? '<div class="hb-rink hb-watch"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z"/></svg>Watch the game</div>'
 : '<div class="hb-rink">' + esc(g.rink) + '</div>')

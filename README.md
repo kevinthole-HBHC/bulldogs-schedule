@@ -99,7 +99,7 @@ The schedule bar reads TeamSnap through the "Update game schedule" job, which ch
 2. Click **Run workflow**, then fill in the date, team, both scores, how it ended (regulation, OT, SO) and the YouTube link if you have it.
 3. Click the green **Run workflow**. The site updates about 2 minutes later.
 
-Run it again at any time to add a video later (leave the scores blank), fix a score, or mark a game **postponed** or **canceled** (add the news post link to point the game there). It saves one line in `scores.csv`, which drives the schedule bar, the calendar and the video on the game's recap post. Works from a phone browser or the GitHub mobile app.
+Run it again at any time to add a video later (leave the scores blank), fix a score, or mark a game **postponed** or **canceled** (add the news post link to point the game there). If a game wasn't videoed, put its recap post's address in the news link box: the schedule bar and calendar then link the game to the recap ("Read the recap ›") until a video is added. It saves one line in `scores.csv`, which drives the schedule bar, the calendar and the video on the game's recap post. Works from a phone browser or the GitHub mobile app.
 
 ## Program books (`programs/`)
 Older program books live here as flipbooks: `programs/<season>/index.html` plus `programs/<season>/pages/page-01.jpg`, `page-02.jpg`, … (2000-01 and 2001-02 so far; 2025-26 and 2026-27 are on Netlify).
