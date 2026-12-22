@@ -27,8 +27,14 @@ def team_key(title):
 
 def parse(html):
     text = html.replace('\\"', '"')
+    rows = re.findall(r'"stats":\{([^{}]*)\},"team":\{([^{}]*)\}', text)
+    # The page belongs to Highland, and GameSheet stores the page's own team once under
+    # "teamStandings"; its row in the table only points there.
+    own = re.search(r'"teamStandings":\{.*?"stats":\{([^{}]*)\}', text, re.S)
+    if own:
+        rows.append((own.group(1), '"title":"Highland"'))
     out = {}
-    for stats, team in re.findall(r'"stats":\{([^{}]*)\},"team":\{([^{}]*)\}', text):
+    for stats, team in rows:
         n = {k: int(v) for k, v in re.findall(r'"(GP|W|L|T|OTL|SOL)":(\d+)', stats)}
         title = re.search(r'"title":"([^"]+)"', team)
         if not title or not {"GP", "W", "L", "T"} <= n.keys():
@@ -40,8 +46,8 @@ def parse(html):
             raise ValueError(f"{title.group(1)}: record doesn't add up to games played ({n})")
         out[team_key(title.group(1))] = f'{n["W"]}-{losses}-{n["T"]}'
     if len(out) < MIN_TEAMS or "highland" not in out:
-        raise ValueError(f"only found {len(out)} teams")
-    return out
+        raise ValueError(f"standings incomplete: found {len(out)} teams: {sorted(out)}")
+    return dict(sorted(out.items()))
 
 
 def main():
