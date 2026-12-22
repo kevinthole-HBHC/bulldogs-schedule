@@ -97,6 +97,9 @@ three times a day (about 11 PM, 6 AM and noon) and saves them in `records.json`.
 To refresh right away: **Actions** > **Update team records** > **Run workflow**. If GameSheet can't be read, the bar keeps the last good records.
 At the start of a new season, change `SEASON` and the two team ids at the top of `scripts/update_records.py`.
 
+## Instagram icon (`history-tools.js`)
+The Instagram icon in the site's header and footer is added by the last section of `history-tools.js`, which holds the account address.
+
 ## Schedule not updating?
 The schedule bar reads TeamSnap through the "Update game schedule" job, which checks every 15 minutes. GitHub doesn't guarantee scheduled runs and sometimes skips them for hours. If a TeamSnap change hasn't shown up, open the repo's **Actions** tab > **Update game schedule** > **Run workflow** > **Run workflow**. It finishes in about 10 seconds, and the site updates a minute or two later.
 

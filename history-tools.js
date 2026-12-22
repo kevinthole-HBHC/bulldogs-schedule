@@ -1069,3 +1069,24 @@
   }
   (function wait(i) { if (start()) return; if (i < 120) setTimeout(function () { wait(i + 1); }, 250); })(0);
 })();
+
+
+/* ---- Instagram icon in the header and footer, between Facebook and YouTube ----
+   Change IG here if the club's Instagram account ever changes. */
+(function () {
+  if (window.__hbhcInsta) return; window.__hbhcInsta = 1;
+  var IG = 'https://www.instagram.com/dawgs_hockey_/';
+  var SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><path d="M17.2 6.8h.01"></path></svg>';
+  function add() {
+    var n = 0;
+    Array.prototype.forEach.call(document.querySelectorAll('#hbhc-brand .hb-social, #hbhc-foot .hf-social'), function (box) {
+      n++;
+      if (box.querySelector('a[href*="instagram.com"]')) return;
+      var a = document.createElement('a');
+      a.href = IG; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', 'Instagram'); a.innerHTML = SVG;
+      box.insertBefore(a, box.querySelector('a[aria-label="YouTube"]'));
+    });
+    return n > 1;
+  }
+  (function wait(i) { if (add()) return; if (i < 120) setTimeout(function () { wait(i + 1); }, 250); })(0);
+})();
