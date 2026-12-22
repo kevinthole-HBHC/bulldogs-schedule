@@ -27,7 +27,7 @@ border-right:1px solid var(--line); line-height:1; text-transform:uppercase; bac
 .hb-game{width:212px; padding:8px 12px 6px; text-decoration:none; color:inherit; position:relative; display:block}
 .hb-game:hover{background:var(--hover)}
 .hb-next .hb-game::before{content:""; position:absolute; left:0; right:0; top:0; height:3px; background:var(--red)}
-.hb-top{display:flex; justify-content:space-between; align-items:center; height:16px; font-size:13px; font-weight:600; letter-spacing:.03em; text-transform:uppercase}
+.hb-top{white-space:nowrap; display:flex; justify-content:space-between; align-items:center; height:16px; font-size:13px; font-weight:600; letter-spacing:.03em; text-transform:uppercase}
 .hb-pill{background:var(--line); color:var(--ink); border-radius:3px; padding:1px 6px; font-weight:700}
 .hb-next .hb-pill{background:var(--red)}
 .hb-team{color:var(--muted)}
@@ -43,6 +43,8 @@ border-right:1px solid var(--line); line-height:1; text-transform:uppercase; bac
 .hb-name{overflow:hidden; text-overflow:ellipsis}
 .hb-row.us .hb-name{color:#fff}
 .hb-row .side{margin-left:auto; font-size:12px; font-weight:600; color:var(--muted); letter-spacing:.04em}
+.hb-row .rec{margin-left:auto; padding-left:6px; font-size:15px; font-weight:600; color:var(--muted); letter-spacing:.02em}
+.hb-team .ha{color:var(--ink)}
 .hb-row .score{margin-left:auto; font-size:20px; font-weight:700; color:var(--muted); min-width:18px; text-align:right}
 .hb-row.win .score,.hb-row.win .hb-name{color:#fff}
 .hb-row.lose .hb-name{color:var(--muted)}
@@ -132,6 +134,14 @@ var k = String(name).toLowerCase().replace(/\s+/g," ").trim(), t = String(team |
 k = (LOGOS.alias || {})[k] || k;
 return ((LOGOS[t] || {})[k]) || ((LOGOS.varsity || {})[k]) || ((LOGOS.jv || {})[k]) || "";
 }
+// win-loss-tie records from records.json (GameSheet standings, refreshed by the "Update team records" job)
+var RECORDS = null;
+function recordFor(team, name){
+if (!RECORDS || !name) return "";
+var k = String(name).toLowerCase().replace(/\s+/g," ").trim();
+k = ((LOGOS || {}).alias || {})[k] || k;
+return (RECORDS[String(team || "").toLowerCase()] || {})[k] || "";
+}
 function logoBadge(text, us, url){
 if (!url) return badge(text, us);
 return '<span class="hb-badge logo' + (us ? ' us' : '') + '"><img src="' + esc(url) + '" alt="" loading="lazy" onerror="var b=this.parentNode;b.className=\'hb-badge' + (us ? ' us' : '') + '\';b.textContent=\'' + esc(text).replace(/'/g,"") + '\'"></span>';
@@ -139,8 +149,9 @@ return '<span class="hb-badge logo' + (us ? ' us' : '') + '"><img src="' + esc(u
 function row(isUs, g){
 var scored = g.result != null, mine = isUs ? g.us : g.them, theirs = isUs ? g.them : g.us;
 var cls = "hb-row" + (isUs ? " us" : "") + (scored ? (mine > theirs ? " win" : mine < theirs ? " lose" : "") : "");
-var right = scored ? '<span class="score">' + mine + '</span>' : (isUs ? '<span class="side">' + (g.home ? 'HOME' : 'AWAY') + '</span>' : '');
 var name = isUs ? C.US_NAME : g.opp;
+var rec = scored || g.cancelled ? "" : recordFor(g.team, name);
+var right = scored ? '<span class="score">' + mine + '</span>' : rec ? '<span class="rec">' + esc(rec) + '</span>' : '';
 return '<div class="' + cls + '">' + logoBadge(isUs ? C.US_ABBR : g.oppAbbr, isUs, logoFor(g.team, name)) + '<span class="hb-name">' + esc(name) + '</span>' + right + '</div>';
 }
 // club-wide events (e.g. Alumni Dark Jersey vs Alumni Light Jersey): both sides by name, no Highland row
@@ -237,7 +248,7 @@ return '<div class="' + cls + '" data-g="' + gi + '">'
 + (g.news && !live
 ? '<a class="hb-game" href="' + esc(g.news) + '" target="_top" title="' + (g.recap ? 'Read the game recap' : 'Read the news post') + '">'
 : '<a class="hb-game" href="' + esc(live ? FB_LIVE : (g.video || g.map)) + '" target="_blank" rel="noopener" title="' + (live ? 'Watch live on Facebook' : g.video ? 'Watch the game video' : esc(g.rink + (g.address ? ", " + g.address : ""))) + '">')
-+ '<div class="hb-top"><span class="hb-pill">' + (isNext && !g.cancelled ? 'Next · ' : '') + status + '</span><span class="hb-team">' + esc(label) + '</span></div>'
++ '<div class="hb-top"><span class="hb-pill">' + (isNext && !g.cancelled ? 'Next · ' : '') + status + '</span><span class="hb-team">' + esc(label) + (!g.club && !scored ? ' · <span class="ha">' + (g.home ? 'Home' : 'Away') + '</span>' : '') + '</span></div>'
 + rows
 + (live
 ? '<div class="hb-rink hb-watch"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z"/></svg>Watch live on Facebook</div>'
@@ -251,8 +262,9 @@ return '<div class="' + cls + '" data-g="' + gi + '">'
 + '</div>';
 }
 
-Promise.all([HB.loadGames(), fetch('logos.json', {cache:'no-cache'}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; })]).then(function(res){
-var games = res[0]; LOGOS = res[1];
+Promise.all([HB.loadGames(), fetch('logos.json', {cache:'no-cache'}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }),
+fetch('records.json?t=' + Date.now(), {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; })]).then(function(res){
+var games = res[0]; LOGOS = res[1]; RECORDS = res[2];
 if (ONLY) games = games.filter(function(g){ return !g.team || g.team.toLowerCase() === ONLY; });
 if (!games.length){ track.innerHTML = '<div class="hb-msg">No games scheduled yet.</div>'; return; }
 function render(){

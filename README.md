@@ -91,6 +91,12 @@ To add a team: save its logo in `logos/original/`, add a line for it in `make_lo
 - A white **Watch Live** button appears in the header on any day with an HBHC game in the TeamSnap feed, until 3 hours after the start. It links to the HBHC Facebook page. Games marked canceled/postponed in `scores.csv` don't show it. Nothing to update by hand. To preview it on a non-game day, add `?hbtestlive=1` to any page address.
 - Team page tabs can be opened from a link: `/varsity#stats`, `/jv#standings`, `/varsity#roster`, `#results`, `#photos`. The site menu's Stats and Standings folders use these.
 
+## Team records on the schedule bar (`records.json`)
+Upcoming games show each team's win-loss-tie record. The **Update team records** job reads the GameSheet standings
+three times a day (about 11 PM, 6 AM and noon) and saves them in `records.json`. Nothing to update by hand.
+To refresh right away: **Actions** > **Update team records** > **Run workflow**. If GameSheet can't be read, the bar keeps the last good records.
+At the start of a new season, change `SEASON` and the two team ids at the top of `scripts/update_records.py`.
+
 ## Schedule not updating?
 The schedule bar reads TeamSnap through the "Update game schedule" job, which checks every 15 minutes. GitHub doesn't guarantee scheduled runs and sometimes skips them for hours. If a TeamSnap change hasn't shown up, open the repo's **Actions** tab > **Update game schedule** > **Run workflow** > **Run workflow**. It finishes in about 10 seconds, and the site updates a minute or two later.
 
