@@ -1,0 +1,10 @@
+# Special games, marked with a gold star on the schedule bar and calendar (Senior Night, Alumni Game, etc.).
+# date (YYYY-MM-DD), team (Varsity or JV; leave blank for club events like the Alumni Game), name, then an optional link to its page or news post
+# Examples:
+#   2027-01-07,Varsity,Senior Night,https://www.highlandbulldogshockeyclub.com/hbhc-senior-night-is-thursday-january-7
+#   2027-02-04,Varsity,Youth Hockey Night
+# Keep the name short (about 25 letters or fewer). Free-admission notes go in promos.csv; a game can have both.
+date,team,name,link
+2027-01-03,,Alumni Game,https://www.highlandbulldogshockeyclub.com/alumni-game
+2027-01-07,Varsity,Senior Night,https://www.highlandbulldogshockeyclub.com/hbhc-senior-night-is-thursday-january-7
+2027-01-25,Varsity,Educator Appreciation Night,https://www.highlandbulldogshockeyclub.com/hbhc-varsity-hosts-educator-appreciation-night-monday-january-25

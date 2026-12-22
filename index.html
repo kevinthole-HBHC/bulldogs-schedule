@@ -51,6 +51,11 @@ border-right:1px solid var(--line); line-height:1; text-transform:uppercase; bac
 .hb-final .hb-pill{background:transparent; color:var(--ink); padding:0}
 .hb-rink{margin-top:6px; font-size:13px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:center}
 .hb-past{opacity:.5}
+/* special games from specials.csv (Senior Night, Alumni Game...): gold star and name; the card widens to fit */
+.hb-special .hb-game{width:auto; min-width:212px; max-width:300px; background:linear-gradient(180deg, rgba(232,176,74,.20), rgba(232,176,74,.04) 70%)}
+.hb-special .hb-game:hover{background:linear-gradient(180deg, rgba(232,176,74,.30), rgba(232,176,74,.10) 70%)}
+.hb-special .hb-game::before{content:""; position:absolute; left:0; right:0; top:0; height:3px; background:#E8B04A}
+.hb-sp{color:#E8B04A; font-weight:700; letter-spacing:.03em; text-transform:uppercase}
 /* sponsor note: a scrolling ticker along the bottom edge of the card, under the rink */
 .hb-promo{position:absolute; left:50px; right:0; bottom:0; height:20px; display:block; text-decoration:none; background:var(--red); color:#fff; overflow:hidden; white-space:nowrap;
 font-size:13px; font-weight:700; letter-spacing:.02em; line-height:20px}
@@ -85,7 +90,7 @@ background:radial-gradient(120% 90% at 0% 100%, rgba(155,39,12,.35), transparent
 .hb-holcard .h3{font-size:13px; font-weight:600; color:var(--muted); margin-top:4px}
 @media (max-width:600px){ .hb-holcard{width:186px} .hb-holcard svg{flex-basis:52px; width:52px; height:52px} }
 .hb-msg{padding:0 18px; align-self:center; font-size:16px; color:var(--muted)}
-@media (max-width:600px){ .hb-promo{left:50px} .hb-game{width:186px} .hb-cal{flex-basis:52px} .hb-cal span{display:none} .hb-arrow{flex-basis:26px} }
+@media (max-width:600px){ .hb-promo{left:50px} .hb-game{width:186px} .hb-special .hb-game{min-width:186px; max-width:215px} .hb-cal{flex-basis:52px} .hb-cal span{display:none} .hb-arrow{flex-basis:26px} }
 @media (prefers-reduced-motion:reduce){ .hb-track{scroll-behavior:auto} }
 </style>
 </head>
@@ -101,7 +106,7 @@ background:radial-gradient(120% 90% at 0% 100%, rgba(155,39,12,.35), transparent
 <span>Calendar</span>
 </a>
 </div>
-<script src="games.js?v=20261220a"></script>
+<script src="games.js?v=20261222a"></script>
 <script>
 (function(){
 /* Optional: ?team=varsity or ?team=jv shows one team only.
@@ -235,7 +240,8 @@ function item(g, isNext, isPast, gi, live){
 var scored = g.result != null;
 if (live){ isNext = false; isPast = false; }
 var status = live ? "Live" : g.cancelled ? (g.postponed ? "Postponed" : "Canceled") : scored ? "Final" + (g.note ? " / " + g.note : "") : isPast ? "Game Played" : g.time;
-var cls = "hb-item" + (live ? " hb-live" : "") + (isNext ? " hb-next" : "") + (isPast && !scored && !g.video && !g.cancelled ? " hb-past" : "") + (scored ? " hb-final" : "") + (g.cancelled ? " hb-cancel" : "");
+var cls = "hb-item" + (live ? " hb-live" : "") + (isNext ? " hb-next" : "") + (isPast && !scored && !g.video && !g.cancelled ? " hb-past" : "") + (scored ? " hb-final" : "") + (g.cancelled ? " hb-cancel" : "") + (g.special ? " hb-special" : "");
+var sp = g.special ? '<span class="hb-sp">★ ' + esc(g.special) + '</span>' : "", dot = sp ? sp + " · " : "";
 // away team on top, home team underneath; club events list their two sides in order
 // short forms so a club event fits the card: "Alumni Game" -> "Alumni"; "Alumni Dark Jersey" -> "Dark Jersey"
 var label = g.club ? g.club.title.replace(/\s+game$/i, "") : g.team;
@@ -247,6 +253,8 @@ return '<div class="' + cls + '" data-g="' + gi + '">'
 + '<div class="hb-date"><span class="wd">' + g.weekday + '</span><span class="mo">' + g.month + '</span><span class="dy">' + g.day + '</span></div>'
 + (g.news && !live
 ? '<a class="hb-game" href="' + esc(g.news) + '" target="_top" title="' + (g.recap ? 'Read the game recap' : 'Read the news post') + '">'
+: g.specialLink && !live && !g.video && !isPast
+? '<a class="hb-game" href="' + esc(g.specialLink) + '" target="_top" title="' + esc(g.special + " at " + g.rink) + '">'
 : '<a class="hb-game" href="' + esc(live ? FB_LIVE : (g.video || g.map)) + '" target="_blank" rel="noopener" title="' + (live ? 'Watch live on Facebook' : g.video ? 'Watch the game video' : esc(g.rink + (g.address ? ", " + g.address : ""))) + '">')
 + '<div class="hb-top"><span class="hb-pill">' + (isNext && !g.cancelled ? 'Next · ' : '') + status + '</span><span class="hb-team">' + esc(label) + (!g.club && !scored ? ' · <span class="ha">' + (g.home ? 'Home' : 'Away') + '</span>' : '') + '</span></div>'
 + rows
@@ -255,8 +263,8 @@ return '<div class="' + cls + '" data-g="' + gi + '">'
 : g.news
 ? '<div class="hb-rink hb-watch">' + (g.recap ? 'Read the recap ›' : 'Read the update ›') + '</div>'
 : g.video
-? '<div class="hb-rink hb-watch"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z"/></svg>Watch the game</div>'
-: '<div class="hb-rink">' + esc(g.rink) + '</div>')
+? '<div class="hb-rink hb-watch">' + dot + '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z"/></svg>Watch the game</div>'
+: '<div class="hb-rink">' + dot + esc(g.rink) + '</div>')
 + '</a>'
 + (g.promo ? promo(g, gi) : '')
 + '</div>';

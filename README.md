@@ -91,6 +91,11 @@ To add a team: save its logo in `logos/original/`, add a line for it in `make_lo
 - A white **Watch Live** button appears in the header on any day with an HBHC game in the TeamSnap feed, until 3 hours after the start. It links to the HBHC Facebook page. Games marked canceled/postponed in `scores.csv` don't show it. Nothing to update by hand. To preview it on a non-game day, add `?hbtestlive=1` to any page address.
 - Team page tabs can be opened from a link: `/varsity#stats`, `/jv#standings`, `/varsity#roster`, `#results`, `#photos`. The site menu's Stats and Standings folders use these.
 
+## Special games (`specials.csv`)
+Senior Night, the Alumni Game, appreciation nights and so on get a gold star and their name on the schedule bar and calendar.
+Add one line to `specials.csv`: `2027-01-07,Varsity,Senior Night,https://...` (date, team, name, optional link to its page or news post).
+Leave the team blank for club events like the Alumni Game. A game can also have a free-admission note in `promos.csv`.
+
 ## Team records on the schedule bar (`records.json`)
 Upcoming games show each team's win-loss-tie record. The **Update team records** job reads the GameSheet standings
 three times a day (about 11 PM, 6 AM and noon) and saves them in `records.json`. Nothing to update by hand.

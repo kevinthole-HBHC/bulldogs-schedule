@@ -51,6 +51,9 @@ h2{margin:0 6px; font-family:"Barlow Condensed",sans-serif; font-size:34px; font
 border-radius:3px; padding:2px 6px}
 .grid{grid-template-columns:repeat(7,minmax(0,1fr))}
 .cell,.chip{min-width:0}
+.chip .spc{margin-top:4px; font-size:12px; font-weight:700; line-height:1.25; color:#16181C; background:#E8B04A; border-radius:3px; padding:2px 6px}
+.special-box{display:block; background:#E8B04A; color:#16181C; border-radius:6px; padding:10px 12px; font-weight:700; font-size:16px; text-decoration:none}
+a.special-box span{display:block; font-weight:500; font-size:13px; margin-top:3px; text-decoration:underline}
 .promo-box{display:block; background:var(--red); color:#fff; border-radius:6px; padding:10px 12px; font-weight:700; font-size:16px; text-decoration:none}
 a.promo-box:hover{background:#B4300F}
 .promo-box .sp{margin-top:8px; font-weight:500; font-size:13px; line-height:1.5}
@@ -153,7 +156,7 @@ Use the All / Varsity / JV buttons above to pick a team. Games only &mdash; play
 <footer>Updated hourly from TeamSnap. Times are Central.</footer>
 <dialog id="dlg"></dialog>
 
-<script src="games.js?v=20261220a"></script>
+<script src="games.js?v=20261222a"></script>
 <script>
 (function(){
 var esc = HB.esc, C = HB.CONFIG;
@@ -204,6 +207,7 @@ return '<button class="' + cls + '" data-i="' + i + '">'
 + (g.club
 ? '<div class="o">' + esc(g.club.title) + '</div>' + (g.club.a ? '<div class="cs">' + esc(g.club.a) + ' vs ' + esc(g.club.b) + '</div>' : '')
 : '<div class="o"><small>' + (g.home ? "vs" : "@") + '</small>' + esc(g.opp) + '</div>')
++ (g.special && !(g.club && g.club.title.toLowerCase() === g.special.toLowerCase()) ? '<div class="spc">★ ' + esc(g.special) + '</div>' : '')
 + (g.promo ? '<div class="pr" title="' + esc(g.promo) + '">' + esc(g.promo) + '</div>' : '')
 + '</button>';
 }
@@ -242,6 +246,7 @@ var matchup = g.club ? (g.club.a ? esc(g.club.a) + ' vs ' + esc(g.club.b) : esc(
 dlg.innerHTML = '<div class="dlg-head"><div class="d">' + esc(g.longDate) + ' &middot; ' + (g.cancelled ? (g.postponed ? 'Postponed' : 'Canceled') : esc(g.time)) + '</div>'
 + '<div class="m">' + matchup + '</div></div>'
 + '<div class="dlg-body">'
++ (g.special ? (g.specialLink ? '<a class="special-box" href="' + esc(g.specialLink) + '" target="_top">★ ' + esc(g.special) + '<span>More information</span></a>' : '<div class="special-box">★ ' + esc(g.special) + '</div>') : '')
 + (g.promo
 ? (g.promoLink
 ? '<a class="promo-box" href="' + esc(g.promoLink) + '" target="_blank" rel="noopener">' + esc(g.promo) + '<span>Visit our sponsor &#8599;</span></a>'

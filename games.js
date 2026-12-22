@@ -200,7 +200,11 @@ var holidaysReq = fetch("holidays.csv?t=" + Date.now(), {cache: "no-store"})
 .then(function(r){ return r.ok ? r.text() : ""; }).catch(function(){ return ""; });
 var homeAwayReq = fetch("homeaway.csv?t=" + Date.now(), {cache: "no-store"})
 .then(function(r){ return r.ok ? r.text() : ""; }).catch(function(){ return ""; });
-return Promise.all([gamesReq, scoresReq, promosReq, sponsorsReq, holidaysReq, homeAwayReq]).then(function(res){
+// specials.csv (Senior Night, Alumni Game...) has the same columns as promos.csv: date,team,name[,link]
+var specialsReq = fetch("specials.csv?t=" + Date.now(), {cache: "no-store"})
+.then(function(r){ return r.ok ? r.text() : ""; }).catch(function(){ return ""; });
+return Promise.all([gamesReq, scoresReq, promosReq, sponsorsReq, holidaysReq, homeAwayReq, specialsReq]).then(function(res){
+var specials = readPromos(res[6]);
 var homeAway = readHomeAway(res[5]);
 HB.holidays = readHolidays(res[4]);
 var scores = readScores(res[1]), promos = readPromos(res[2]), sponsors = readSponsors(res[3]);
@@ -223,6 +227,9 @@ else if (sc.news){ g.news = sc.news; g.recap = true; } // no video: the game lin
 promos.forEach(function(p){
 if (p.key === g.key && (!p.team || p.team === g.team.toLowerCase())){ g.promo = p.text; g.promoLink = p.link;
 g.sponsors = p.link ? [] : sponsors; } // no link given: thank all sponsors, in rotation
+});
+specials.forEach(function(p){ // a blank team means club events only
+if (p.key === g.key && p.team === g.team.toLowerCase()){ g.special = p.text; g.specialLink = p.link; }
 });
 return g;
 }).sort(function(a,b){ return a.start - b.start; });

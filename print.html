@@ -66,7 +66,7 @@ tr.home td{-webkit-print-color-adjust:exact; print-color-adjust:exact}
 </div>
 </div>
 
-<script src="games.js?v=20261220a"></script>
+<script src="games.js?v=20261222a"></script>
 <script>
 (function(){
 var esc = HB.esc;
@@ -103,7 +103,7 @@ html += "<h2>" + esc(month) + "</h2><table><thead><tr><th class=\"c-date\">Date<
 }
 var res = g.cancelled ? (g.postponed ? "Postponed" : "Canceled") : g.result != null ? (g.club ? "Final" : g.result) + " " + g.us + "-" + g.them + (g.note ? " " + esc(g.note) : "") : "";
 var oppCell = g.club ? esc(g.club.title) + (g.club.a ? '<br><small>' + esc(g.club.a) + " vs " + esc(g.club.b) + "</small>" : "")
-: "<small>" + (g.home ? "vs" : "@") + "</small>" + esc(g.opp);
+: "<small>" + (g.home ? "vs" : "@") + "</small>" + esc(g.opp) + (g.special ? '<br><small><b>★ ' + esc(g.special) + '</b></small>' : "");
 html += '<tr class="' + (g.home ? "home" : "") + (g.cancelled ? " cancel" : "") + '">'
 + '<td class="nowrap">' + esc(g.weekday + " " + g.month + " " + g.day) + "</td>"
 + '<td class="nowrap">' + esc(g.time) + "</td>"
