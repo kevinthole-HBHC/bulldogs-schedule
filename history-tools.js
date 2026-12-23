@@ -1090,3 +1090,30 @@
   }
   (function wait(i) { if (add()) return; if (i < 120) setTimeout(function () { wait(i + 1); }, 250); })(0);
 })();
+
+
+/* ---- Phones: Watch Live and social icons in the black menu bar, beside the menu button ----
+   The site hides the header's icon row on phones, so this shows a copy of it there.
+   Keep this last: it copies the icons above, and the Watch Live code fills any ".hb-live-spot". */
+(function () {
+  if (window.__hbhcPhoneRow) return; window.__hbhcPhoneRow = 1;
+  function add() {
+    var src = document.querySelector('#hbhc-brand .hb-social');
+    var btn = document.querySelector('#flex-header button.hamburgerButton');
+    if (!src || !btn || !src.querySelector('a[href*="instagram.com"]')) return false;
+    if (document.querySelector('.hb-phonerow')) return true;
+    var bar = btn.closest('section') || btn.parentNode;
+    var st = document.createElement('style');
+    st.textContent = '.hb-phonerow{display:none}' +
+      '@media(max-width:767px){.hb-phonerow{display:flex;align-items:center;gap:7px;position:absolute;left:14px;top:50%;transform:translateY(-50%);z-index:3}' +
+      '.hb-phonerow a:not(.hb-live){display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:#9b270c}' +
+      '.hb-phonerow a:not(.hb-live) svg{width:18px;height:18px}}';
+    document.head.appendChild(st);
+    var row = document.createElement('div'); row.className = 'hb-phonerow hb-live-spot';
+    Array.prototype.forEach.call(src.querySelectorAll('a'), function (a) { row.appendChild(a.cloneNode(true)); });
+    if (getComputedStyle(bar).position === 'static') bar.style.position = 'relative';
+    bar.appendChild(row);
+    return true;
+  }
+  (function wait(i) { if (add()) return; if (i < 120) setTimeout(function () { wait(i + 1); }, 250); })(0);
+})();
