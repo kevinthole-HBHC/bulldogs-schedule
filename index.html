@@ -90,7 +90,7 @@ background:radial-gradient(120% 90% at 0% 100%, rgba(155,39,12,.35), transparent
 .hb-holcard .h3{font-size:13px; font-weight:600; color:var(--muted); margin-top:4px}
 @media (max-width:600px){ .hb-holcard{width:186px} .hb-holcard svg{flex-basis:52px; width:52px; height:52px} }
 .hb-msg{padding:0 18px; align-self:center; font-size:16px; color:var(--muted)}
-@media (max-width:600px){ .hb-promo{left:50px} .hb-game{width:186px} .hb-special .hb-game{min-width:186px; max-width:215px} .hb-cal{flex-basis:52px} .hb-cal span{display:none} .hb-arrow{flex-basis:26px} }
+@media (max-width:600px){ .hb-team{font-size:12px; letter-spacing:0} .hb-top{letter-spacing:0; gap:6px} .hb-promo{left:50px} .hb-game{width:186px} .hb-special .hb-game{min-width:186px; max-width:215px} .hb-cal{flex-basis:52px} .hb-cal span{display:none} .hb-arrow{flex-basis:26px} }
 @media (prefers-reduced-motion:reduce){ .hb-track{scroll-behavior:auto} }
 </style>
 </head>
@@ -292,7 +292,14 @@ html += item(g, isNext[i], isOver(g, now), i, live[i]);
 while (hi < hols.length && hols[hi].key <= games[games.length - 1].key) html += holidayTile(hols[hi++]); // only within the season
 track.innerHTML = html;
 startRotation(games);
+// Where the bar opens. Wide screens: the last result, then the next game beside it.
+// Phones (only one card fits): today's game if there is one, otherwise the next game.
 var gi = firstNext >= 0 ? Math.max(firstNext - 1, 0) : games.length - 1;
+if (firstNext >= 0 && track.clientWidth < 460){
+gi = firstNext;
+var tk = HB.dayKey(now);
+if (games[gi].key !== tk) games.forEach(function(g, i){ if (g.key === tk && !g.cancelled) gi = i; });
+}
 var target = track.querySelector('[data-g="' + gi + '"]');
 if (target){ track.style.scrollBehavior = "auto"; track.scrollLeft = target.offsetLeft - track.offsetLeft; track.style.scrollBehavior = ""; }
 return games.map(function(g){ return isLive(g, now) + '' + isOver(g, now); }).join();
