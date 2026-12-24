@@ -34,6 +34,7 @@ h2{margin:0 6px; font-family:"Barlow Condensed",sans-serif; font-size:34px; font
 .cell.today{border:2px solid var(--ink)}
 .num{font-weight:600; font-size:14px; color:var(--muted)}
 .hol{font-size:12px; font-weight:700; color:var(--red); text-transform:uppercase; letter-spacing:.04em}
+.hol a{color:inherit}
 .chip{display:block; width:100%; text-align:left; border:1px solid #CDD1D6; border-left:4px solid #9AA1AA; background:var(--paper); border-radius:5px; padding:5px 7px; cursor:pointer; font:inherit; color:inherit}
 .chip.home{background:var(--red-soft); border-color:#EBCBC2; border-left-color:var(--red)}
 .chip:hover{box-shadow:0 2px 6px rgba(0,0,0,.12)}
@@ -156,7 +157,7 @@ Use the All / Varsity / JV buttons above to pick a team. Games only &mdash; play
 <footer>Updated hourly from TeamSnap. Times are Central.</footer>
 <dialog id="dlg"></dialog>
 
-<script src="games.js?v=20261222a"></script>
+<script src="games.js?v=20261224a"></script>
 <script>
 (function(){
 var esc = HB.esc, C = HB.CONFIG;
@@ -225,7 +226,7 @@ var cells = [], tk = todayKey(), list = [];
 for (var i = 0; i < first; i++) cells.push('<div class="cell out"></div>');
 for (var d = 1; d <= days; d++){
 var key = state.y + "-" + pad(state.m + 1) + "-" + pad(d), gs = byDay[key] || [];
-var hol = (HB.holidays || []).filter(function(h){ return h.key === key; }).map(function(h){ return '<div class="hol">' + esc(h.text) + '</div>'; }).join("");
+var hol = (HB.holidays || []).filter(function(h){ return h.key === key; }).map(function(h){ return '<div class="hol">' + (h.link ? '<a href="' + esc(h.link) + '" target="_top">' + esc(h.text) + '</a>' : esc(h.text)) + '</div>'; }).join("");
 cells.push('<div class="cell' + (key === tk ? ' today' : '') + '"><div class="num">' + d + '</div>' + hol
 + gs.map(function(g){ return chip(g, state.games.indexOf(g)); }).join("") + '</div>');
 if (gs.length){

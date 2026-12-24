@@ -85,6 +85,8 @@ color:var(--ink); text-decoration:none; border-left:1px solid var(--line); font-
 background:radial-gradient(120% 90% at 0% 100%, rgba(155,39,12,.35), transparent 60%)}
 .hb-holcard svg{flex:0 0 54px; width:54px; height:54px}
 .hb-holcard > div{min-width:0}
+a.hb-holcard{text-decoration:none; color:inherit}
+a.hb-holcard:hover{background-color:var(--hover)}
 .hb-holcard .h1{font-size:13px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
 .hb-holcard .h2{font-size:21px; font-weight:700; line-height:1.05; color:#fff}
 .hb-holcard .h3{font-size:13px; font-weight:600; color:var(--muted); margin-top:4px}
@@ -106,7 +108,7 @@ background:radial-gradient(120% 90% at 0% 100%, rgba(155,39,12,.35), transparent
 <span>Calendar</span>
 </a>
 </div>
-<script src="games.js?v=20261222a"></script>
+<script src="games.js?v=20261224a"></script>
 <script>
 (function(){
 /* Optional: ?team=varsity or ?team=jv shows one team only.
@@ -231,9 +233,9 @@ var art = (ART[h.art] || "").replace("{YEAR}", p[0]);
 return '<div class="hb-item hb-hol">'
 + '<div class="hb-date"><span class="wd">' + ["SUN","MON","TUE","WED","THU","FRI","SAT"][d.getDay()] + '</span><span class="mo">'
 + ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"][d.getMonth()] + '</span><span class="dy">' + d.getDate() + '</span></div>'
-+ '<div class="hb-holcard">' + art + '<div>'
++ (h.link ? '<a class="hb-holcard" href="' + esc(h.link) + '" target="_top" title="Read the post">' : '<div class="hb-holcard">') + art + '<div>'
 + (words ? '<div class="h1">' + esc(words[1]) + '</div><div class="h2">' + esc(words[2]) + '</div>' : '<div class="h2">' + esc(h.text) + '</div>')
-+ '<div class="h3">from HBHC</div></div></div></div>';
++ '<div class="h3">from HBHC' + (h.link ? ' ›' : '') + '</div></div>' + (h.link ? '</a>' : '</div>') + '</div>';
 }
 
 function item(g, isNext, isPast, gi, live){

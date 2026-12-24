@@ -158,16 +158,17 @@ if (name) out.push({ name: name, link: link });
 return out;
 }
 
-// holidays.csv: date,message,picture (picture: thanksgiving, christmas, newyear)
+// holidays.csv: date,message,picture,link (picture: thanksgiving, christmas, newyear; link is optional)
 function readHolidays(text){
 var out = [];
 text.split(/\r?\n/).forEach(function(line){
 line = line.trim();
 if (!line || line.charAt(0) === "#" || /^date\s*,/i.test(line)) return;
 var c = line.split(","), d = normDate(c[0]);
+var link = c.length > 1 && /^https?:\/\//i.test(c[c.length - 1].trim()) ? c.pop().trim() : "";
 var art = (c.length > 2 ? c.pop() : "").trim().toLowerCase();
 var msg = c.slice(1).join(",").trim();
-if (d && msg) out.push({ key: d, text: msg, art: art });
+if (d && msg) out.push({ key: d, text: msg, art: art, link: link });
 });
 return out;
 }

@@ -1,6 +1,6 @@
 # Holiday tiles for the game strip (and a label on the calendar).
-# date (YYYY-MM-DD), message, picture (thanksgiving, christmas or newyear)
-date,message,picture
+# date (YYYY-MM-DD), message, picture (thanksgiving, christmas or newyear), then an optional link to a news post
+date,message,picture,link
 2026-11-26,Happy Thanksgiving,thanksgiving
-2026-12-25,Merry Christmas,christmas
-2027-01-01,Happy New Year,newyear
+2026-12-25,Merry Christmas,christmas,https://www.highlandbulldogshockeyclub.com/happy-holidays-from-the-highland-bulldogs-hockey-club
+2027-01-01,Happy New Year,newyear,https://www.highlandbulldogshockeyclub.com/happy-holidays-from-the-highland-bulldogs-hockey-club
