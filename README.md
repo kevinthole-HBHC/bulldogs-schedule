@@ -78,6 +78,15 @@ A new recap is matched to its game automatically when its first line is the game
 For a post covering two games, or one that isn't found, add a line to `recaps.csv`:
 post address, team, and the GameSheet game id(s).
 
+### Goals video on a recap (`goals.csv`)
+A recap can show a **Goals** section above the box score: one YouTube video with every HBHC goal, and a list of scorers with a
+play button that jumps to each goal. Scorers, assists and times come from the season file. To add one:
+1. Upload the goals video to the HBHC YouTube channel (public or unlisted, embedding allowed, not made for kids).
+2. Add one line to `goals.csv`: the GameSheet game id, the YouTube link, and the time each HBHC goal starts in the video, in order and separated by spaces.
+   For example `3143441,https://youtu.be/Dgia3NInn5c,0:12 0:25 0:38`. The game id is the number at the end of the game's GameSheet address.
+The last two columns are optional: clock corrections (`3=12:42`) and a short note under the video. If the number of start times doesn't
+match the number of HBHC goals, the video still shows without the list.
+
 ## Team logos (`logos.json`, `logos/`)
 
 The strip shows each team's logo instead of the lettered circle. The logos are hosted here in `logos/`

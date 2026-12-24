@@ -737,6 +737,12 @@
       '.hb-bx .tw{overflow-x:auto;margin:0 0 12px}.hb-bx table{width:100%;border-collapse:collapse;font-size:14px}' +
       '.hb-bx th,.hb-bx td{padding:5px 8px;text-align:center;border-bottom:1px solid #e3e3e3;white-space:nowrap}.hb-bx th{font-size:12px;color:#777;font-weight:600;background:#f6f6f6}' +
       '.hb-bx td:first-child,.hb-bx th:first-child{text-align:left}.hb-bx tr.hl td{font-weight:700}' +
+      '.hb-gv{margin:18px 0 22px;border-top:3px solid #9b270c;padding-top:10px}.hb-gv h4.hb-bh{margin:0 0 10px}.hb-gv .pl{position:relative;width:100%;aspect-ratio:16/9;background:#111 center/cover no-repeat;border-radius:10px;overflow:hidden}' +
+      '.hb-gv .pl iframe{position:absolute!important;inset:0;width:100%!important;height:100%!important;border:0;max-width:none!important}.hb-gv button{font-family:inherit!important;letter-spacing:normal!important;text-transform:none!important;box-shadow:none!important;cursor:pointer}' +
+      '.hb-gv .st{position:absolute;inset:0;width:100%;height:100%;background:none;border:0;padding:0;margin:0}.hb-gv .st:hover span{background:#cc2622}.hb-gv .st span{position:absolute;left:14px;bottom:16px;width:48px;height:48px;border-radius:50%;background:#9b270c;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 14px rgba(0,0,0,.45)}.hb-gv .st svg{width:18px!important;height:18px!important;margin:0 0 0 3px!important}' +
+      '.hb-gv .nt{font-size:12px;color:#6b6b6b;margin:6px 0 0}.hb-gv .ls{margin:10px 0 0;border-top:1px solid #e3e3e3}.hb-gv .go{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;background:none;border:0;border-bottom:1px solid #e3e3e3;border-left:3px solid transparent;border-radius:0;padding:8px 6px;margin:0;text-align:left;color:#1c1a1a}' +
+      '.hb-gv .go:hover,.hb-gv .go.on{background:#f7efec}.hb-gv .go.on{border-left-color:#9b270c}.hb-gv button:focus-visible{outline:2px solid #9b270c;outline-offset:-2px}.hb-gv .go i{flex:none;width:30px;height:30px;border-radius:50%;background:#9b270c;color:#fff;display:flex;align-items:center;justify-content:center}.hb-gv .go i svg{margin:0 0 0 2px!important}' +
+      '.hb-gv .go .nm{flex:1;min-width:0;font-size:15px;line-height:1.3}.hb-gv .go .nm b{display:block;font-weight:700}.hb-gv .go .nm small{display:block;font-size:13px;color:#666}.hb-gv .go .ck{flex:none;font-size:13px;color:#666;text-align:right;white-space:nowrap}' +
       '@media(max-width:600px){.hb-rh .lg{width:40px!important;height:40px!important}.hb-rh{padding:14px 12px}.hb-rh .sn{font-size:32px}.hb-rh .tn{font-size:13px}.hb-bx table{font-size:13px}.hb-bx th,.hb-bx td{padding:4px 5px}}';
     document.head.appendChild(s);
   }
@@ -790,6 +796,44 @@
     }
     return h;
   }
+  /* Goals section: goals.csv has one line per game (game id, YouTube link, start time of each HBHC goal).
+     The scorer list comes from the season file; each row plays the video from that goal. */
+  function goalCsv(t) {
+    var m = {};
+    t.split(/\r?\n/).forEach(function (l) {
+      if (!l.trim() || l.charAt(0) === '#') return;
+      var p = l.split(','), y = (p[1] || '').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); if (!y) return;
+      var fix = {}; (p[3] || '').trim().split(/\s+/).forEach(function (x) { var q = x.split('='); if (q.length === 2) fix[+q[0]] = q[1]; });
+      m[p[0].trim()] = { v: y[1], at: (p[2] || '').trim().split(/\s+/).filter(Boolean).map(function (x) { return x.split(':').reduce(function (a, b) { return a * 60 + (+b || 0); }, 0); }), fix: fix, note: p.slice(4).join(',').trim() };
+    });
+    return m;
+  }
+  function goalList(g, V) {
+    var gs = (g.goals || []).filter(function (x) { return x.team === 'H'; });
+    if (!gs.length || gs.length !== V.at.length) return '';
+    var P = { 1: '1st', 2: '2nd', 3: '3rd' };
+    return '<div class="ls">' + gs.map(function (x, i) {
+      var d = String(x.desc || ''), k = d.indexOf(' ('), who = k < 0 ? d : d.slice(0, k), as = k < 0 ? '' : d.slice(k + 2).replace(/\)\s*$/, '');
+      who = who.replace(/^#?(\d+)\s+/, '#$1 '); as = as.split(/,\s*/).map(function (a) { return a.replace(/^#?\d+\s+/, ''); }).filter(Boolean).join(', ');
+      if (/^unassisted$/i.test(as)) as = '';
+      var tm = V.fix[i + 1] || x.time || '', st = { PP: ' · PP', SH: ' · SH', EN: ' · EN' }[x.str] || '';
+      return '<button type="button" class="go" data-t="' + V.at[i] + '" aria-label="Play goal ' + (i + 1) + ', ' + esc(who) + '"><i>' + PLAY + '</i><span class="nm"><b>' + esc(who) + '</b><small>' + (as ? 'Assist' + (as.indexOf(',') > 0 ? 's' : '') + ': ' + esc(as) : 'Unassisted') + '</small></span><span class="ck">' + esc((P[x.per] || x.per || '') + (tm ? ' · ' + tm : '') + st) + '</span></button>';
+    }).join('') + '</div>';
+  }
+  function goalVideo(g, V, multi) {
+    var d = document.createElement('div'); d.className = 'hb-gv'; d.setAttribute('contenteditable', 'false');
+    d.innerHTML = '<h4 class="hb-bh">Goals' + (multi ? ' vs ' + esc(oppName(g.opp)) : '') + '</h4><div class="pl" style="background-image:url(https://i.ytimg.com/vi/' + V.v + '/hqdefault.jpg)"><button type="button" class="st" aria-label="Play the goals video"><span>' + PLAY + '</span></button></div>' +
+      (V.note ? '<div class="nt">' + esc(V.note) + '</div>' : '') + goalList(g, V);
+    var pl = d.querySelector('.pl'), rows = d.querySelectorAll('.go');
+    function play(t, row) {
+      pl.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + V.v + '?autoplay=1&playsinline=1&rel=0' + (t ? '&start=' + t : '') + '" title="HBHC goals video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+      for (var i = 0; i < rows.length; i++) rows[i].classList.toggle('on', rows[i] === row);
+      if (row) { var r = pl.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) pl.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    }
+    pl.querySelector('.st').addEventListener('click', function () { play(0, null); });
+    for (var i = 0; i < rows.length; i++) rows[i].addEventListener('click', function () { play(+this.getAttribute('data-t'), this); });
+    return d;
+  }
   function parseCsv(t) {
     var m = {};
     t.split(/\r?\n/).forEach(function (l) { if (!l.trim() || l.charAt(0) === '#') return; var p = l.split(','); if (p.length >= 3) m[p[0].trim().toLowerCase()] = { k: p[1].trim().toLowerCase(), ids: p[2].trim().split(/\s+/) }; });
@@ -812,9 +856,9 @@
     var B = body(); if (!B || B.querySelector('.hb-rh') || B.__hbRecap) return !!B;
     B.__hbRecap = 1;
     Promise.all([txt('recaps.csv').then(parseCsv).catch(function () { return {}; }), txt('scores.csv').then(videos).catch(function () { return {}; }),
-      txt('logos.json').then(JSON.parse).catch(function () { return null; })]).then(function (r) {
+      txt('logos.json').then(JSON.parse).catch(function () { return null; }), txt('goals.csv').then(goalCsv).catch(function () { return {}; })]).then(function (r) {
       LOGOS = r[2];
-      var map = r[0], vid = r[1], e = map[slug()], jobs;
+      var GV = r[3], map = r[0], vid = r[1], e = map[slug()], jobs;
       if (e) {
         var y = new Date().getFullYear(), ss = [];
         for (var a = y - 1; a >= 2015; a--) ss.push(a + '-' + String((a + 1) % 100).padStart(2, '0'));
@@ -844,6 +888,11 @@
         for (i = 0; i < hs.length && !at; i++) if (/^up next/i.test(hs[i].textContent.trim())) at = hs[i];
         var h4 = B.querySelector('h4'); if (h4) bx.querySelector('h4').className = 'hb-bh ' + h4.className;
         if (at) B.insertBefore(bx, at); else B.appendChild(bx);
+        G.forEach(function (x) {
+          var V = GV[String(x[2].id)]; if (!V) return;
+          var gv = goalVideo(x[2], V, G.length > 1); if (h4) gv.querySelector('h4').className = 'hb-bh ' + h4.className;
+          B.insertBefore(gv, bx);
+        });
       });
     }).catch(function () {});
     return true;
