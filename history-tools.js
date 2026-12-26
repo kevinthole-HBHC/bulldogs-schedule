@@ -816,7 +816,7 @@
       var d = String(x.desc || ''), k = d.indexOf(' ('), who = k < 0 ? d : d.slice(0, k), as = k < 0 ? '' : d.slice(k + 2).replace(/\)\s*$/, '');
       who = who.replace(/^#?(\d+)\s+/, '#$1 '); as = as.split(/,\s*/).map(function (a) { return a.replace(/^#?\d+\s+/, ''); }).filter(Boolean).join(', ');
       if (/^unassisted$/i.test(as)) as = '';
-      var tm = V.fix[i + 1] || x.time || '', st = { PP: ' · PP', SH: ' · SH', EN: ' · EN' }[x.str] || '';
+      var tm = V.fix[i + 1] || x.time || '', st = String(x.str || '').split(/\s+/).filter(function (q) { return /^(PP|SH|EN)$/.test(q); }).map(function (q) { return ' · ' + q; }).join('');
       return '<button type="button" class="go" data-t="' + V.at[i] + '" aria-label="Play goal ' + (i + 1) + ', ' + esc(who) + '"><i>' + PLAY + '</i><span class="nm"><b>' + esc(who) + '</b><small>' + (as ? 'Assist' + (as.indexOf(',') > 0 ? 's' : '') + ': ' + esc(as) : 'Unassisted') + '</small></span><span class="ck">' + esc((P[x.per] || x.per || '') + (tm ? ' · ' + tm : '') + st) + '</span></button>';
     }).join('') + '</div>';
   }
