@@ -1141,6 +1141,34 @@
 })();
 
 
+/* ---- HBHC TV captions on the home page ----
+   Replay Maker videos are titled "HBHC Varsity at Edwardsville | Full Game | December 22, 2026".
+   Shows just the matchup, with the game's date underneath, and keeps the newest game first. */
+(function () {
+  if (window.__hbhcTvCaptions) return; window.__hbhcTvCaptions = 1;
+  var RE = /^(.+?)\s*\|\s*Full Game\s*\|\s*([A-Z][a-z]+ \d{1,2}, \d{4})\s*$/;
+  function fix(tv) {
+    var hit = false;
+    Array.prototype.forEach.call(tv.querySelectorAll('a'), function (a) {
+      var t = a.querySelector('.hh-vtitle'), s = a.querySelector('.hh-vsub'), m = t && s && t.textContent.trim().match(RE);
+      if (!m) return;
+      var day = new Date(m[2]); if (isNaN(day)) return;
+      hit = true; a._d = day; t.textContent = m[1];
+      s.textContent = 'Full game replay \u00b7 ' + MON[day.getMonth()] + ' ' + day.getDate() + ', ' + day.getFullYear();
+    });
+    if (!hit) return;
+    var list = Array.prototype.slice.call(tv.querySelectorAll('a'));
+    if (list.every(function (a) { return a._d; })) list.sort(function (x, y) { return y._d - x._d; }).forEach(function (a) { tv.appendChild(a); });
+  }
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  (function wait(i) {
+    var tv = document.querySelector('.hh-tv');
+    if (tv) { fix(tv); new MutationObserver(function () { fix(tv); }).observe(tv, { childList: true, subtree: true, characterData: true }); return; }
+    if (i < 120) setTimeout(function () { wait(i + 1); }, 250);
+  })(0);
+})();
+
+
 /* ---- Phones: Watch Live and social icons in the black menu bar, beside the menu button ----
    The site hides the header's icon row on phones, so this shows a copy of it there.
    Keep this last: it copies the icons above, and the Watch Live code fills any ".hb-live-spot". */
