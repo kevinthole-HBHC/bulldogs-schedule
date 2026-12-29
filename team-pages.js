@@ -335,7 +335,6 @@ window.HBHC={HIST:HIST,ADJ:ADJ,HX:HX,CUR:CUR,SEASON_BASE:SEASON_BASE};
  function hxSw(root,sel,val,cb){Array.prototype.forEach.call(root.querySelectorAll(sel+' button'),function(b){b.classList.toggle('on',b.getAttribute('data-k')===val);b.onclick=function(){cb(b.getAttribute('data-k'))}})}
  function buildHistory(root){
   gCSS();
-  var PHS={'2026-27':'Team photo','2013-14':'Team photo','2015-16':'Team photo','2018-19':'Team photo','2022-23':'Team photo','2023-24':'Team photo','2024-25':'Team photo','2014-15':'Team & player photos','2016-17':'Team & player photos','2025-26':'Team & player photos','2021-22':'Team & player photos','2020-21':'Team & player photos'};Object.keys(HX.phs||{}).forEach(function(s){if(!PHS[s])PHS[s]=HX.phs[s]});
   function sl(s){return s.replace('-','–')}
   function rec(t){return t&&(t.w!=null||t.l!=null)?(t.w||0)+'-'+(t.l||0)+'-'+(t.t||0):'—'}
   var TN={varsity:'Varsity',jv:'Junior Varsity'};
@@ -357,7 +356,7 @@ window.HBHC={HIST:HIST,ADJ:ADJ,HX:HX,CUR:CUR,SEASON_BASE:SEASON_BASE};
   var TB=T.filter(function(x){return isBig(x[1])}),TS=T.filter(function(x){return !isBig(x[1])});
   main.innerHTML=(T.length?'<div class="hx-ch"><div class="ht-sec">Championships</div><span class="hx-arr"><button type="button" data-d="-1" aria-label="Scroll left">‹</button><button type="button" data-d="1" aria-label="Scroll right">›</button></span></div><div class="hx-strip">'+TB.concat(TS).map(tile).join('')+'</div>':'')+
    '<div class="ht-sec">Season by Season</div><p class="hh-intro">Click a team\'s record to open that season: roster, stats, every game\'s box score and game photos.</p><div class="hh-scroll"><table class="hh-t hx-st-t"><thead><tr><th class="l">Season</th><th class="l">Varsity</th><th class="l">Junior Varsity</th><th class="l">Photos</th></tr></thead><tbody>'+
-   SE.concat(ESE).map(function(s){return '<tr'+(ESE.indexOf(s)>=0?' class="hx-er"':'')+'><td class="l"><b>'+sl(s)+'</b></td>'+cell('varsity',s)+cell('jv',s)+'<td class="l hx-ph" data-s="'+s+'">'+(PHS[s]||'—')+'</td></tr>'}).join('')+'</tbody></table></div>'+(ESE.length?'<p class="ht-note">Before 2013–14, only each team\'s MVCHA division and finish are on file.</p>':'')+
+   SE.concat(ESE).map(function(s){return '<tr'+(ESE.indexOf(s)>=0?' class="hx-er"':'')+'><td class="l"><b>'+sl(s)+'</b></td>'+cell('varsity',s)+cell('jv',s)+'<td class="l hx-ph" data-s="'+s+'">'+'</td></tr>'}).join('')+'</tbody></table></div>'+(ESE.length?'<p class="ht-note">Before 2013–14, only each team\'s MVCHA division and finish are on file.</p>':'')+
    '<div class="ht-sec">All-Time Leaders</div><div class="hx-sw hx-lt" role="group" aria-label="Team"><button type="button" data-k="varsity">Varsity</button><button type="button" data-k="jv">Junior Varsity</button><button type="button" data-k="all">Combined</button></div><div class="hx-lb"></div>'+
    '<p class="ht-note">'+SRC_ALL+'</p>';
   (function(){var st=main.querySelector('.hx-strip');if(!st)return;var ar=main.querySelector('.hx-arr');function upd(){var mx=st.scrollWidth-st.clientWidth;ar.hidden=mx<4;ar.children[0].disabled=st.scrollLeft<4;ar.children[1].disabled=st.scrollLeft>mx-4}Array.prototype.forEach.call(ar.children,function(b){b.onclick=function(){st.scrollBy({left:(+b.getAttribute('data-d'))*Math.max(260,st.clientWidth*0.8),behavior:'smooth'})}});st.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);setTimeout(upd,50)})();
@@ -369,7 +368,15 @@ window.HBHC={HIST:HIST,ADJ:ADJ,HX:HX,CUR:CUR,SEASON_BASE:SEASON_BASE};
    return bd('Points','sk:p',tp(S,function(c){return c.p},10),function(c){return c.p})+bd('Goals','sk:g',tp(S,function(c){return c.g},10),function(c){return c.g})+bd('Assists','sk:a',tp(S,function(c){return c.a},10),function(c){return c.a})+
     bd('Goalie Wins','gl:w',tp(G,function(c){return c.w},5),function(c){return c.w})+bd('Save % <span class="hh-y">(min. 300 shots)</span>','gl:svp',G.filter(function(c){return c.sa>=300}).sort(function(a,b){return b.svp-a.svp}).slice(0,5),function(c){return c.svp.toFixed(3).replace(/^0/,'')})+
     '<div class="hh-bnote">Combined adds each player\'s Varsity and JV totals together.'+(S.some(function(c){return c.cur})?' <span class="hh-curk">Red</span> = current player.':'')+' † = includes totals from the club\'s all-time stat sheet.</div>'}
-  getAlbums().then(function(){var c={};(ALB||[]).forEach(function(a){c[a.season]=(c[a.season]||0)+1});Array.prototype.forEach.call(main.querySelectorAll('.hx-ph'),function(td){var s=td.getAttribute('data-s'),n=c[s],p=[];if(PHS[s])p.push(PHS[s]);if(n)p.push('<a href="/hbhc-photos">'+n+' game galler'+(n>1?'ies':'y')+'</a>');td.innerHTML=p.join(' · ')||'—'})});
+  // Photos column: read from each season's own file (team photo, player photos, championship photo, archive items), so it is always current. Nothing to type in here.
+  function photoLabel(s,V){var team=0,pl=0,ch=0,ar=0,ln=0;V.forEach(function(J,i){if(!J)return;var pp=J.pp||{},ro=J.roster||[],k=i?'jv':'varsity';
+    if(J.photo)team++;if(ro.some(function(r){return pp[r[1]]||(s===CUR&&curPhoto(r[1],k))}))pl++;if(J.champ&&J.champ.img)ch++;
+    ((J.extra||{}).archive||[]).forEach(function(a){ar++;if(/^https?:/.test(a[4]))ln++})});
+   var p=[];if(team&&pl)p.push('Team & player photos');else if(team)p.push(team>1?'Team photos':'Team photo');else if(pl)p.push('Player photos');
+   if(ch)p.push(p.length?'championship photo':'Championship photo');if(ar)p.push((p.length?'archive':'Archive')+(ln?' photos (links)':' photo on file'));
+   return p.map(gEsc)}
+  getAlbums().then(function(){var c={};(ALB||[]).forEach(function(a){c[a.season]=(c[a.season]||0)+1});Array.prototype.forEach.call(main.querySelectorAll('.hx-ph'),function(td){var s=td.getAttribute('data-s'),n=c[s],g=n?'<a href="/hbhc-photos">'+n+' game galler'+(n>1?'ies':'y')+'</a>':'';td.innerHTML=g;
+   Promise.all(['varsity','jv'].map(function(k){return HIST[k]&&HIST[k][s]?pjson(k,s):null})).then(function(V){var p=photoLabel(s,V);if(g)p.push(g);td.innerHTML=p.join(' · ')||'—'})})});
   var cur=null;
   // ---- Player profiles: click any player name for photo, stats by season and every game on file ----
   function pslug(n){return n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
