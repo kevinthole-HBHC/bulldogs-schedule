@@ -2,19 +2,19 @@
  "source": "GameSheet standings (gamesheetstats.com). Written by scripts/update_records.py; don't edit by hand.",
  "varsity": {
   "alton": "8-5-2",
-  "belleville": "5-9-2",
-  "bethalto": "10-8-0",
-  "collinsville": "2-11-0",
-  "columbia": "13-2-2",
+  "belleville": "5-10-2",
+  "bethalto": "11-8-0",
+  "collinsville": "3-11-0",
+  "columbia": "14-2-2",
   "east alton wood river": "6-9-0",
   "edwardsville": "13-1-0",
-  "freeburg/waterloo": "5-8-2",
-  "granite city": "9-4-1",
+  "freeburg/waterloo": "5-9-2",
+  "granite city": "10-4-1",
   "highland": "11-2-1",
-  "mascoutah": "0-15-1",
+  "mascoutah": "0-16-1",
   "o'fallon": "12-3-1",
   "triad": "5-7-1",
-  "vianney": "1-16-1"
+  "vianney": "1-17-1"
  },
  "jv": {
   "alton": "11-3-0",
